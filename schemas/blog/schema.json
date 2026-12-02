@@ -1,0 +1,88 @@
+{
+  "app_name": "Blog",
+  "description": "Personal or multi-author blog with categories, comments, and newsletter signup",
+  "auth_email": "admin@app-<ID>.com",
+  "auth_password": "AppUser@123",
+  "bucket_name": "app-<ID>",
+  "tables": [
+    {
+      "name": "posts",
+      "description": "Blog posts with publishing workflow",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "title", "type": "text" },
+        { "name": "slug", "type": "text", "unique": true },
+        { "name": "content", "type": "text" },
+        { "name": "excerpt", "type": "text" },
+        { "name": "featured_image", "type": "text" },
+        { "name": "author_id", "type": "uuid" },
+        { "name": "published", "type": "boolean" },
+        { "name": "created_at", "type": "timestamptz" },
+        { "name": "updated_at", "type": "timestamptz" }
+      ],
+      "policies": ["Anyone can view published posts", "Authors can manage own posts"],
+      "features": ["Post listing", "Post detail page", "Create/edit posts", "Publish/draft toggle"]
+    },
+    {
+      "name": "categories",
+      "description": "Post categories for organization",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "name", "type": "text" },
+        { "name": "slug", "type": "text", "unique": true },
+        { "name": "description", "type": "text" }
+      ],
+      "policies": ["Anyone can view categories"],
+      "features": ["Category filter", "Category pages"]
+    },
+    {
+      "name": "post_categories",
+      "description": "Many-to-many relationship between posts and categories",
+      "columns": [
+        { "name": "post_id", "type": "uuid", "references": "posts.id" },
+        { "name": "category_id", "type": "uuid", "references": "categories.id" }
+      ],
+      "policies": ["Anyone can view post categories"],
+      "features": ["Post category tags"]
+    },
+    {
+      "name": "comments",
+      "description": "Reader comments on posts",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "post_id", "type": "uuid", "references": "posts.id" },
+        { "name": "author_name", "type": "text" },
+        { "name": "author_email", "type": "text" },
+        { "name": "content", "type": "text" },
+        { "name": "approved", "type": "boolean" },
+        { "name": "created_at", "type": "timestamptz" }
+      ],
+      "policies": ["Anyone can read approved comments", "Anyone can create comments"],
+      "features": ["Comment section on posts", "Comment form"]
+    },
+    {
+      "name": "newsletter",
+      "description": "Email newsletter subscribers",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "email", "type": "text", "unique": true },
+        { "name": "subscribed", "type": "boolean" }
+      ],
+      "policies": ["Anyone can subscribe"],
+      "features": ["Newsletter signup form"]
+    }
+  ],
+  "pages": [
+    { "route": "/", "name": "Home", "description": "Featured posts, recent articles, category list" },
+    { "route": "/blog", "name": "Blog", "description": "All posts with pagination and category filter" },
+    { "route": "/blog/[slug]", "name": "Post Detail", "description": "Full article with comments" },
+    { "route": "/blog/new", "name": "New Post", "description": "Create new blog post (auth required)" },
+    { "route": "/blog/[slug]/edit", "name": "Edit Post", "description": "Edit existing post (author only)" },
+    { "route": "/categories/[slug]", "name": "Category", "description": "Posts filtered by category" },
+    { "route": "/about", "name": "About", "description": "About page" },
+    { "route": "/auth/login", "name": "Login", "description": "Sign in" },
+    { "route": "/auth/register", "name": "Register", "description": "Create account" }
+  ],
+  "supabase_sdk_import": "import { createClient } from '@supabase/supabase-js'",
+  "client_init_hint": "Use createClient with NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY"
+}

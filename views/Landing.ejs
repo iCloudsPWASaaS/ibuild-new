@@ -1,0 +1,621 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= companyName %> – Get everyday work done with AI</title>
+  <meta name="description" content="Tell IClouds AI what you need. Choose a service, explain it in plain English, and let AI prepare the steps, helpers and reminders.">
+  <link rel="icon" type="image/png" href="<%= favicon ? favicon : '/images/logos/favicon.png' %>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/iclouds-banner.css">
+</head>
+<%
+  companyName = typeof companyName !== "undefined" ? companyName : "IClouds AI";
+  logo = typeof logo !== "undefined" ? logo : "";
+  favicon = typeof favicon !== "undefined" ? favicon : "";
+  about = typeof about !== "undefined" ? about : "IClouds AI helps anyone turn a plain-English request into a clear plan, the right AI helpers and a service that is ready to run.";
+  email = typeof email !== "undefined" ? email : "";
+  phone = typeof phone !== "undefined" ? phone : "";
+  businessTypes = typeof businessTypes !== "undefined" && businessTypes ? businessTypes : [];
+  faqs = typeof faqs !== "undefined" && faqs ? faqs : [];
+  blogs = typeof blogs !== "undefined" && blogs ? blogs : [];
+  monthlyPlans = typeof monthlyPlans !== "undefined" && monthlyPlans ? monthlyPlans : [];
+  yearlyPlans = typeof yearlyPlans !== "undefined" && yearlyPlans ? yearlyPlans : [];
+  agentTypes = typeof agentTypes !== "undefined" && agentTypes ? agentTypes : [];
+  serviceGroups = typeof serviceGroups !== "undefined" && serviceGroups ? serviceGroups : [];
+  totalServices = typeof totalServices !== "undefined" && totalServices ? totalServices : serviceGroups.reduce(function (total, group) { return total + group.items.length; }, 0);
+  const serviceIcon = function (value) {
+    const v = String(value || "").toLowerCase();
+    if (v.indexOf("app") !== -1 || v.indexOf("layer") !== -1 || v.indexOf("window") !== -1 || v.indexOf("builder") !== -1) return '<i class="fa-solid fa-layer-group"></i>';
+    if (v.indexOf("calendar") !== -1 || v.indexOf("plan") !== -1) return '<i class="fa-solid fa-calendar-days"></i>';
+    if (v.indexOf("mail") !== -1 || v.indexOf("message") !== -1 || v.indexOf("chat") !== -1 || v.indexOf("inbox") !== -1) return '<i class="fa-solid fa-envelope"></i>';
+    if (v.indexOf("file") !== -1 || v.indexOf("document") !== -1 || v.indexOf("pdf") !== -1 || v.indexOf("doc") !== -1 || v.indexOf("note") !== -1) return '<i class="fa-solid fa-file-lines"></i>';
+    if (v.indexOf("map") !== -1 || v.indexOf("globe") !== -1 || v.indexOf("pin") !== -1 || v.indexOf("weather") !== -1) return '<i class="fa-solid fa-earth-americas"></i>';
+    if (v.indexOf("shopping") !== -1 || v.indexOf("basket") !== -1 || v.indexOf("cart") !== -1 || v.indexOf("grocery") !== -1 || v.indexOf("food") !== -1) return '<i class="fa-solid fa-cart-shopping"></i>';
+    if (v.indexOf("home") !== -1 || v.indexOf("house") !== -1) return '<i class="fa-solid fa-house"></i>';
+    if (v.indexOf("music") !== -1 || v.indexOf("play") !== -1) return '<i class="fa-solid fa-music"></i>';
+    if (v.indexOf("heart") !== -1 || v.indexOf("health") !== -1 || v.indexOf("fitness") !== -1) return '<i class="fa-solid fa-heart-pulse"></i>';
+    if (v.indexOf("wallet") !== -1 || v.indexOf("finance") !== -1 || v.indexOf("budget") !== -1 || v.indexOf("credit") !== -1) return '<i class="fa-solid fa-wallet"></i>';
+    if (v.indexOf("graduat") !== -1 || v.indexOf("learn") !== -1 || v.indexOf("study") !== -1 || v.indexOf("book") !== -1) return '<i class="fa-solid fa-graduation-cap"></i>';
+    if (v.indexOf("share") !== -1 || v.indexOf("social") !== -1) return '<i class="fa-solid fa-share-nodes"></i>';
+    if (v.indexOf("user") !== -1 || v.indexOf("family") !== -1 || v.indexOf("people") !== -1) return '<i class="fa-solid fa-users"></i>';
+    if (v.indexOf("plane") !== -1 || v.indexOf("travel") !== -1 || v.indexOf("flight") !== -1) return '<i class="fa-solid fa-plane"></i>';
+    if (v.indexOf("search") !== -1 || v.indexOf("seo") !== -1 || v.indexOf("research") !== -1) return '<i class="fa-solid fa-magnifying-glass"></i>';
+    if (v.indexOf("bot") !== -1 || v.indexOf("robot") !== -1 || v.indexOf("ai") !== -1) return '<i class="fa-solid fa-robot"></i>';
+    return '<i class="fa-solid fa-wand-magic-sparkles"></i>';
+  };
+%>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a href="/" class="brand" aria-label="<%= companyName %> home">
+        <img src="<%= logo ? logo : '/images/logos/logo.png' %>" alt="<%= companyName %> logo">
+        <div>
+          <div class="brand-name"><%= companyName %></div>
+          <div class="brand-tag">AI services made simple</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="mobile-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <div class="container">
+        <a href="#features">Features</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="iclouds-banner-hero" aria-label="IClouds AI services on Windows and Android">
+      <div class="iclouds-banner-main">
+        <div class="iclouds-banner-header">
+          <h1>Every AI service, on your PC.<br><span>Connect once. Anywhere.</span></h1>
+          <p>IClouds AI Builder brings a full set of AI services to your Windows PC. Connect your Android phone once, prompt in plain English, and get app design, marketing, business or office work done from anywhere.</p>
+          <div class="ib-downloads">
+            <a class="ib-download ib-download-secondary" href="https://drive.google.com/file/d/1TSjKYuTNWRa8ojdhVzPioQVPbJ05B9JF/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+              <span class="ib-download-icon"><i class="fa-solid fa-desktop"></i></span>
+              Download Windows App
+            </a>
+            <a class="ib-download ib-download-primary" href="https://drive.google.com/file/d/1wAykJnqJJTb08LdhFyJjDCHixfk0XgFP/view?usp=sharing" target="_blank" rel="noopener noreferrer">
+              <span class="ib-download-icon"><i class="fa-brands fa-android"></i></span>
+              Download Android App
+            </a>
+          </div>
+        </div>
+
+        <section class="ib-stage" aria-label="How IClouds connects a Windows PC to an Android phone">
+          <div class="ib-win">
+            <div class="ib-body">
+            <div class="ib-desktop-view"><img src="/iclouds-banner/qr_in_greeting_position.png" alt="Connect phone QR code in the IClouds desktop app"><span class="ib-sweep" aria-hidden="true"></span></div></div>
+          </div>
+          <div class="ib-beam" id="beam"><div class="ib-hub"><svg viewBox="0 0 100 100" id="ring" aria-hidden="true"></svg><b id="cnt">01</b></div></div>
+          <div class="ib-phone"><span class="ib-hole"></span><div class="ib-scr">
+            <div class="ib-track" id="track">
+              <div class="ib-sl ib-scan"><div class="ib-vf"><b></b><i></i></div><strong>Scan QR code</strong><p>Point your camera at the code on your computer</p></div>
+              <div class="ib-sl"><img src="/iclouds-banner/2-projects.jpeg" alt="Projects screen"></div>
+              <div class="ib-sl"><img src="/iclouds-banner/3-services.jpeg" alt="Services screen"></div>
+              <div class="ib-sl"><img src="/iclouds-banner/4-workspace.jpeg" alt="Workspace screen"></div>
+              <div class="ib-sl"><img src="/iclouds-banner/5-preview.jpeg" alt="Preview screen"></div>
+            </div></div></div>
+        </section>
+
+        <div class="ib-now" aria-live="polite"><small id="nc">Get started by picking any service type you want</small><strong id="nk"></strong><span id="nd"></span></div>
+        <ol class="ib-rail" id="rail">
+          <li class="ib-st ib-on" tabindex="0"><span class="ib-n">1</span><h3>Connect</h3><p>Open IClouds AI Builder on Windows and scan its QR code with the mobile app.</p><i class="ib-bar"></i></li>
+          <li class="ib-st" tabindex="0"><span class="ib-n">2</span><h3>Projects</h3><p>Pick a starter such as WordPress, SEO, Node + MySQL or Laravel + MySQL.</p><i class="ib-bar"></i></li>
+          <li class="ib-st" tabindex="0"><span class="ib-n">3</span><h3>Services</h3><p>Open any of your services from the list and tap Edit to manage it.</p><i class="ib-bar"></i></li>
+          <li class="ib-st" tabindex="0"><span class="ib-n">4</span><h3>Workspace</h3><p>Ask the agent to plan, write, search, organise or build. It works on your computer.</p><i class="ib-bar"></i></li>
+          <li class="ib-st" tabindex="0"><span class="ib-n">5</span><h3>Preview</h3><p>See results live on your phone, including web previews from your computer.</p><i class="ib-bar"></i></li>
+        </ol>
+      </div>
+    </section>
+    <!-- FEATURES / PLATFORM -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Platform</div>
+          <h2>AI help for the work you <span class="accent">already do.</span></h2>
+          <p class="section-desc">IClouds AI turns a plain-English request into a clear plan, picks the right helpers and connects only the tools you need.</p>
+        </div>
+        <div class="features">
+          <div class="card">
+            <div class="icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+            <h3>Pick what you need</h3>
+            <p>Choose a service from everyday jobs like bookings, reminders, research and admin.</p>
+            <div class="line"></div>
+          </div>
+          <div class="card">
+            <div class="icon green"><i class="fa-solid fa-robot"></i></div>
+            <h3>AI picks the right help</h3>
+            <p>The right AI helpers are selected for your task, so you do not have to manage them one by one.</p>
+            <div class="line"></div>
+          </div>
+          <div class="card">
+            <div class="icon violet"><i class="fa-solid fa-list-check"></i></div>
+            <h3>A clear plan first</h3>
+            <p>See the steps AI will take before anything runs. Simple, visible and easy to change.</p>
+            <div class="line"></div>
+          </div>
+          <div class="card">
+            <div class="icon amber"><i class="fa-solid fa-plug"></i></div>
+            <h3>Works with your tools</h3>
+            <p>Connect calendars, maps, email and payments only when your service needs them.</p>
+            <div class="line"></div>
+          </div>
+          <div class="card">
+            <div class="icon rose"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>You stay in charge</h3>
+            <p>AI asks before it sends, buys, books or changes anything important.</p>
+            <div class="line"></div>
+          </div>
+          <div class="card">
+            <div class="icon cyan"><i class="fa-solid fa-rocket"></i></div>
+            <h3>Improve as you go</h3>
+            <p>Tell AI what to change in plain English and your service gets better over time.</p>
+            <div class="line"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REMOTE / DARK -->
+    <section class="section dark">
+      <div class="container remote-grid">
+        <div>
+          <div class="kicker">Android remote app</div>
+          <h2>Run everything from <span class="accent">anywhere.</span></h2>
+          <p class="section-desc">Set up IClouds on your work or home office workstation, then use the Android app to control it remotely. Your PC keeps working while you stay in charge from your phone.</p>
+          <div class="remote-cards">
+            <div class="r-card"><div class="icon" style="background:rgba(99,102,241,.15);color:#a5b4fc"><i class="fa-solid fa-desktop"></i></div><h3>Your workstation does the work</h3><p>Keep IClouds running on your office or home office PC while you move around.</p></div>
+            <div class="r-card"><div class="icon" style="background:rgba(52,211,153,.15);color:#6ee7b7"><i class="fa-solid fa-mobile-screen-button"></i></div><h3>Your phone is the remote</h3><p>Start tasks, check progress and give instructions from anywhere.</p></div>
+            <div class="r-card"><div class="icon" style="background:rgba(34,211,238,.15);color:#67e8f9"><i class="fa-solid fa-wifi"></i></div><h3>Work from anywhere</h3><p>Stay connected to your desk, your files and your AI helpers on the go.</p></div>
+            <div class="r-card"><div class="icon" style="background:rgba(251,113,133,.15);color:#fda4af"><i class="fa-solid fa-shield-halved"></i></div><h3>Approvals stay with you</h3><p>Important actions wait for your go-ahead, even when you are away from the PC.</p></div>
+          </div>
+        </div>
+        <div class="dark-panel">
+          <div class="preview-head"><i class="fa-solid fa-circle" style="color:#67e8f9;font-size:.55em"></i> WORKSTATION — ONLINE</div>
+          <div class="preview-body">
+            Connected from your Android phone...<br>
+            <span class="ok"><i class="fa-solid fa-check"></i> Task started on your PC</span><br>
+            Waiting for your approval on one action...<br>
+            <span class="ok"><i class="fa-solid fa-check"></i> Approved remotely</span>
+          </div>
+          <div class="preview-foot">
+            <div class="check"><i class="fa-solid fa-check"></i></div>
+            <div><strong>In control, wherever you are</strong><span>Your office desk is always one tap away.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKFLOW -->
+    <section id="how-it-works" class="section alt">
+      <div class="container workflow-grid">
+        <div>
+          <div class="kicker">Workflow</div>
+          <h2>Three simple steps.</h2>
+          <p class="section-desc">No setup calls and no technical words. Pick a service, explain it like you would to a person, and review the plan before it runs.</p>
+          <div class="steps">
+            <div class="step"><div class="step-num">1</div><div><h3>Pick a service</h3><p>Start with what you want help with — bookings, admin, research, notes or something else.</p></div></div>
+            <div class="step"><div class="step-num">2</div><div><h3>Say what you need</h3><p>Write it in plain English. AI chooses the helpers, tools and steps for the job.</p></div></div>
+            <div class="step"><div class="step-num">3</div><div><h3>Review and run</h3><p>Check the simple plan, approve important actions and let AI do the work.</p></div></div>
+          </div>
+        </div>
+        <div class="preview">
+          <div class="preview-head"><i class="fa-solid fa-wand-magic-sparkles" style="color:#059669"></i> AI SETUP</div>
+          <div class="preview-body">
+            Reading your request...<br>
+            <span class="ok"><i class="fa-solid fa-check"></i> Booking helper selected</span><br>
+            Preparing steps and reminders...<br>
+            <span class="ok"><i class="fa-solid fa-check"></i> Simple plan created for you</span>
+          </div>
+          <div class="preview-foot">
+            <div class="check"><i class="fa-solid fa-check"></i></div>
+            <div><strong>Ready for you to review</strong><span>Nothing important happens without your OK.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- SERVICES -->
+    <section id="services" class="section">
+      <div class="container">
+        <% const firstGroup = serviceGroups[0]; %>
+        <div class="svc-head">
+          <div>
+            <div class="kicker">AI Services</div>
+            <h2>Find the right AI help for <span class="accent">every task.</span></h2>
+          </div>
+          <p class="section-desc">Explore <strong><%= totalServices %></strong> ready-to-use AI services grouped by what you need done. Search, compare, and choose the right helper in seconds.</p>
+        </div>
+
+        <div class="svc-tabs" id="svcTabs" role="group" aria-label="AI service categories">
+          <% serviceGroups.forEach(function(group, i){ %>
+            <button class="svc-tab<%= i === 0 ? ' active' : '' %>" type="button" data-cat="<%= group.key %>" aria-pressed="<%= i === 0 ? 'true' : 'false' %>">
+              <span class="svc-tab-ic"><%- serviceIcon(group.name) %></span>
+              <span><%= group.name %></span>
+              <span class="svc-tab-count"><%= group.items.length %></span>
+            </button>
+          <% }); %>
+        </div>
+
+        <div class="svc-panel">
+          <div class="svc-panel-head">
+            <div class="svc-info">
+              <span class="svc-info-ic" id="svcInfoIcon"><%- serviceIcon(firstGroup ? firstGroup.name : '') %></span>
+              <div>
+                <h3 id="svcTitle"><%= firstGroup ? firstGroup.name : '' %></h3>
+                <p id="svcDesc"><%= firstGroup && firstGroup.description ? firstGroup.description : 'Ready-to-use AI help for every kind of everyday task.' %></p>
+              </div>
+            </div>
+            <div class="svc-search-wrap">
+              <div class="svc-search">
+                <span class="svc-search-ic"><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input id="svcSearch" type="search" placeholder="Search AI services" aria-label="Search AI services" autocomplete="off">
+                <button id="svcSearchClear" type="button" aria-label="Clear search" style="display:none">×</button>
+              </div>
+              <p class="svc-count" id="svcCount">Showing <%= firstGroup ? firstGroup.items.length : 0 %> of <%= totalServices %> services</p>
+            </div>
+          </div>
+
+          <div class="svc-cards" id="svcCards">
+            <% (firstGroup ? firstGroup.items : []).forEach(function(item){ %>
+              <a href="#pricing" class="svc-card">
+                <div class="svc-card-top">
+                  <span class="svc-card-ic"><%- serviceIcon(item.iconName || item.type) %></span>
+                  <span class="svc-card-tag">AI service</span>
+                </div>
+                <h4><%= item.type %></h4>
+                <p><%= item.shortDescription || 'A ready-to-use AI service for this task.' %></p>
+<span class="svc-card-link">Explore service <span><i class="fa-solid fa-arrow-right"></i></span></span>
+              </a>
+            <% }); %>
+          </div>
+
+          <div class="svc-empty" id="svcEmpty" style="display:none">
+            <span class="svc-empty-ic"><i class="fa-solid fa-magnifying-glass"></i></span>
+            <h4>No AI services found</h4>
+            <p>Try another search term or clear the filters to see every available service.</p>
+            <button type="button" id="svcClear">Clear filters</button>
+          </div>
+
+          <div class="svc-foot">
+            <a href="#pricing" class="btn btn-outline btn-lg">Browse all AI services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section alt">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">Pricing</div>
+          <h2>Pay for the AI work <span class="accent">you need.</span></h2>
+          <p class="section-desc">Choose how many AI services you want to run. AI usage is shown clearly — no website builder jargon.</p>
+        </div>
+        <div class="center">
+          <div class="pricing-toggle" role="group" aria-label="Billing cycle">
+            <button class="toggle-btn active" data-cycle="monthly" type="button">Monthly</button>
+            <button class="toggle-btn" data-cycle="yearly" type="button">Yearly <span class="save-badge">Save more</span></button>
+          </div>
+        </div>
+
+        <div class="plans" id="plans-monthly">
+          <% (typeof monthlyPlans !== "undefined" && monthlyPlans ? monthlyPlans : []).forEach(function(plan){ %>
+            <div class="plan <%= plan.popular ? 'popular' : '' %>">
+              <% if(plan.popular){ %><div class="pop-badge">Most Popular</div><% } %>
+              <h3><%= plan.name %></h3>
+              <p class="desc"><%= plan.description %></p>
+              <div class="price-row">
+                <div class="price"><%= plan.price %></div>
+                <% if(plan.originalPrice){ %><div class="orig"><%= plan.originalPrice %></div><% } %>
+              </div>
+              <div class="savings"><%= plan.savings || '\u00A0' %></div>
+              <a href="/loginpage" class="btn <%= plan.popular ? 'btn-primary' : 'btn-outline' %>"><%= plan.cta %></a>
+              <div class="plan-feats">
+                <div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span><%= plan.serviceLabel %></span></div></div>
+                <div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span><%= plan.aiLabel %></span></div></div>
+              </div>
+            </div>
+          <% }); %>
+          <% if(!(typeof monthlyPlans !== "undefined" && monthlyPlans && monthlyPlans.length)){ %>
+            <div class="plan"><h3>Free</h3><p class="desc">Get started with AI services.</p><div class="price-row"><div class="price">Free</div></div><div class="savings">&nbsp;</div><a href="/loginpage" class="btn btn-outline">Get Started</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>1 AI service / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>Limited AI usage</span></div></div></div></div>
+            <div class="plan popular"><div class="pop-badge">Most Popular</div><h3>Pro</h3><p class="desc">For individuals and teams running AI daily.</p><div class="price-row"><div class="price">$29</div></div><div class="savings">&nbsp;</div><a href="/loginpage" class="btn btn-primary">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>10 AI services / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>$20 AI usage / month</span></div></div></div></div>
+            <div class="plan"><h3>Business</h3><p class="desc">More services and usage for growing teams.</p><div class="price-row"><div class="price">$79</div></div><div class="savings">&nbsp;</div><a href="/loginpage" class="btn btn-outline">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>Unlimited AI services</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>$100 AI usage / month</span></div></div></div></div>
+          <% } %>
+        </div>
+
+        <div class="plans" id="plans-yearly" style="display:none">
+          <% (typeof yearlyPlans !== "undefined" && yearlyPlans ? yearlyPlans : []).forEach(function(plan){ %>
+            <div class="plan <%= plan.popular ? 'popular' : '' %>">
+              <% if(plan.popular){ %><div class="pop-badge">Most Popular</div><% } %>
+              <h3><%= plan.name %></h3>
+              <p class="desc"><%= plan.description %></p>
+              <div class="price-row">
+                <div class="price"><%= plan.price %></div>
+                <% if(plan.originalPrice){ %><div class="orig"><%= plan.originalPrice %></div><% } %>
+              </div>
+              <div class="savings"><%= plan.savings || '\u00A0' %></div>
+              <a href="/loginpage" class="btn <%= plan.popular ? 'btn-primary' : 'btn-outline' %>"><%= plan.cta %></a>
+              <div class="plan-feats">
+                <div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span><%= plan.serviceLabel %></span></div></div>
+                <div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span><%= plan.aiLabel %></span></div></div>
+              </div>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </section>
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-head center">
+          <div class="kicker">FAQ</div>
+          <h2>Questions, <span class="accent">answered.</span></h2>
+          <p class="section-desc">Everything you need to know about getting started with IClouds AI.</p>
+        </div>
+        <div class="faq-list">
+          <% const fallbackFaqs = [
+            {question:'What is IClouds AI?', answer:'IClouds AI helps you get everyday work done by turning plain-English requests into clear plans, the right AI helpers, and ready-to-run services.'},
+            {question:'Do I need technical skills?', answer:'No. You describe what you need in plain English. IClouds AI selects the helpers and prepares the steps for you to review.'},
+            {question:'Am I in control of what AI does?', answer:'Yes. You see the plan before it runs, and important actions like sending messages, bookings, or payments wait for your approval.'},
+            {question:'What kind of tasks can it help with?', answer:'Bookings, reminders, research, admin, documents, emails, planning, and many other everyday tasks depending on the service you choose.'}
+          ];
+          const faqList = (typeof faqs !== "undefined" && faqs && faqs.length) ? faqs : fallbackFaqs;
+          faqList.forEach(function(faq, i){ %>
+            <div class="faq-item <%= i === 0 ? 'open' : '' %>">
+              <button class="faq-q" type="button" aria-expanded="<%= i === 0 ? 'true' : 'false' %>">
+                <span><%= faq.question %></span>
+                <span class="chev">+</span>
+              </button>
+              <div class="faq-a"><%= faq.answer %></div>
+            </div>
+          <% }); %>
+        </div>
+        <div class="faq-cta">
+          <h3>Still have questions?</h3>
+          <p>Can't find the answer you're looking for? Browse our AI services to see what fits your task.</p>
+          <a href="#services" class="btn btn-primary">Browse AI services</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container">
+        <div class="cta-box">
+          <h2>Try AI on a <span class="accent">real task.</span></h2>
+          <p>Pick a service, explain it in plain English, and let AI prepare the steps, helpers and reminders.</p>
+          <div class="cta-btns">
+            <a href="#services" class="btn btn-primary btn-lg">Explore AI services</a>
+            <a href="#pricing" class="btn btn-outline btn-lg">See pricing</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="/" class="brand">
+            <img src="<%= logo ? logo : '/images/logos/logo.png' %>" alt="<%= companyName %> logo">
+            <div><div class="brand-name" style="font-size:20px"><%= companyName %></div><div class="brand-tag">AI services made simple</div></div>
+          </a>
+          <p><%= about %></p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#how-it-works">How it works</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Account</h4>
+          <ul>
+            <li><a href="#services">Browse AI services</a></li>
+            <li><a href="#pricing">View pricing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <% if(email){ %><li><a href="mailto:<%= email %>"><%= email %></a></li><% } %>
+            <% if(phone){ %><li><a href="tel:<%= phone %>"><%= phone %></a></li><% } %>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>Copyright © <strong style="color:var(--primary)"><%= companyName %></strong> <%= new Date().getFullYear() %>. All rights reserved.</div>
+        <div><a href="#services">AI services</a><a href="#pricing">Pricing</a></div>
+      </div>
+    </div>
+  </footer>
+
+  
+  <script>
+  (function(){var st=document.querySelectorAll('.ib-st'),tr=document.getElementById('track'),bm=document.getElementById('beam'),i=0,t,D=3800;
+  function go(n){i=n;st.forEach(function(s,k){s.classList.remove('ib-on');if(k==n){void s.offsetWidth;s.classList.add('ib-on')}});
+  tr.style.transform='translateX(-'+n*20+'%)';var ok=n>0;bm.classList.toggle('ib-ok',ok);window.__ringStep&&window.__ringStep(n)}
+  function loop(){clearInterval(t);t=setInterval(function(){go((i+1)%5)},D)}
+  st.forEach(function(s,k){s.onclick=function(){go(k);loop()};s.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();go(k);loop()}}});
+  go(0);loop();window.__goStep=function(n){go(n);loop()}})();
+  (function(){var S=<%- JSON.stringify(agentTypes.map(function(a){ return { n: a.name, d: a.description }; })).replace(/</g, "\\u003c") %>,n=S.length;if(!n)return;var r=document.getElementById('ring'),cnt=document.getElementById('cnt'),nk=document.getElementById('nk'),nd=document.getElementById('nd'),nc=document.getElementById('nc'),now=document.querySelector('.ib-now'),cards=[],seg=[],k=0,tm,NS='http://www.w3.org/2000/svg',R=40,full=2*Math.PI/n,gap=.13;
+  function pt(a){return[(50+R*Math.cos(a)).toFixed(2),(50+R*Math.sin(a)).toFixed(2)]}
+  for(var i=0;i<n;i++){var p=document.createElementNS(NS,'path'),a0=i*full+gap/2,a1=(i+1)*full-gap/2,s=pt(a0),e=pt(a1);p.setAttribute('d','M'+s[0]+' '+s[1]+'A'+R+' '+R+' 0 0 1 '+e[0]+' '+e[1]);p.setAttribute('class','ib-sg');(function(i){p.onclick=function(){window.__goStep(Math.floor(i*5/n))}})(i);r.appendChild(p);seg.push(p)}
+  function show(j){k=j;seg.forEach(function(p,x){p.setAttribute('class','ib-sg')});cnt.textContent=('0'+(j+1)).slice(-2);now.classList.add('ib-sw');setTimeout(function(){nk.textContent=S[j].n;nd.textContent=S[j].d;now.classList.remove('ib-sw')},180)}
+  var pg=document.createElementNS(NS,'circle'),C=2*Math.PI*R;pg.setAttribute('cx',50);pg.setAttribute('cy',50);pg.setAttribute('r',R);pg.setAttribute('fill','none');pg.setAttribute('stroke','var(--c)');pg.setAttribute('stroke-width',7);pg.style.pointerEvents='none';pg.style.filter='drop-shadow(0 0 5px var(--c))';pg.style.strokeDasharray=C;pg.style.strokeDashoffset=C;r.appendChild(pg);
+  var rt=[];window.__ringStep=function(s5){rt.forEach(clearTimeout);rt=[];pg.style.transition='none';pg.style.strokeDashoffset=C*(1-s5/5);void pg.getBoundingClientRect();pg.style.transition='stroke-dashoffset 3.8s linear';pg.style.strokeDashoffset=C*(1-(s5+1)/5);var a=Math.floor(s5*n/5),b=Math.floor((s5+1)*n/5)-1,c=b-a+1;for(var q=0;q<c;q++)(function(q){rt.push(setTimeout(function(){show(a+q)},q*3800/c))})(q)};
+  window.__ringStep(0)})();
+  </script>
+
+  <script>
+  (function(){
+    var GROUPS = <%- JSON.stringify(serviceGroups).replace(/</g, "\\u003c") %>;
+    var tabs = document.getElementById('svcTabs');
+    var cardsEl = document.getElementById('svcCards');
+    var emptyEl = document.getElementById('svcEmpty');
+    var search = document.getElementById('svcSearch');
+    var clearBtn = document.getElementById('svcSearchClear');
+    var countEl = document.getElementById('svcCount');
+    var titleEl = document.getElementById('svcTitle');
+    var descEl = document.getElementById('svcDesc');
+    var infoIcon = document.getElementById('svcInfoIcon');
+    if (!tabs || !cardsEl || !GROUPS || !GROUPS.length) return;
+
+    var activeKey = GROUPS[0].key;
+    var query = '';
+    var total = GROUPS.reduce(function (sum, group) { return sum + group.items.length; }, 0);
+
+    function iconFor(value) {
+      var v = String(value || '').toLowerCase();
+      if (v.indexOf('app') !== -1 || v.indexOf('layer') !== -1 || v.indexOf('window') !== -1 || v.indexOf('builder') !== -1) return '<i class="fa-solid fa-layer-group"></i>';
+      if (v.indexOf('calendar') !== -1 || v.indexOf('plan') !== -1) return '<i class="fa-solid fa-calendar-days"></i>';
+      if (v.indexOf('mail') !== -1 || v.indexOf('message') !== -1 || v.indexOf('chat') !== -1 || v.indexOf('inbox') !== -1) return '<i class="fa-solid fa-envelope"></i>';
+      if (v.indexOf('file') !== -1 || v.indexOf('document') !== -1 || v.indexOf('pdf') !== -1 || v.indexOf('doc') !== -1 || v.indexOf('note') !== -1) return '<i class="fa-solid fa-file-lines"></i>';
+      if (v.indexOf('map') !== -1 || v.indexOf('globe') !== -1 || v.indexOf('pin') !== -1 || v.indexOf('weather') !== -1) return '<i class="fa-solid fa-earth-americas"></i>';
+      if (v.indexOf('shopping') !== -1 || v.indexOf('basket') !== -1 || v.indexOf('cart') !== -1 || v.indexOf('grocery') !== -1 || v.indexOf('food') !== -1) return '<i class="fa-solid fa-cart-shopping"></i>';
+      if (v.indexOf('home') !== -1 || v.indexOf('house') !== -1) return '<i class="fa-solid fa-house"></i>';
+      if (v.indexOf('music') !== -1 || v.indexOf('play') !== -1) return '<i class="fa-solid fa-music"></i>';
+      if (v.indexOf('heart') !== -1 || v.indexOf('health') !== -1 || v.indexOf('fitness') !== -1) return '<i class="fa-solid fa-heart-pulse"></i>';
+      if (v.indexOf('wallet') !== -1 || v.indexOf('finance') !== -1 || v.indexOf('budget') !== -1 || v.indexOf('credit') !== -1) return '<i class="fa-solid fa-wallet"></i>';
+      if (v.indexOf('graduat') !== -1 || v.indexOf('learn') !== -1 || v.indexOf('study') !== -1 || v.indexOf('book') !== -1) return '<i class="fa-solid fa-graduation-cap"></i>';
+      if (v.indexOf('share') !== -1 || v.indexOf('social') !== -1) return '<i class="fa-solid fa-share-nodes"></i>';
+      if (v.indexOf('user') !== -1 || v.indexOf('family') !== -1 || v.indexOf('people') !== -1) return '<i class="fa-solid fa-users"></i>';
+      if (v.indexOf('plane') !== -1 || v.indexOf('travel') !== -1 || v.indexOf('flight') !== -1) return '<i class="fa-solid fa-plane"></i>';
+      if (v.indexOf('search') !== -1 || v.indexOf('seo') !== -1 || v.indexOf('research') !== -1) return '<i class="fa-solid fa-magnifying-glass"></i>';
+      if (v.indexOf('bot') !== -1 || v.indexOf('robot') !== -1 || v.indexOf('ai') !== -1) return '<i class="fa-solid fa-robot"></i>';
+      return '<i class="fa-solid fa-wand-magic-sparkles"></i>';
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function activeGroup() {
+      for (var i = 0; i < GROUPS.length; i += 1) {
+        if (GROUPS[i].key === activeKey) return GROUPS[i];
+      }
+      return GROUPS[0];
+    }
+
+    function matchesFor(group, q) {
+      if (!q) return group.items.slice();
+      if (group.name.toLowerCase().indexOf(q) !== -1) return group.items.slice();
+      return group.items.filter(function (item) {
+        return (item.type + ' ' + (item.shortDescription || '')).toLowerCase().indexOf(q) !== -1;
+      });
+    }
+
+    function render() {
+      var q = query.trim().toLowerCase();
+      var group = activeGroup();
+      if (!group) return;
+      var items = matchesFor(group, q);
+
+      if (q && !items.length) {
+        for (var g = 0; g < GROUPS.length; g += 1) {
+          var candidate = matchesFor(GROUPS[g], q);
+          if (candidate.length) {
+            group = GROUPS[g];
+            activeKey = group.key;
+            items = candidate;
+            break;
+          }
+        }
+      }
+
+      titleEl.textContent = group.name;
+      descEl.textContent = group.description || '';
+      infoIcon.innerHTML = iconFor(group.name);
+      countEl.textContent = 'Showing ' + items.length + ' of ' + total + ' services';
+      if (clearBtn) clearBtn.style.display = q ? 'inline-flex' : 'none';
+
+      Array.prototype.forEach.call(tabs.querySelectorAll('.svc-tab'), function (btn) {
+        var on = btn.getAttribute('data-cat') === group.key;
+        btn.classList.toggle('active', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      if (items.length) {
+        emptyEl.style.display = 'none';
+        cardsEl.style.display = 'grid';
+        cardsEl.innerHTML = items.map(function (item) {
+          return '<a href="#pricing" class="svc-card">'
+            + '<div class="svc-card-top"><span class="svc-card-ic">' + iconFor(item.iconName || item.type) + '</span>'
+            + '<span class="svc-card-tag">AI service</span></div>'
+            + '<h4>' + escapeHtml(item.type) + '</h4>'
+            + '<p>' + escapeHtml(item.shortDescription || 'A ready-to-use AI service for this task.') + '</p>'
+            + '<span class="svc-card-link">Explore service <span><i class="fa-solid fa-arrow-right"></i></span></span>'
+            + '</a>';
+        }).join('');
+      } else {
+        cardsEl.style.display = 'none';
+        emptyEl.style.display = 'flex';
+      }
+    }
+
+    tabs.addEventListener('click', function (event) {
+      var btn = event.target.closest('.svc-tab');
+      if (!btn) return;
+      activeKey = btn.getAttribute('data-cat');
+      render();
+    });
+
+    if (search) {
+      search.addEventListener('input', function () {
+        query = search.value || '';
+        render();
+      });
+    }
+
+    if (clearBtn) {
+      clearBtn.addEventListener('click', function () {
+        query = '';
+        if (search) search.value = '';
+        render();
+      });
+    }
+
+    var clearFilters = document.getElementById('svcClear');
+    if (clearFilters) {
+      clearFilters.addEventListener('click', function () {
+        query = '';
+        if (search) search.value = '';
+        activeKey = GROUPS[0].key;
+        render();
+      });
+    }
+
+    render();
+  })();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,240 @@
+[
+  {
+    "_id": "69784ff1047d46c8292ee59c",
+    "type": "E-Commerce Store",
+    "shortDescription": "Open an online store that looks great, lists your products and makes checkout simple.",
+    "iconName": "ShoppingCart",
+    "status": false,
+    "createdAt": "2026-01-27T05:41:05.256Z",
+    "updatedAt": "2026-04-06T04:00:03.185Z",
+    "__v": 0
+  },
+  {
+    "_id": "6981ed248cfd369ac8900362",
+    "type": "Corporate / Company",
+    "shortDescription": "Give your company a polished website that explains what you do and builds trust.",
+    "iconName": "Building2",
+    "status": false,
+    "createdAt": "2026-02-03T12:42:12.168Z",
+    "updatedAt": "2026-04-06T03:57:12.725Z",
+    "__v": 0
+  },
+  {
+    "_id": "6981ed6c8cfd369ac890036a",
+    "type": "Portfolio",
+    "shortDescription": "Show your best work in a portfolio that makes a strong first impression.",
+    "iconName": "Palette",
+    "status": false,
+    "createdAt": "2026-02-03T12:43:24.786Z",
+    "updatedAt": "2026-04-06T04:02:48.987Z",
+    "__v": 0
+  },
+  {
+    "_id": "6982e47ef832800b4ad33176",
+    "type": "Blog / Content Creator",
+    "shortDescription": "Publish articles and media on a site built to grow your audience.",
+    "iconName": "PenTool",
+    "status": false,
+    "createdAt": "2026-02-04T06:17:34.510Z",
+    "updatedAt": "2026-04-06T04:03:56.417Z",
+    "__v": 0
+  },
+  {
+    "_id": "698ea5c06e65d0de70719240",
+    "type": "Restaurant / Cafe",
+    "shortDescription": "Share your menu, atmosphere and booking details with hungry customers.",
+    "iconName": "Utensils",
+    "status": false,
+    "createdAt": "2026-02-13T04:17:04.210Z",
+    "updatedAt": "2026-04-06T04:01:22.915Z",
+    "__v": 0
+  },
+  {
+    "_id": "698ea5e86e65d0de70719247",
+    "type": "Digital Agency",
+    "shortDescription": "Showcase your services, results and client success stories in one place.",
+    "iconName": "Rocket",
+    "status": false,
+    "createdAt": "2026-02-13T04:17:44.690Z",
+    "updatedAt": "2026-02-20T05:50:01.532Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d32f3b3b5163f63d2c510c",
+    "type": "Startup / SaaS",
+    "shortDescription": "Present your product clearly with features, pricing and an easy path to sign-up.",
+    "iconName": "Rocket",
+    "status": false,
+    "createdAt": "2026-04-06T03:57:47.987Z",
+    "updatedAt": "2026-04-06T03:57:47.987Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d32fa93b5163f63d2c510f",
+    "type": "Agency / Consulting",
+    "shortDescription": "Highlight your expertise, projects and clients on a site that wins new business.",
+    "iconName": "Briefcase",
+    "status": false,
+    "createdAt": "2026-04-06T03:59:37.499Z",
+    "updatedAt": "2026-04-06T03:59:37.499Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d32fdf3b5163f63d2c5114",
+    "type": "Single Product",
+    "shortDescription": "Put one product in the spotlight and turn visitors into buyers.",
+    "iconName": "Package",
+    "status": false,
+    "createdAt": "2026-04-06T04:00:31.814Z",
+    "updatedAt": "2026-04-06T04:00:31.814Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d330313b5163f63d2c511c",
+    "type": "Hotel / Resort",
+    "shortDescription": "Show off your property and make it easy for guests to book their stay.",
+    "iconName": "Hotel",
+    "status": false,
+    "createdAt": "2026-04-06T04:01:53.692Z",
+    "updatedAt": "2026-04-06T04:01:53.692Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d330843b5163f63d2c5121",
+    "type": "Personal Brand",
+    "shortDescription": "Build a personal site that shares your story and grows your reputation.",
+    "iconName": "User",
+    "status": false,
+    "createdAt": "2026-04-06T04:03:16.493Z",
+    "updatedAt": "2026-04-06T04:03:16.493Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d330c83b5163f63d2c5126",
+    "type": "News / Magazine",
+    "shortDescription": "Publish news and stories on a clean, easy-to-read platform.",
+    "iconName": "Newspaper",
+    "status": false,
+    "createdAt": "2026-04-06T04:04:24.894Z",
+    "updatedAt": "2026-04-06T04:04:24.894Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d330f13b5163f63d2c5129",
+    "type": "Landing Page",
+    "shortDescription": "Turn campaign clicks into leads with a focused, persuasive landing page.",
+    "iconName": "LayoutTemplate",
+    "status": false,
+    "createdAt": "2026-04-06T04:05:05.125Z",
+    "updatedAt": "2026-04-06T04:05:05.125Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d331073b5163f63d2c512c",
+    "type": "App Showcase",
+    "shortDescription": "Show what your app can do and make it easy for people to download it.",
+    "iconName": "Smartphone",
+    "status": false,
+    "createdAt": "2026-04-06T04:05:27.587Z",
+    "updatedAt": "2026-04-06T04:05:27.587Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d3314b3b5163f63d2c5133",
+    "type": "Marketing / Lead Gen",
+    "shortDescription": "Capture more enquiries with clear calls to action and smart lead forms.",
+    "iconName": "Megaphone",
+    "status": false,
+    "createdAt": "2026-04-06T04:06:35.204Z",
+    "updatedAt": "2026-04-06T04:06:35.204Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d331793b5163f63d2c5136",
+    "type": "Medical / Clinic",
+    "shortDescription": "Give patients the information and confidence they need to book an appointment.",
+    "iconName": "Stethoscope",
+    "status": false,
+    "createdAt": "2026-04-06T04:07:21.903Z",
+    "updatedAt": "2026-04-06T04:07:21.903Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d331a43b5163f63d2c5139",
+    "type": "Fitness / Gym",
+    "shortDescription": "Promote your classes, trainers and memberships to people ready to get moving.",
+    "iconName": "Dumbbell",
+    "status": false,
+    "createdAt": "2026-04-06T04:08:04.620Z",
+    "updatedAt": "2026-04-06T04:08:04.620Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d331c53b5163f63d2c513c",
+    "type": "Salon / Spa",
+    "shortDescription": "Show your services, prices and available slots so clients can book with ease.",
+    "iconName": "Scissors",
+    "status": false,
+    "createdAt": "2026-04-06T04:08:37.174Z",
+    "updatedAt": "2026-04-06T04:08:37.174Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d331e83b5163f63d2c513f",
+    "type": "Real Estate",
+    "shortDescription": "List properties beautifully and help buyers find their next home.",
+    "iconName": "Home",
+    "status": false,
+    "createdAt": "2026-04-06T04:09:12.858Z",
+    "updatedAt": "2026-04-06T04:09:12.858Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d3322e3b5163f63d2c5142",
+    "type": "Education / Courses",
+    "shortDescription": "Promote your courses and make it simple for students to enrol.",
+    "iconName": "GraduationCap",
+    "status": false,
+    "createdAt": "2026-04-06T04:10:22.092Z",
+    "updatedAt": "2026-04-06T04:10:22.092Z",
+    "__v": 0
+  },
+  {
+    "_id": "69d3324a3b5163f63d2c5145",
+    "type": "Community / Membership",
+    "shortDescription": "Bring people together with memberships, discussions and exclusive content.",
+    "iconName": "Users",
+    "status": false,
+    "createdAt": "2026-04-06T04:10:50.618Z",
+    "updatedAt": "2026-04-06T04:10:50.618Z",
+    "__v": 0
+  },
+  {
+    "_id": "6ad5582d6cd95ab54c7aa249",
+    "type": "WordPress",
+    "slug": "project-wordpress",
+    "path": "",
+    "shortDescription": "Edit posts, pages and media on your WordPress site simply by asking your AI assistant.",
+    "iconName": "Globe",
+    "status": true,
+    "services": [],
+    "env": {},
+    "createdAt": "2026-10-20T00:00:00.000Z",
+    "updatedAt": "2026-10-20T00:00:00.000Z",
+    "__v": 0
+  },
+  {
+    "_id": "6ad5582d6cd95ab54c7aa24a",
+    "type": "SEO",
+    "slug": "project-seo",
+    "path": "",
+    "shortDescription": "Find the keywords, track the rankings and fix the issues that bring more visitors to your site.",
+    "iconName": "Search",
+    "status": true,
+    "services": [],
+    "env": {},
+    "createdAt": "2026-10-20T00:00:00.000Z",
+    "updatedAt": "2026-10-20T00:00:00.000Z",
+    "__v": 0
+  }
+]

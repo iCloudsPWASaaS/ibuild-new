@@ -1,0 +1,89 @@
+{
+  "app_name": "E-Commerce Store",
+  "description": "Online store with products, shopping cart, orders, and category browsing",
+  "auth_email": "admin@app-<ID>.com",
+  "auth_password": "AppUser@123",
+  "bucket_name": "app-<ID>",
+  "tables": [
+    {
+      "name": "users",
+      "description": "User profiles synced with Supabase Auth. id references auth.users",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "email", "type": "text", "unique": true },
+        { "name": "full_name", "type": "text" },
+        { "name": "avatar_url", "type": "text" },
+        { "name": "created_at", "type": "timestamptz" }
+      ],
+      "policies": ["Users can view own data", "Users can update own data"],
+      "features": ["User profile page", "Account settings"]
+    },
+    {
+      "name": "products",
+      "description": "Product catalog with pricing and stock",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "name", "type": "text" },
+        { "name": "description", "type": "text" },
+        { "name": "price", "type": "numeric" },
+        { "name": "image_url", "type": "text" },
+        { "name": "category", "type": "text" },
+        { "name": "stock", "type": "integer" },
+        { "name": "created_at", "type": "timestamptz" }
+      ],
+      "policies": ["Anyone can view products", "Staff can manage products"],
+      "features": ["Product listing grid", "Product detail page", "Search by name/category", "Stock indicator"]
+    },
+    {
+      "name": "orders",
+      "description": "Customer orders with status tracking",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "user_id", "type": "uuid", "references": "users.id" },
+        { "name": "status", "type": "text" },
+        { "name": "total", "type": "numeric" },
+        { "name": "created_at", "type": "timestamptz" }
+      ],
+      "policies": ["Users can view own orders", "Users can create orders"],
+      "features": ["Order history page", "Order detail with items", "Checkout flow"]
+    },
+    {
+      "name": "order_items",
+      "description": "Line items within an order",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "order_id", "type": "uuid", "references": "orders.id" },
+        { "name": "product_id", "type": "uuid", "references": "products.id" },
+        { "name": "quantity", "type": "integer" },
+        { "name": "price", "type": "numeric" }
+      ],
+      "policies": ["Users can view own order items", "Users can create order items"],
+      "features": ["Displayed inside order detail"]
+    },
+    {
+      "name": "categories",
+      "description": "Product categories for browsing",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "name", "type": "text" },
+        { "name": "slug", "type": "text", "unique": true },
+        { "name": "description", "type": "text" }
+      ],
+      "policies": ["Anyone can view categories"],
+      "features": ["Category sidebar/filter", "Category pages"]
+    }
+  ],
+  "pages": [
+    { "route": "/", "name": "Home", "description": "Hero banner, featured products, categories" },
+    { "route": "/products", "name": "Products", "description": "Product grid with search and category filter" },
+    { "route": "/products/[id]", "name": "Product Detail", "description": "Product info, add to cart" },
+    { "route": "/cart", "name": "Cart", "description": "View cart, update quantities, checkout" },
+    { "route": "/orders", "name": "Orders", "description": "Order history for logged-in users" },
+    { "route": "/orders/[id]", "name": "Order Detail", "description": "Order items and status" },
+    { "route": "/account", "name": "Account", "description": "User profile and settings" },
+    { "route": "/auth/login", "name": "Login", "description": "Sign in with email/password" },
+    { "route": "/auth/register", "name": "Register", "description": "Create new account" }
+  ],
+  "supabase_sdk_import": "import { createClient } from '@supabase/supabase-js'",
+  "client_init_hint": "Use createClient with NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY"
+}

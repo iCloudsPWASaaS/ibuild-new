@@ -1,0 +1,300 @@
+[
+  {
+    "_id": "69bcd0d7152a73a69d04de7c",
+    "type": "header",
+    "label": "Header",
+    "variants": [
+      "split",
+      "classic",
+      "centered",
+      "minimal",
+      "sticky"
+    ],
+    "category": "layout",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:11.730Z",
+    "updatedAt": "2026-03-20T04:45:11.730Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d7152a73a69d04de7f",
+    "type": "hero",
+    "label": "Hero Section",
+    "variants": [
+      "centered",
+      "media",
+      "split",
+      "minimal",
+      "business",
+      "ecommerce",
+      "portfolio",
+      "restaurant",
+      "realestate",
+      "saas",
+      "agency",
+      "consulting",
+      "gym",
+      "education",
+      "clinic",
+      "salon",
+      "event",
+      "startup"
+    ],
+    "category": "top",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:11.968Z",
+    "updatedAt": "2026-03-20T04:45:11.968Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d7152a73a69d04de82",
+    "type": "about",
+    "label": "About Section",
+    "variants": [
+      "split",
+      "centered",
+      "timeline",
+      "stats",
+      "minimal"
+    ],
+    "category": "content",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.000Z",
+    "updatedAt": "2026-03-20T04:45:12.000Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de84",
+    "type": "blog",
+    "label": "Blog",
+    "variants": [
+      "grid",
+      "cards",
+      "list",
+      "featured",
+      "minimal"
+    ],
+    "category": "content",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.033Z",
+    "updatedAt": "2026-03-20T04:45:12.033Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de86",
+    "type": "cta",
+    "label": "Call To Action",
+    "variants": [
+      "centered",
+      "split",
+      "boxed"
+    ],
+    "category": "conversion",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.067Z",
+    "updatedAt": "2026-03-20T04:45:12.067Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de88",
+    "type": "contact",
+    "label": "Contact",
+    "variants": [
+      "centered",
+      "split",
+      "minimal"
+    ],
+    "category": "conversion",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.098Z",
+    "updatedAt": "2026-03-20T04:45:12.098Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de8a",
+    "type": "faq",
+    "label": "FAQ",
+    "variants": [
+      "accordion",
+      "grid",
+      "minimal"
+    ],
+    "category": "support",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.130Z",
+    "updatedAt": "2026-03-20T04:45:12.130Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de8c",
+    "type": "features",
+    "label": "Features",
+    "variants": [
+      "grid",
+      "cards",
+      "list",
+      "timeline"
+    ],
+    "category": "content",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.161Z",
+    "updatedAt": "2026-03-20T04:45:12.161Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de8e",
+    "type": "gallery",
+    "label": "Gallery",
+    "variants": [
+      "grid",
+      "masonry",
+      "slider"
+    ],
+    "category": "media",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.222Z",
+    "updatedAt": "2026-03-20T04:45:12.222Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de90",
+    "type": "pricing",
+    "label": "Pricing",
+    "variants": [
+      "cards",
+      "comparison",
+      "minimal"
+    ],
+    "category": "conversion",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.254Z",
+    "updatedAt": "2026-03-20T04:45:12.254Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de92",
+    "type": "products",
+    "label": "Products",
+    "variants": [
+      "grid",
+      "carousel",
+      "split",
+      "featured",
+      "minimal"
+    ],
+    "category": "content",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.285Z",
+    "updatedAt": "2026-03-20T04:45:12.285Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de94",
+    "type": "services",
+    "label": "Services",
+    "variants": [
+      "cards",
+      "split",
+      "icons"
+    ],
+    "category": "content",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.320Z",
+    "updatedAt": "2026-03-20T04:45:12.320Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de96",
+    "type": "stats",
+    "label": "Stats / Counters",
+    "variants": [
+      "split",
+      "grid",
+      "inline",
+      "cards",
+      "minimal"
+    ],
+    "category": "content",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.353Z",
+    "updatedAt": "2026-03-20T04:45:12.353Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de98",
+    "type": "team",
+    "label": "Team",
+    "variants": [
+      "grid",
+      "cards",
+      "minimal"
+    ],
+    "category": "content",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.386Z",
+    "updatedAt": "2026-03-20T04:45:12.386Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de9a",
+    "type": "testimonials",
+    "label": "Testimonials",
+    "variants": [
+      "grid",
+      "carousel",
+      "minimal"
+    ],
+    "category": "social-proof",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.418Z",
+    "updatedAt": "2026-03-20T04:45:12.418Z",
+    "__v": 0
+  },
+  {
+    "_id": "69bcd0d8152a73a69d04de9c",
+    "type": "footer",
+    "label": "Footer",
+    "variants": [
+      "classic",
+      "columns",
+      "minimal"
+    ],
+    "category": "layout",
+    "isPremium": false,
+    "isActive": true,
+    "order": 0,
+    "createdAt": "2026-03-20T04:45:12.453Z",
+    "updatedAt": "2026-03-20T04:45:12.453Z",
+    "__v": 0
+  }
+]

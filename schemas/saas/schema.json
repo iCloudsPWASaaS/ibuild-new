@@ -1,0 +1,92 @@
+{
+  "app_name": "SaaS Dashboard",
+  "description": "Multi-tenant SaaS app with teams, projects, and task management",
+  "auth_email": "admin@app-<ID>.com",
+  "auth_password": "AppUser@123",
+  "bucket_name": "app-<ID>",
+  "tables": [
+    {
+      "name": "profiles",
+      "description": "User profiles extending Supabase Auth",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "email", "type": "text", "unique": true },
+        { "name": "full_name", "type": "text" },
+        { "name": "avatar_url", "type": "text" },
+        { "name": "role", "type": "text" }
+      ],
+      "policies": ["Users can view own profile", "Users can update own profile"],
+      "features": ["Profile page", "Avatar upload"]
+    },
+    {
+      "name": "teams",
+      "description": "Organizations that own projects",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "name", "type": "text" },
+        { "name": "slug", "type": "text", "unique": true },
+        { "name": "owner_id", "type": "uuid", "references": "profiles.id" }
+      ],
+      "policies": ["Team members can view team", "Owner can manage team"],
+      "features": ["Team settings", "Create team"]
+    },
+    {
+      "name": "team_members",
+      "description": "Membership join table between profiles and teams",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "team_id", "type": "uuid", "references": "teams.id" },
+        { "name": "profile_id", "type": "uuid", "references": "profiles.id" },
+        { "name": "role", "type": "text" }
+      ],
+      "policies": ["Team members can view roster", "Owner can manage members"],
+      "features": ["Member list", "Invite members", "Role management"]
+    },
+    {
+      "name": "projects",
+      "description": "Projects within a team",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "team_id", "type": "uuid", "references": "teams.id" },
+        { "name": "name", "type": "text" },
+        { "name": "description", "type": "text" },
+        { "name": "status", "type": "text" },
+        { "name": "created_at", "type": "timestamptz" },
+        { "name": "updated_at", "type": "timestamptz" }
+      ],
+      "policies": ["Team members can view projects", "Team members can create/update projects"],
+      "features": ["Project list", "Project detail", "Create project"]
+    },
+    {
+      "name": "tasks",
+      "description": "Tasks within a project with assignment and priority",
+      "columns": [
+        { "name": "id", "type": "uuid", "primary_key": true },
+        { "name": "project_id", "type": "uuid", "references": "projects.id" },
+        { "name": "title", "type": "text" },
+        { "name": "description", "type": "text" },
+        { "name": "assignee_id", "type": "uuid", "references": "profiles.id" },
+        { "name": "status", "type": "text" },
+        { "name": "priority", "type": "text" },
+        { "name": "due_date", "type": "timestamptz" }
+      ],
+      "policies": ["Team members can view/create/update tasks"],
+      "features": ["Task board (kanban)", "Task detail", "Drag-and-drop status", "Assignment"]
+    }
+  ],
+  "pages": [
+    { "route": "/", "name": "Dashboard", "description": "Overview stats, recent activity" },
+    { "route": "/teams", "name": "Teams", "description": "List of user's teams" },
+    { "route": "/teams/new", "name": "New Team", "description": "Create a team" },
+    { "route": "/teams/[id]", "name": "Team Detail", "description": "Team settings, members, projects" },
+    { "route": "/projects", "name": "Projects", "description": "All projects across teams" },
+    { "route": "/projects/[id]", "name": "Project Detail", "description": "Project with task board" },
+    { "route": "/projects/[id]/tasks/new", "name": "New Task", "description": "Create task in project" },
+    { "route": "/tasks/[id]", "name": "Task Detail", "description": "Task info, edit, comments" },
+    { "route": "/account", "name": "Account", "description": "Profile and settings" },
+    { "route": "/auth/login", "name": "Login", "description": "Sign in" },
+    { "route": "/auth/register", "name": "Register", "description": "Create account" }
+  ],
+  "supabase_sdk_import": "import { createClient } from '@supabase/supabase-js'",
+  "client_init_hint": "Use createClient with NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY"
+}

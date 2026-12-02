@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+
+# Secrets / local environment
+.env
+.env.*
+!.env.example
+login_details.txt
+coolify-labels.txt
+extra.txt
+
+# Sensitive database snapshots
+database/settings.json
+database/apikeysettings.json
+database/paymentgateways.json
+database/admins.json
+
+# Runtime / user data
+uploads/
+exportzip/
+
+# Nested generated projects
+project-mongo/
+project-supa-auth/
+project-supa2/
+
+# Temp / tooling
+tmp_fix.mjs
+.vscode/
+.opencode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+coverage/
+dist/
+build/
+.next/

@@ -1,0 +1,6 @@
+{
+  "default": {
+    "promptPer1k": 0.001,
+    "completionPer1k": 0.005
+  }
+}
