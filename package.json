@@ -20,6 +20,7 @@
     "@google/generative-ai": "^0.24.1",
     "@paypal/checkout-server-sdk": "^1.0.3",
     "@supabase/supabase-js": "^2.109.0",
+    "@tailwindcss/cli": "^4.1.18",
     "archiver": "^7.0.1",
     "axios": "^1.13.2",
     "bcrypt": "^6.0.0",
@@ -56,13 +57,12 @@
     "razorpay": "^2.9.6",
     "sharp": "^0.34.5",
     "stripe": "^20.0.0",
+    "tailwindcss": "^4.1.18",
     "ua-parser-js": "^2.0.9"
   },
   "devDependencies": {
-    "@tailwindcss/cli": "^4.1.18",
     "autoprefixer": "^10.4.24",
-    "postcss": "^8.5.6",
-    "tailwindcss": "^4.1.18"
+    "postcss": "^8.5.6"
   },
   "engines": {
     "node": ">=18"
