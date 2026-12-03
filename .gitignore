@@ -17,7 +17,6 @@ database/admins.json
 
 # Runtime / user data
 uploads/
-exportzip/
 
 # Nested generated projects
 project-mongo/
