@@ -50,7 +50,7 @@ app.use("/", DashRoutes);
 app.use('/cron',require('./cron/cronroute'));
 app.use("/api/webhooks", require("./routes/webhookroute"));
 
-const PORT = process.env.PORT;
+const PORT = process.env.PORT || 5001;
 
 // No preview proxy and no on-server dev servers: apps are built and served by
 // Coolify, so this process only serves the Weblify API.
