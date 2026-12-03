@@ -3897,7 +3897,7 @@ exports.landingpage = async (req, res) => {
       Setting.findOne({}, { logo: 1, favicon: 1, companyName: 1, emailAddress: 1, contactNumber: 1, aboutcompany: 1, facebook: 1, instagram: 1, twitter: 1, linkedin: 1, youtube: 1 }).lean(),
       BusinessType.find({ status: true }, { type: 1, shortDescription: 1, iconName: 1, category: 1 }).lean(),
       AgentType.find({ status: true }, { name: 1, description: 1 }).sort({ name: 1 }).lean(),
-      Faq.find({}).sort({ createdAt: -1 }).limit(8).lean(),
+      Faq.find({}).sort({ createdAt: 1 }).limit(8).lean(),
       Blog.find({}).sort({ createdAt: -1 }).limit(3).lean(),
       SubscriptionPlan.find({ status: true }).sort({ order: 1, createdAt: 1 }).lean(),
     ]);

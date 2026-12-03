@@ -1,42 +1,66 @@
 [
   {
-    "_id": "6979ac9a34b386d8d27f510f",
-    "question": "Are the websites mobile responsive?",
-    "answer": "Absolutely. All websites created with IClouds AI are fully responsive and optimized for all screen sizes.",
-    "createdAt": "2026-01-28T06:28:42.944Z",
-    "updatedAt": "2026-02-13T05:50:56.407Z",
+    "_id": "6b10c1e9efe1cbba43c6e201",
+    "question": "What is IClouds AI Builder?",
+    "answer": "IClouds AI Builder is a desktop workspace that brings a full set of AI services to your Windows PC. You describe what you need in plain English, and the right AI helpers plan and complete the work for you.",
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-01-01T00:00:00.000Z",
     "__v": 0
   },
   {
-    "_id": "6979acb134b386d8d27f5112",
-    "question": "How does the AI website generation work?",
-    "answer": "You provide basic details like website type, description, and preferences. IClouds AI then generates layouts, content, and design automatically.",
-    "createdAt": "2026-01-28T06:29:05.016Z",
-    "updatedAt": "2026-02-13T05:49:45.243Z",
+    "_id": "6b10c1e9efe1cbba43c6e202",
+    "question": "Do I need coding or technical skills?",
+    "answer": "No. You explain the task the way you would to a person. IClouds AI selects the helpers, tools and steps, then shows you a simple plan to review before anything runs.",
+    "createdAt": "2026-01-02T00:00:00.000Z",
+    "updatedAt": "2026-01-02T00:00:00.000Z",
     "__v": 0
   },
   {
-    "_id": "6979acc534b386d8d27f5115",
-    "question": "Do I need coding or design experience to use IClouds AI?",
-    "answer": "No. IClouds AI is designed for beginners and professionals alike. Everything is automated and easy to customize using a simple interface.",
-    "createdAt": "2026-01-28T06:29:25.960Z",
-    "updatedAt": "2026-02-13T05:49:23.298Z",
+    "_id": "6b10c1e9efe1cbba43c6e203",
+    "question": "How do the desktop and Android apps work together?",
+    "answer": "Install both apps and sign in with the same account. On your PC, open IClouds AI Builder, click Connect phone, and scan the QR code with the Android app. Your phone becomes the remote while your computer does the work.",
+    "createdAt": "2026-01-03T00:00:00.000Z",
+    "updatedAt": "2026-01-03T00:00:00.000Z",
     "__v": 0
   },
   {
-    "_id": "6979ace034b386d8d27f5118",
-    "question": "What is IClouds AI?",
-    "answer": "IClouds AI is an AI-powered no-code website builder that helps you create professional, responsive websites in minutes without any coding skills.",
-    "createdAt": "2026-01-28T06:29:52.209Z",
-    "updatedAt": "2026-02-13T05:49:07.202Z",
+    "_id": "6b10c1e9efe1cbba43c6e204",
+    "question": "Do I need to keep my computer on?",
+    "answer": "Yes. Tasks run on your computer, so it needs to stay on and connected while you control it from your phone. Your work stays on your workstation, and your phone is the remote.",
+    "createdAt": "2026-01-04T00:00:00.000Z",
+    "updatedAt": "2026-01-04T00:00:00.000Z",
     "__v": 0
   },
   {
-    "_id": "698ebbe06e65d0de7071956a",
-    "question": "Can I export my website and host it anywhere?",
-    "answer": "Yes. You can download the complete source code and host your website on any platform or hosting provider.",
-    "createdAt": "2026-02-13T05:51:28.012Z",
-    "updatedAt": "2026-02-13T05:51:28.012Z",
+    "_id": "6b10c1e9efe1cbba43c6e205",
+    "question": "What kind of work can I get done?",
+    "answer": "You can work on app design, marketing, business and office tasks, bookings, reminders, research, documents, emails, planning and more — depending on the service you choose.",
+    "createdAt": "2026-01-05T00:00:00.000Z",
+    "updatedAt": "2026-01-05T00:00:00.000Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b10c1e9efe1cbba43c6e206",
+    "question": "Can I connect my own tools and API keys?",
+    "answer": "Yes. Open a service, tap Edit, and add your third-party API keys. You can also set the agent's character so its answers match the way you like to work.",
+    "createdAt": "2026-01-06T00:00:00.000Z",
+    "updatedAt": "2026-01-06T00:00:00.000Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b10c1e9efe1cbba43c6e207",
+    "question": "Am I in control of what the AI does?",
+    "answer": "Yes. You see the plan before it runs, and important actions such as sending messages, bookings or payments wait for your approval. Nothing important happens without your OK.",
+    "createdAt": "2026-01-07T00:00:00.000Z",
+    "updatedAt": "2026-01-07T00:00:00.000Z",
+    "__v": 0
+  },
+  {
+    "_id": "6b10c1e9efe1cbba43c6e208",
+    "question": "How do I preview my work on my phone?",
+    "answer": "Open Preview in the Android app and enter your development server's LAN address to see the result live. Keep your QR code and API keys private, and only share them with people you trust.",
+    "createdAt": "2026-01-08T00:00:00.000Z",
+    "updatedAt": "2026-01-08T00:00:00.000Z",
     "__v": 0
   }
 ]
