@@ -1,9 +1,9 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= companyName %> – Get everyday work done with AI</title>
+  <title><%= companyName %> � Get everyday work done with AI</title>
   <meta name="description" content="Tell IClouds AI what you need. Choose a service, explain it in plain English, and let AI prepare the steps, helpers and reminders.">
   <link rel="icon" type="image/png" href="<%= favicon ? favicon : '/images/logos/favicon.png' %>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,11 +53,13 @@
   <header class="site-header">
     <div class="container nav">
       <a href="/" class="brand" aria-label="<%= companyName %> home">
-        <img src="<%= logo ? logo : '/images/logos/logo.png' %>" alt="<%= companyName %> logo">
-        <div>
-          <div class="brand-name"><%= companyName %></div>
-          <div class="brand-tag">AI services made simple</div>
-        </div>
+        <span class="brand-logo">
+          <img src="<%= logo ? logo : '/images/logos/logo.png' %>" alt="<%= companyName %> logo">
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name"><%= companyName %></span>
+          <span class="brand-tag">AI services made simple</span>
+        </span>
       </a>
       <nav class="nav-links" aria-label="Primary">
         <a href="#how-it-works">How it works</a>
@@ -66,20 +68,23 @@
         <a href="#faq">FAQ</a>
       </nav>
       <div class="nav-actions">
+        <a href="#download" class="nav-cta">Get started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <button class="mobile-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <span class="menu-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
       </div>
     </div>
-    <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
       <div class="container">
-        <a href="#how-it-works">How it works</a>
-        <a href="#services">Services</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#faq">FAQ</a>
+        <a href="#how-it-works">How it works <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="#services">Services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="#pricing">Pricing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="#faq">FAQ <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="#download" class="mobile-menu-cta">Get started <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
       </div>
     </div>
   </header>
+  <div class="mobile-backdrop" id="mobileBackdrop" aria-hidden="true"></div>
 
   <main>
     <!-- HERO -->
@@ -88,7 +93,7 @@
         <div class="iclouds-banner-header">
           <h1>Every AI service, on your PC.<br><span>Connect once. Anywhere.</span></h1>
           <p>IClouds AI Builder brings a full set of AI services to your Windows PC. Connect your Android phone once, prompt in plain English, and get app design, marketing, business or office work done from anywhere.</p>
-          <div class="ib-downloads">
+          <div class="ib-downloads" id="download">
             <a class="ib-download ib-download-secondary" href="https://drive.google.com/file/d/1TSjKYuTNWRa8ojdhVzPioQVPbJ05B9JF/view?usp=sharing" target="_blank" rel="noopener noreferrer">
               <span class="ib-download-icon"><i class="fa-solid fa-desktop"></i></span>
               Download Windows App
@@ -195,7 +200,7 @@
               <div class="svc-search">
                 <span class="svc-search-ic"><i class="fa-solid fa-magnifying-glass"></i></span>
                 <input id="svcSearch" type="search" placeholder="Search AI services" aria-label="Search AI services" autocomplete="off">
-                <button id="svcSearchClear" type="button" aria-label="Clear search" style="display:none">×</button>
+                <button id="svcSearchClear" type="button" aria-label="Clear search" style="display:none">�</button>
               </div>
               <p class="svc-count" id="svcCount">Showing <%= firstGroup ? firstGroup.items.length : 0 %> of <%= totalServices %> services</p>
             </div>
@@ -235,7 +240,7 @@
         <div class="section-head center">
           <div class="kicker">Pricing</div>
           <h2>Pay for the AI work <span class="accent">you need.</span></h2>
-          <p class="section-desc">Choose how many AI services you want to run. AI usage is shown clearly — no website builder jargon.</p>
+          <p class="section-desc">Choose how many AI services you want to run. AI usage is shown clearly � no website builder jargon.</p>
         </div>
         <div class="center">
           <div class="pricing-toggle" role="group" aria-label="Billing cycle">
@@ -255,7 +260,7 @@
                 <% if(plan.originalPrice){ %><div class="orig"><%= plan.originalPrice %></div><% } %>
               </div>
               <div class="savings"><%= plan.savings || '\u00A0' %></div>
-              <a href="/loginpage" class="btn <%= plan.popular ? 'btn-primary' : 'btn-outline' %>"><%= plan.cta %></a>
+              <a href="#download" class="btn <%= plan.popular ? 'btn-primary' : 'btn-outline' %>"><%= plan.cta %></a>
               <div class="plan-feats">
                 <div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span><%= plan.serviceLabel %></span></div></div>
                 <div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span><%= plan.aiLabel %></span></div></div>
@@ -263,9 +268,9 @@
             </div>
           <% }); %>
           <% if(!(typeof monthlyPlans !== "undefined" && monthlyPlans && monthlyPlans.length)){ %>
-            <div class="plan"><h3>Free</h3><p class="desc">Get started with AI services.</p><div class="price-row"><div class="price">Free</div></div><div class="savings">&nbsp;</div><a href="/loginpage" class="btn btn-outline">Get Started</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>1 AI service / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>Limited AI usage</span></div></div></div></div>
-            <div class="plan popular"><div class="pop-badge">Most Popular</div><h3>Pro</h3><p class="desc">For individuals and teams running AI daily.</p><div class="price-row"><div class="price">$29</div></div><div class="savings">&nbsp;</div><a href="/loginpage" class="btn btn-primary">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>10 AI services / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>$20 AI usage / month</span></div></div></div></div>
-            <div class="plan"><h3>Business</h3><p class="desc">More services and usage for growing teams.</p><div class="price-row"><div class="price">$79</div></div><div class="savings">&nbsp;</div><a href="/loginpage" class="btn btn-outline">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>Unlimited AI services</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>$100 AI usage / month</span></div></div></div></div>
+            <div class="plan"><h3>Free</h3><p class="desc">Get started with AI services.</p><div class="price-row"><div class="price">Free</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-outline">Get Started</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>1 AI service / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>Limited AI usage</span></div></div></div></div>
+            <div class="plan popular"><div class="pop-badge">Most Popular</div><h3>Pro</h3><p class="desc">For individuals and teams running AI daily.</p><div class="price-row"><div class="price">$29</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-primary">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>10 AI services / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>$20 AI usage / month</span></div></div></div></div>
+            <div class="plan"><h3>Business</h3><p class="desc">More services and usage for growing teams.</p><div class="price-row"><div class="price">$79</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-outline">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>Unlimited AI services</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>$100 AI usage / month</span></div></div></div></div>
           <% } %>
         </div>
 
@@ -280,7 +285,7 @@
                 <% if(plan.originalPrice){ %><div class="orig"><%= plan.originalPrice %></div><% } %>
               </div>
               <div class="savings"><%= plan.savings || '\u00A0' %></div>
-              <a href="/loginpage" class="btn <%= plan.popular ? 'btn-primary' : 'btn-outline' %>"><%= plan.cta %></a>
+              <a href="#download" class="btn <%= plan.popular ? 'btn-primary' : 'btn-outline' %>"><%= plan.cta %></a>
               <div class="plan-feats">
                 <div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span><%= plan.serviceLabel %></span></div></div>
                 <div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span><%= plan.aiLabel %></span></div></div>
@@ -304,7 +309,7 @@
             {question:'Do I need coding or technical skills?', answer:'No. You explain the task the way you would to a person. IClouds AI selects the helpers, tools and steps, then shows you a simple plan to review before anything runs.'},
             {question:'How do the desktop and Android apps work together?', answer:'Install both apps and sign in with the same account. On your PC, open IClouds AI Builder, click Connect phone, and scan the QR code with the Android app. Your phone becomes the remote while your computer does the work.'},
             {question:'Do I need to keep my computer on?', answer:'Yes. Tasks run on your computer, so it needs to stay on and connected while you control it from your phone. Your work stays on your workstation, and your phone is the remote.'},
-            {question:'What kind of work can I get done?', answer:'You can work on app design, marketing, business and office tasks, bookings, reminders, research, documents, emails, planning and more — depending on the service you choose.'},
+            {question:'What kind of work can I get done?', answer:'You can work on app design, marketing, business and office tasks, bookings, reminders, research, documents, emails, planning and more � depending on the service you choose.'},
             {question:'Can I connect my own tools and API keys?', answer:'Yes. Open a service, tap Edit, and add your third-party API keys. You can also set the agent\'s character so its answers match the way you like to work.'},
             {question:'Am I in control of what the AI does?', answer:'Yes. You see the plan before it runs, and important actions such as sending messages, bookings or payments wait for your approval. Nothing important happens without your OK.'},
             {question:'How do I preview my work on my phone?', answer:'Open Preview in the Android app and enter your development server\'s LAN address to see the result live. Keep your QR code and API keys private, and only share them with people you trust.'}
@@ -378,7 +383,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>Copyright © <strong style="color:var(--primary)"><%= companyName %></strong> <%= new Date().getFullYear() %>. All rights reserved.</div>
+        <div>Copyright � <strong style="color:var(--primary)"><%= companyName %></strong> <%= new Date().getFullYear() %>. All rights reserved.</div>
         <div><a href="#services">AI services</a><a href="#pricing">Pricing</a></div>
       </div>
     </div>
@@ -564,6 +569,52 @@
       btn.addEventListener('click', function(){ select(btn.getAttribute('data-cycle')); });
     });
     select('monthly');
+  })();
+  </script>
+
+  <script>
+  (function(){
+    var header = document.querySelector('.site-header');
+    var toggle = document.getElementById('menuToggle');
+    var menu = document.getElementById('mobileMenu');
+    var backdrop = document.getElementById('mobileBackdrop');
+    if (!header || !toggle || !menu) return;
+
+    function setMenu(open) {
+      toggle.classList.toggle('is-open', open);
+      menu.classList.toggle('open', open);
+      if (backdrop) backdrop.classList.toggle('open', open);
+      document.body.classList.toggle('menu-open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      menu.setAttribute('aria-hidden', open ? 'false' : 'true');
+    }
+
+    toggle.addEventListener('click', function(){
+      setMenu(!menu.classList.contains('open'));
+    });
+
+    if (backdrop) {
+      backdrop.addEventListener('click', function(){ setMenu(false); });
+    }
+
+    menu.querySelectorAll('a').forEach(function(link){
+      link.addEventListener('click', function(){ setMenu(false); });
+    });
+
+    document.addEventListener('keydown', function(event){
+      if (event.key === 'Escape') setMenu(false);
+    });
+
+    window.addEventListener('resize', function(){
+      if (window.innerWidth > 768) setMenu(false);
+    });
+
+    function onScroll() {
+      header.classList.toggle('scrolled', window.scrollY > 8);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
   })();
   </script>
 </body>
