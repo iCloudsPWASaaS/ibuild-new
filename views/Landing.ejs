@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= companyName %> � Get everyday work done with AI</title>
+  <title><%= companyName %> ï¿½ Get everyday work done with AI</title>
   <meta name="description" content="Tell IClouds AI what you need. Choose a service, explain it in plain English, and let AI prepare the steps, helpers and reminders.">
   <link rel="icon" type="image/png" href="<%= favicon ? favicon : '/images/logos/favicon.png' %>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,7 +25,12 @@
   blogs = typeof blogs !== "undefined" && blogs ? blogs : [];
   monthlyPlans = typeof monthlyPlans !== "undefined" && monthlyPlans ? monthlyPlans : [];
   yearlyPlans = typeof yearlyPlans !== "undefined" && yearlyPlans ? yearlyPlans : [];
-  currencySymbol = typeof currencySymbol !== "undefined" && currencySymbol ? currencySymbol : "£";
+  const paidPlans = monthlyPlans.filter(function (p) { return p && !p.isFree && Number(p.priceValue) > 0; });
+  const examplePlan = paidPlans.length ? (paidPlans.filter(function (p) { return p.popular; })[0] || paidPlans[0]) : null;
+  const examplePrice = examplePlan ? Number(examplePlan.priceValue || 0) : 0;
+  const exampleCredits = examplePlan ? Number(examplePlan.aiCredits || 0) : 0;
+  const exampleAiUsd = examplePlan ? Number(examplePlan.aiAllowanceUsd || 0) : 0;
+  currencySymbol = typeof currencySymbol !== "undefined" && currencySymbol ? currencySymbol : "Â£";
   agentTypes = typeof agentTypes !== "undefined" && agentTypes ? agentTypes : [];
   serviceGroups = typeof serviceGroups !== "undefined" && serviceGroups ? serviceGroups : [];
   totalServices = typeof totalServices !== "undefined" && totalServices ? totalServices : serviceGroups.reduce(function (total, group) { return total + group.items.length; }, 0);
@@ -65,6 +70,7 @@
       <nav class="nav-links" aria-label="Primary">
         <a href="#how-it-works">How it works</a>
         <a href="#services">Services</a>
+        <a href="#credits">Credits</a>
         <a href="#custom-agents">Custom agents</a>
         <a href="#pricing">Pricing</a>
         <a href="#faq">FAQ</a>
@@ -80,6 +86,7 @@
       <div class="container">
         <a href="#how-it-works">How it works <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a href="#services">Services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        <a href="#credits">Credits <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a href="#custom-agents">Custom agents <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a href="#pricing">Pricing <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         <a href="#faq">FAQ <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
@@ -174,7 +181,6 @@
         <% const firstGroup = serviceGroups[0]; %>
         <div class="svc-head">
           <div>
-            <div class="kicker">AI Services</div>
             <h2>Find the right AI help for <span class="accent">every task.</span></h2>
           </div>
           <p class="section-desc">Explore <strong><%= totalServices %></strong> ready-to-use AI services grouped by what you need done. Search, compare, and choose the right helper in seconds.</p>
@@ -203,7 +209,7 @@
               <div class="svc-search">
                 <span class="svc-search-ic"><i class="fa-solid fa-magnifying-glass"></i></span>
                 <input id="svcSearch" type="search" placeholder="Search AI services" aria-label="Search AI services" autocomplete="off">
-                <button id="svcSearchClear" type="button" aria-label="Clear search" style="display:none">�</button>
+                <button id="svcSearchClear" type="button" aria-label="Clear search" style="display:none">ï¿½</button>
               </div>
               <p class="svc-count" id="svcCount">Showing <%= firstGroup ? firstGroup.items.length : 0 %> of <%= totalServices %> services</p>
             </div>
@@ -240,7 +246,6 @@
     <section id="custom-agents" class="section dark">
       <div class="container">
         <div class="section-head center">
-          <div class="kicker">Custom AI Service Agents</div>
           <h2>We build custom agents <span class="accent">around your business.</span></h2>
           <p class="section-desc">Have a workflow that off-the-shelf tools do not fit? Our team designs a service agent around how your business or personal process actually works.</p>
         </div>
@@ -288,13 +293,87 @@
       </div>
     </section>
 
+    <!-- CREDITS -->
+    <section id="credits" class="section">
+      <div class="container">
+        <div class="section-head center">
+          <h2>One plan. One wallet. <span class="accent">Any AI.</span></h2>
+          <p class="section-desc">Instead of paying Claude, Gemini and other AI companies separately, IClouds turns most of your plan into credits you can spend on any AI model. You only pay for the AI you actually use.</p>
+        </div>
+
+        <div class="credit-compare">
+          <article class="credit-card credit-card-old">
+            <span class="credit-badge">Paying separately (typical)</span>
+            <h3>3 bills, 3 wallets</h3>
+            <p>Each AI company keeps your money in its own account.</p>
+            <div class="credit-price-list">
+              <div class="credit-price-row"><span><i class="fa-solid fa-comment-dots"></i> Claude</span><b><%= currencySymbol %>20<small>/mo</small></b></div>
+              <div class="credit-price-row"><span><i class="fa-solid fa-gem"></i> Gemini</span><b><%= currencySymbol %>20<small>/mo</small></b></div>
+              <div class="credit-price-row"><span><i class="fa-solid fa-plus"></i> Another AI</span><b><%= currencySymbol %>20<small>/mo</small></b></div>
+            </div>
+            <div class="credit-total"><span>You pay</span><strong><%= currencySymbol %>60<small>/mo</small></strong></div>
+            <p class="credit-card-note">Unused credit stays stuck with each company.</p>
+          </article>
+
+          <div class="credit-vs" aria-hidden="true">VS</div>
+
+          <article class="credit-card credit-card-new">
+            <span class="credit-badge credit-badge-new">With IClouds</span>
+            <h3>1 bill, 1 wallet</h3>
+            <p>One plan that works with every AI model.</p>
+            <div class="credit-price-list">
+              <% if (examplePlan) { %>
+              <div class="credit-price-row"><span>Your plan</span><b><%= examplePlan.name %></b></div>
+              <div class="credit-price-row"><span>AI credits included</span><b><%= exampleCredits.toLocaleString() %></b></div>
+              <div class="credit-price-row"><span>Worth of AI usage</span><b>&asymp; <%= currencySymbol %><%= exampleAiUsd.toFixed(2) %></b></div>
+              <% } else { %>
+              <div class="credit-price-row"><span>AI credits included</span><b><%= Math.round(9 * 0.7 * 100).toLocaleString() %></b></div>
+              <div class="credit-price-row"><span>Worth of AI usage</span><b>&asymp; <%= currencySymbol %>6.30</b></div>
+              <% } %>
+            </div>
+            <div class="credit-total"><span>Plans from</span><strong><%= examplePlan ? examplePlan.price : currencySymbol + "9" %><small>/mo</small></strong></div>
+            <p class="credit-card-note">70% of your plan becomes AI credit. Top up only if you need more.</p>
+          </article>
+        </div>
+
+        <p class="credit-save-line"><i class="fa-solid fa-piggy-bank"></i> Two separate AI tools often cost <%= currencySymbol %>40+ a month, even if you barely use them. IClouds plans start at <%= examplePlan ? examplePlan.price : currencySymbol + "9" %>, and 70% of your plan becomes AI credit you can spend on any model.</p>
+
+        <div class="credit-steps">
+          <article class="credit-step">
+            <span class="credit-step-num">1</span>
+            <h3>Your plan becomes credits</h3>
+            <p>70% of your plan price turns into AI credits. 100 credits &asymp; <%= currencySymbol %>1 of AI usage.</p>
+          </article>
+          <article class="credit-step">
+            <span class="credit-step-num">2</span>
+            <h3>Spend with any AI</h3>
+            <p>Claude, Gemini and other models all use the same wallet. Pick the best AI for each job.</p>
+          </article>
+          <article class="credit-step">
+            <span class="credit-step-num">3</span>
+            <h3>Only pay for real use</h3>
+            <p>Credits are metered per request. Need more? Top up any amount, no new subscription.</p>
+          </article>
+        </div>
+        <p class="credit-steps-note">Free plan uses built-in free models. AI credits and top-ups apply to paid plans.</p>
+
+        <div class="credit-agent-note">
+          <span class="credit-agent-ic"><i class="fa-solid fa-robot"></i></span>
+          <div>
+            <strong>Running AI agents or background helpers?</strong>
+            <p>They use the same credits, so there is no second subscription. Every request is metered, so credits are only used when your agent actually works.</p>
+          </div>
+          <a href="#pricing" class="btn btn-primary">See plans <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
     <!-- PRICING -->
     <section id="pricing" class="section alt">
       <div class="container">
         <div class="section-head center">
-          <div class="kicker">Pricing</div>
           <h2>Pay for the AI work <span class="accent">you need.</span></h2>
-          <p class="section-desc">Choose how many service agents you want to run. AI credits are shown clearly � no website builder jargon.</p>
+          <p class="section-desc">Choose how many service agents you want to run. AI credits are shown clearly ï¿½ no website builder jargon.</p>
         </div>
         <div class="center">
           <div class="pricing-toggle" role="group" aria-label="Billing cycle">
@@ -324,9 +403,9 @@
             </div>
           <% }); %>
           <% if(!(typeof monthlyPlans !== "undefined" && monthlyPlans && monthlyPlans.length)){ %>
-            <div class="plan"><h3>Free</h3><p class="desc">Get started with AI service agents.</p><div class="price-row"><div class="price">Free</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-outline">Get Started</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>Service agents</strong><span>1 service agent / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI credits</strong><span>Free built-in models</span></div></div></div></div>
-            <div class="plan popular"><div class="pop-badge">Most Popular</div><h3>Pro</h3><p class="desc">For individuals and teams running AI daily.</p><div class="price-row"><div class="price"><%= currencySymbol %>29</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-primary">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>Service agents</strong><span>10 service agents / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI credits</strong><span>2,000 AI credits / month</span></div></div></div></div>
-            <div class="plan"><h3>Business</h3><p class="desc">More agents and usage for growing teams.</p><div class="price-row"><div class="price"><%= currencySymbol %>79</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-outline">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>Service agents</strong><span>Unlimited service agents</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI credits</strong><span>5,500 AI credits / month</span></div></div></div></div>
+            <div class="plan"><h3>Free</h3><p class="desc">Get started with AI service agents.</p><div class="price-row"><div class="price">Free</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-outline">Get Started</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>Service agents</strong><span>2 service agents / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI credits</strong><span>Free built-in models</span></div></div></div></div>
+            <div class="plan popular"><div class="pop-badge">Most Popular</div><h3>Pro</h3><p class="desc">For individuals and teams running AI daily.</p><div class="price-row"><div class="price"><%= currencySymbol %>9</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-primary">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>Service agents</strong><span>10 service agents / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI credits</strong><span><%= Math.round(9 * 0.7 * 100).toLocaleString() %> AI credits / month</span></div></div></div></div>
+            <div class="plan"><h3>Business</h3><p class="desc">More agents and usage for growing teams.</p><div class="price-row"><div class="price"><%= currencySymbol %>19</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-outline">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>Service agents</strong><span>Unlimited service agents</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI credits</strong><span><%= Math.round(19 * 0.7 * 100).toLocaleString() %> AI credits / month</span></div></div></div></div>
           <% } %>
         </div>
 
@@ -357,7 +436,6 @@
     <section id="faq" class="section">
       <div class="container">
         <div class="section-head center">
-          <div class="kicker">FAQ</div>
           <h2>Questions, <span class="accent">answered.</span></h2>
           <p class="section-desc">Everything you need to know about getting started with IClouds AI.</p>
         </div>
@@ -367,7 +445,7 @@
             {question:'Do I need coding or technical skills?', answer:'No. You explain the task the way you would to a person. IClouds AI selects the helpers, tools and steps, then shows you a simple plan to review before anything runs.'},
             {question:'How do the desktop and Android apps work together?', answer:'Install both apps and sign in with the same account. On your PC, open IClouds AI Builder, click Connect phone, and scan the QR code with the Android app. Your phone becomes the remote while your computer does the work.'},
             {question:'Do I need to keep my computer on?', answer:'Yes. Tasks run on your computer, so it needs to stay on and connected while you control it from your phone. Your work stays on your workstation, and your phone is the remote.'},
-            {question:'What kind of work can I get done?', answer:'You can work on app design, marketing, business and office tasks, bookings, reminders, research, documents, emails, planning and more � depending on the service you choose.'},
+            {question:'What kind of work can I get done?', answer:'You can work on app design, marketing, business and office tasks, bookings, reminders, research, documents, emails, planning and more ï¿½ depending on the service you choose.'},
             {question:'Can I connect my own tools and API keys?', answer:'Yes. Open a service, tap Edit, and add your third-party API keys. You can also set the agent\'s character so its answers match the way you like to work.'},
             {question:'Am I in control of what the AI does?', answer:'Yes. You see the plan before it runs, and important actions such as sending messages, bookings or payments wait for your approval. Nothing important happens without your OK.'},
             {question:'How do I preview my work on my phone?', answer:'Open Preview in the Android app and enter your development server\'s LAN address to see the result live. Keep your QR code and API keys private, and only share them with people you trust.'}
@@ -421,6 +499,7 @@
           <ul>
             <li><a href="#how-it-works">How it works</a></li>
             <li><a href="#services">Services</a></li>
+            <li><a href="#credits">Credits</a></li>
             <li><a href="#custom-agents">Custom agents</a></li>
             <li><a href="#pricing">Pricing</a></li>
             <li><a href="#faq">FAQ</a></li>
@@ -442,7 +521,7 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>Copyright � <strong style="color:var(--primary)"><%= companyName %></strong> <%= new Date().getFullYear() %>. All rights reserved.</div>
+        <div>Copyright ï¿½ <strong style="color:var(--primary)"><%= companyName %></strong> <%= new Date().getFullYear() %>. All rights reserved.</div>
         <div><a href="#services">AI services</a><a href="#pricing">Pricing</a></div>
       </div>
     </div>

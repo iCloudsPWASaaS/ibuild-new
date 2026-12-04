@@ -3929,11 +3929,14 @@ exports.landingpage = async (req, res) => {
         name: plan.name || "",
         description: plan.shortDescription || "",
         price: plan.isFree ? "Free" : `${currencySymbol}${whole(discounted)}`,
+        priceValue: plan.isFree ? 0 : whole(discounted),
         originalPrice: discount > 0 && !plan.isFree ? `${currencySymbol}${whole(price)}` : "",
         savings: discount > 0 ? `Save ${discount}%` : "",
         cta: plan.isFree ? "Get Started" : "Choose Plan",
         popular: !!plan.isPremium,
         isFree: !!plan.isFree,
+        aiCredits,
+        aiAllowanceUsd: aiLimit,
         serviceLabel: Number(websiteLimit || 0) === 0 ? "Unlimited service agents" : `${websiteLimit} service agent${Number(websiteLimit) === 1 ? "" : "s"} / ${period}`,
         aiLabel: plan.isFree
           ? "Free built-in models"
