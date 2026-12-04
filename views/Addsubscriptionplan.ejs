@@ -186,13 +186,13 @@
                                     </div>
                                 </div>
 
-                                <!-- WEBSITE LIMIT -->
+                                <!-- SERVICE AGENT LIMIT -->
                                 <div class="row mb-4 align-items-center border-bottom pb-3">
                                     <div class="col-md-3">
                                         <label class="fw-bold">
-                                            WebSite Limit <span class="text-danger">*</span>
+                                            Service Agent Limit <span class="text-danger">*</span>
                                         </label>
-                                        <div class="text-muted small">Max websites allowed per cycle.</div>
+                                        <div class="text-muted small">Max service agents allowed per cycle.</div>
                                     </div>
 
                                     <div class="col-md-4">
@@ -204,7 +204,7 @@
                                                 placeholder="Monthly Limit" required min="0">
                                         </div>
                                         <div class="text-muted small mt-1"><strong>Note:</strong> Enter <code>0</code>
-                                            for unlimited websites.</div>
+                                            for unlimited service agents.</div>
                                         <div class="invalid-feedback">Min 0 required</div>
                                     </div>
 
@@ -217,7 +217,7 @@
                                                 placeholder="Yearly Limit" required min="0">
                                         </div>
                                         <div class="text-muted small mt-1"><strong>Note:</strong> Enter <code>0</code>
-                                            for unlimited websites.</div>
+                                            for unlimited service agents.</div>
                                         <div class="invalid-feedback">Min 0 required</div>
                                     </div>
                                 </div>
@@ -227,9 +227,9 @@
                                 <div class="row mb-4 align-items-center border-bottom pb-3">
                                     <div class="col-md-3">
                                         <label class="fw-bold">
-                                            Deploy Storage Limit
+                                            Workspace Storage Limit
                                         </label>
-                                        <div class="text-muted small">Maximum deployed app source size in MB.</div>
+                                        <div class="text-muted small">Maximum workspace storage size in MB.</div>
                                     </div>
 
                                     <div class="col-md-4">
@@ -241,7 +241,7 @@
                                                 placeholder="e.g. 1024" min="0">
                                         </div>
                                         <div class="text-muted small mt-1"><strong>Note:</strong> Enter <code>0</code>
-                                            for unlimited deployed storage.</div>
+                                            for unlimited workspace storage.</div>
                                         <div class="invalid-feedback">Min 0 required</div>
                                     </div>
                                 </div>
@@ -249,8 +249,8 @@
                                <!-- max page -->
                                 <div class="row mb-4 align-items-center  pb-3">
                                     <div class="col-md-3">
-                                        <label class="fw-bold">Max Pages <span class="text-danger">*</span></label>
-                                        <div class="text-muted small">Set maximum pages allowed.</div>
+                                        <label class="fw-bold">Max Pages Per Agent <span class="text-danger">*</span></label>
+                                        <div class="text-muted small">Set maximum pages each service agent can generate.</div>
                                     </div>
 
                                     <!-- Monthly Max Pages -->
@@ -272,7 +272,7 @@
                                     <div class="col-md-3">
                                         <label class="fw-bold">Max Sections Per Page <span
                                                 class="text-danger">*</span></label>
-                                        <div class="text-muted small">Set maximum sections allowed per page.</div>
+                                        <div class="text-muted small">Set maximum sections allowed per generated page.</div>
                                     </div>
 
                                     <!-- Max Sections -->
@@ -287,6 +287,34 @@
                                         <div class="invalid-feedback">Required</div>
                                     </div>
 
+                                </div>
+
+                                <!-- CUSTOM AGENT DEVELOPMENT -->
+                                <div class="row mb-4 align-items-center border-bottom pb-3">
+                                    <div class="col-md-3">
+                                        <label class="fw-bold">Custom Agent Development</label>
+                                        <div class="text-muted small">Shown as a feature on the pricing page.</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check form-switch">
+                                            <input class="form-check-input" type="checkbox" name="serviceAgentDev"
+                                                id="serviceAgentDev" <%= plan && plan.serviceAgentDev ? 'checked' : '' %>>
+                                            <label class="form-check-label" for="serviceAgentDev">Included</label>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- SUPPORT LEVEL -->
+                                <div class="row mb-4 align-items-center border-bottom pb-3">
+                                    <div class="col-md-3">
+                                        <label class="fw-bold">Support Level</label>
+                                        <div class="text-muted small">Shown on the pricing page, e.g. Priority support.</div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <input type="text" class="form-control" name="supportLevel"
+                                            value="<%= plan ? (plan.supportLevel || '') : '' %>"
+                                            placeholder="e.g. Priority support">
+                                    </div>
                                 </div>
 
                                 <!-- PREMIUM -->

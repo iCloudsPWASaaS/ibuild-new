@@ -36,6 +36,7 @@ const APPS_ROOT = process.env.APPS_ROOT || "/app/apps";
 //helper
 const getTransporter = require("../helpers/EmailHelper");
 const sendResetLink = require("../helpers/SendResetLink");
+const { getAiAllowanceUsd, creditsFromUsd } = require("../helpers/SubscriptionPlan");
 const fs = require("fs");
 const path = require("path");
 const bcrypt = require("bcrypt");
@@ -1003,6 +1004,8 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
       storageLimit,
       maxPages,
       maxSectionsPerPage,
+      serviceAgentDev,
+      supportLevel,
       features,
       monthlyDiscount, // new
       yearlyDiscount, // new
@@ -1019,6 +1022,7 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
 
     const isPremiumValue = isPremium === "on";
     const isFreeValue = isFree === "on";
+    const serviceAgentDevValue = serviceAgentDev === "on";
     let monthlyPriceValue = monthlyPrice
     let yearlyPriceValue = yearlyPrice
     let yearlyWebsiteLimitValue = yearlyWebsiteLimit
@@ -1069,6 +1073,8 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
       plan.storageLimit = Number(storageLimit) || 0;
       plan.maxPages = maxPages;
       plan.maxSectionsPerPage = maxSectionsPerPage;
+      plan.serviceAgentDev = serviceAgentDevValue;
+      plan.supportLevel = supportLevel || "";
       plan.features = parsedFeatures;
       plan.monthlyDiscount = monthlyDiscount || 0; // set default 0 if empty
       plan.yearlyDiscount = yearlyDiscount || 0; // set default 0 if empty
@@ -1095,6 +1101,8 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
       storageLimit: Number(storageLimit) || 0,
       maxPages:maxPages,
       maxSectionsPerPage:maxSectionsPerPage,
+      serviceAgentDev: serviceAgentDevValue,
+      supportLevel: supportLevel || "",
       features: parsedFeatures,
       monthlyDiscount: monthlyDiscount || 0, // set default 0 if empty
       yearlyDiscount: yearlyDiscount || 0, // set default 0 if empty
@@ -1127,6 +1135,8 @@ exports.getSubscriptionJSON = async (req, res) => {
     ...p.toObject(),
     currencySymbol,
     currencyCode,
+    aiMonthlyCredits: creditsFromUsd(getAiAllowanceUsd(p, "monthly")),
+    aiYearlyCredits: creditsFromUsd(getAiAllowanceUsd(p, "yearly")),
   }));
   res.json({ data });
 };
@@ -2488,9 +2498,9 @@ module.exports.getUserDetails = async (req, res) => {
         totalWebsite: subscription.totalWebsite ?? 0,
         websiteCreated: subscription.websiteCreated ?? 0,
         aiUsage: subscription.aiUsage ?? {},
-        costLimit: subscription.billingType === "yearly"
-          ? Math.round(Number(subscription.planId?.yearlyPrice || 0) - Number(subscription.planId?.yearlyPrice || 0) * Number(subscription.planId?.yearlyDiscount || 0) / 100) * 0.8
-          : Math.round(Number(subscription.planId?.monthlyPrice || 0) - Number(subscription.planId?.monthlyPrice || 0) * Number(subscription.planId?.monthlyDiscount || 0) / 100) * 0.8,
+        costLimit: subscription.planId
+          ? getAiAllowanceUsd(subscription.planId, subscription.billingType)
+          : 0,
         storageUsage: subscription.storageUsage ?? 0,
         storageLimit: subscription.planId?.storageLimit ?? 0,
         billingType: subscription.billingType ?? "-",
@@ -3894,7 +3904,7 @@ function buildLandingServiceGroups(businessTypes) {
 exports.landingpage = async (req, res) => {
   try {
     const [setting, businessTypes, agentTypes, faqs, blogs, plans] = await Promise.all([
-      Setting.findOne({}, { logo: 1, favicon: 1, companyName: 1, emailAddress: 1, contactNumber: 1, aboutcompany: 1, facebook: 1, instagram: 1, twitter: 1, linkedin: 1, youtube: 1 }).lean(),
+      Setting.findOne({}, { logo: 1, favicon: 1, companyName: 1, emailAddress: 1, contactNumber: 1, aboutcompany: 1, facebook: 1, instagram: 1, twitter: 1, linkedin: 1, youtube: 1, currency: 1, currencySymbol: 1 }).lean(),
       BusinessType.find({ status: true }, { type: 1, shortDescription: 1, iconName: 1, category: 1 }).lean(),
       AgentType.find({ status: true }, { name: 1, description: 1 }).sort({ name: 1 }).lean(),
       Faq.find({}).sort({ createdAt: 1 }).limit(8).lean(),
@@ -3902,26 +3912,34 @@ exports.landingpage = async (req, res) => {
       SubscriptionPlan.find({ status: true }).sort({ order: 1, createdAt: 1 }).lean(),
     ]);
 
+    const currencySymbol = String(setting?.currencySymbol || "").trim() || "£";
+
     const formatPlan = (plan, billingCycle) => {
       const isMonthly = billingCycle === "monthly";
       const price = isMonthly ? Number(plan.monthlyPrice || 0) : Number(plan.yearlyPrice || 0);
       const discount = isMonthly ? Number(plan.monthlyDiscount || 0) : Number(plan.yearlyDiscount || 0);
       const discounted = discount > 0 ? Math.max(0, price - (price * discount) / 100) : price;
       const websiteLimit = isMonthly ? plan.monthlyWebsiteLimit : plan.yearlyWebsiteLimit;
-      const aiLimit = isMonthly ? plan.monthlyCostLimit : plan.yearlyCostLimit;
+      const aiLimit = getAiAllowanceUsd(plan, isMonthly ? "monthly" : "yearly");
       const period = plan.isFree || isMonthly ? "month" : "year";
+      const whole = (value) => Math.round(Number(value) || 0);
+      const aiCredits = creditsFromUsd(aiLimit);
       return {
         id: String(plan._id),
         name: plan.name || "",
         description: plan.shortDescription || "",
-        price: plan.isFree ? "Free" : `$${discounted.toFixed(discounted % 1 ? 2 : 0)}`,
-        originalPrice: discount > 0 && !plan.isFree ? `$${price.toFixed(price % 1 ? 2 : 0)}` : "",
+        price: plan.isFree ? "Free" : `${currencySymbol}${whole(discounted)}`,
+        originalPrice: discount > 0 && !plan.isFree ? `${currencySymbol}${whole(price)}` : "",
         savings: discount > 0 ? `Save ${discount}%` : "",
         cta: plan.isFree ? "Get Started" : "Choose Plan",
         popular: !!plan.isPremium,
         isFree: !!plan.isFree,
-        serviceLabel: Number(websiteLimit || 0) === 0 ? "Unlimited AI services" : `${websiteLimit} AI service${Number(websiteLimit) === 1 ? "" : "s"} / ${period}`,
-        aiLabel: Number(aiLimit || 0) === 0 ? "Unlimited AI usage" : `$${aiLimit} AI usage / ${period}`,
+        serviceLabel: Number(websiteLimit || 0) === 0 ? "Unlimited service agents" : `${websiteLimit} service agent${Number(websiteLimit) === 1 ? "" : "s"} / ${period}`,
+        aiLabel: plan.isFree
+          ? "Free built-in models"
+          : `${aiCredits.toLocaleString()} AI credits / ${period}`,
+        customAgent: !!plan.serviceAgentDev,
+        supportLabel: plan.supportLevel || "",
       };
     };
 
@@ -3934,6 +3952,8 @@ exports.landingpage = async (req, res) => {
       about: setting?.aboutcompany || "IClouds AI helps anyone turn a plain-English request into a clear plan, the right AI helpers and a service that is ready to run.",
       email: setting?.emailAddress || "",
       phone: setting?.contactNumber || "",
+      currency: setting?.currency || "",
+      currencySymbol,
       socials: {
         facebook: setting?.facebook || "",
         instagram: setting?.instagram || "",

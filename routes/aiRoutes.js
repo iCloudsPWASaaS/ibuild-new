@@ -45,6 +45,10 @@ async function proxy(req, res) {
     res.status(403).json({ success: false, message: "Subscription expired" });
     return;
   }
+  if (subscription.isFree || subscription.planId?.isFree) {
+    res.status(403).json({ success: false, message: "OpenRouter models are available on paid plans only." });
+    return;
+  }
 
   await ensureAiPeriod(subscription);
 

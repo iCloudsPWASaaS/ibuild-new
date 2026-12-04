@@ -25,6 +25,7 @@
   blogs = typeof blogs !== "undefined" && blogs ? blogs : [];
   monthlyPlans = typeof monthlyPlans !== "undefined" && monthlyPlans ? monthlyPlans : [];
   yearlyPlans = typeof yearlyPlans !== "undefined" && yearlyPlans ? yearlyPlans : [];
+  currencySymbol = typeof currencySymbol !== "undefined" && currencySymbol ? currencySymbol : "£";
   agentTypes = typeof agentTypes !== "undefined" && agentTypes ? agentTypes : [];
   serviceGroups = typeof serviceGroups !== "undefined" && serviceGroups ? serviceGroups : [];
   totalServices = typeof totalServices !== "undefined" && totalServices ? totalServices : serviceGroups.reduce(function (total, group) { return total + group.items.length; }, 0);
@@ -240,7 +241,7 @@
         <div class="section-head center">
           <div class="kicker">Pricing</div>
           <h2>Pay for the AI work <span class="accent">you need.</span></h2>
-          <p class="section-desc">Choose how many AI services you want to run. AI usage is shown clearly � no website builder jargon.</p>
+          <p class="section-desc">Choose how many service agents you want to run. AI credits are shown clearly � no website builder jargon.</p>
         </div>
         <div class="center">
           <div class="pricing-toggle" role="group" aria-label="Billing cycle">
@@ -262,15 +263,17 @@
               <div class="savings"><%= plan.savings || '\u00A0' %></div>
               <a href="#download" class="btn <%= plan.popular ? 'btn-primary' : 'btn-outline' %>"><%= plan.cta %></a>
               <div class="plan-feats">
-                <div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span><%= plan.serviceLabel %></span></div></div>
-                <div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span><%= plan.aiLabel %></span></div></div>
+                <div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>Service agents</strong><span><%= plan.serviceLabel %></span></div></div>
+                <div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI credits</strong><span><%= plan.aiLabel %></span></div></div>
+                <% if(plan.customAgent){ %><div class="pfeat"><div class="ic"><i class="fa-solid fa-code"></i></div><div><strong>Custom agent development</strong><span>Built by our team</span></div></div><% } %>
+                <% if(plan.supportLabel){ %><div class="pfeat"><div class="ic"><i class="fa-solid fa-headset"></i></div><div><strong>Support</strong><span><%= plan.supportLabel %></span></div></div><% } %>
               </div>
             </div>
           <% }); %>
           <% if(!(typeof monthlyPlans !== "undefined" && monthlyPlans && monthlyPlans.length)){ %>
-            <div class="plan"><h3>Free</h3><p class="desc">Get started with AI services.</p><div class="price-row"><div class="price">Free</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-outline">Get Started</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>1 AI service / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>Limited AI usage</span></div></div></div></div>
-            <div class="plan popular"><div class="pop-badge">Most Popular</div><h3>Pro</h3><p class="desc">For individuals and teams running AI daily.</p><div class="price-row"><div class="price">$29</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-primary">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>10 AI services / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>$20 AI usage / month</span></div></div></div></div>
-            <div class="plan"><h3>Business</h3><p class="desc">More services and usage for growing teams.</p><div class="price-row"><div class="price">$79</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-outline">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span>Unlimited AI services</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span>$100 AI usage / month</span></div></div></div></div>
+            <div class="plan"><h3>Free</h3><p class="desc">Get started with AI service agents.</p><div class="price-row"><div class="price">Free</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-outline">Get Started</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>Service agents</strong><span>1 service agent / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI credits</strong><span>Free built-in models</span></div></div></div></div>
+            <div class="plan popular"><div class="pop-badge">Most Popular</div><h3>Pro</h3><p class="desc">For individuals and teams running AI daily.</p><div class="price-row"><div class="price"><%= currencySymbol %>29</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-primary">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>Service agents</strong><span>10 service agents / month</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI credits</strong><span>2,000 AI credits / month</span></div></div></div></div>
+            <div class="plan"><h3>Business</h3><p class="desc">More agents and usage for growing teams.</p><div class="price-row"><div class="price"><%= currencySymbol %>79</div></div><div class="savings">&nbsp;</div><a href="#download" class="btn btn-outline">Choose Plan</a><div class="plan-feats"><div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>Service agents</strong><span>Unlimited service agents</span></div></div><div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI credits</strong><span>5,500 AI credits / month</span></div></div></div></div>
           <% } %>
         </div>
 
@@ -287,8 +290,10 @@
               <div class="savings"><%= plan.savings || '\u00A0' %></div>
               <a href="#download" class="btn <%= plan.popular ? 'btn-primary' : 'btn-outline' %>"><%= plan.cta %></a>
               <div class="plan-feats">
-                <div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>AI services</strong><span><%= plan.serviceLabel %></span></div></div>
-                <div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI usage</strong><span><%= plan.aiLabel %></span></div></div>
+                <div class="pfeat"><div class="ic"><i class="fa-solid fa-robot"></i></div><div><strong>Service agents</strong><span><%= plan.serviceLabel %></span></div></div>
+                <div class="pfeat"><div class="ic"><i class="fa-solid fa-bolt"></i></div><div><strong>AI credits</strong><span><%= plan.aiLabel %></span></div></div>
+                <% if(plan.customAgent){ %><div class="pfeat"><div class="ic"><i class="fa-solid fa-code"></i></div><div><strong>Custom agent development</strong><span>Built by our team</span></div></div><% } %>
+                <% if(plan.supportLabel){ %><div class="pfeat"><div class="ic"><i class="fa-solid fa-headset"></i></div><div><strong>Support</strong><span><%= plan.supportLabel %></span></div></div><% } %>
               </div>
             </div>
           <% }); %>

@@ -3,10 +3,10 @@
     "_id": "6981c9a08cfd369ac88ff78c",
     "order": 3,
     "name": "Business",
-    "shortDescription": "Build unlimited websites with full flexibility, powerful features, and complete design freedom.",
+    "shortDescription": "Unlimited service agents with bespoke design from our team, plus 24/7 priority support for your business.",
     "isFree": false,
     "monthlyPrice": 19,
-    "yearlyPrice": 149,
+    "yearlyPrice": 599,
     "monthlyWebsiteLimit": 0,
     "yearlyWebsiteLimit": 0,
     "monthlyCostLimit": 0,
@@ -41,8 +41,10 @@
     },
     "status": true,
     "monthlyDiscount": 30,
-    "yearlyDiscount": 30,
+    "yearlyDiscount": 0,
     "isPremium": false,
+    "serviceAgentDev": true,
+    "supportLevel": "24/7 priority support",
     "billingType": [
       "monthly",
       "yearly"
@@ -55,7 +57,7 @@
     "_id": "6981e1218cfd369ac88ffd68",
     "order": 2,
     "name": "Pro",
-    "shortDescription": "Create professional websites with advanced customization and greater control over design and content.",
+    "shortDescription": "Scale faster with more service agents, advanced customization, and full control over every build.",
     "isFree": false,
     "monthlyPrice": 9,
     "yearlyPrice": 79,
@@ -95,6 +97,8 @@
     "monthlyDiscount": 20,
     "yearlyDiscount": 20,
     "isPremium": true,
+    "serviceAgentDev": false,
+    "supportLevel": "Priority support",
     "billingType": [
       "monthly",
       "yearly"
@@ -107,7 +111,7 @@
     "_id": "69ca5b98e595de8e213676f3",
     "order": 1,
     "name": "Starter",
-    "shortDescription": "Start building AI-powered websites with essential tools and basic customization options.",
+    "shortDescription": "Launch your first AI service agents with essential tools, a guided setup, and everything you need to get started.",
     "isFree": true,
     "monthlyPrice": 0,
     "yearlyPrice": 0,
@@ -147,6 +151,8 @@
     "monthlyDiscount": 0,
     "yearlyDiscount": 0,
     "isPremium": false,
+    "serviceAgentDev": false,
+    "supportLevel": "Community support",
     "billingType": [
       "monthly",
       "yearly"

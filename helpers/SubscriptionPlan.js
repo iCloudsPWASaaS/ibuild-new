@@ -1,5 +1,9 @@
 const PRICING = require("../config/aimodelpricing.json");
 
+const AI_MARGIN = 0.3;
+const AI_ALLOWANCE_RATIO = 1 - AI_MARGIN;
+const CREDITS_PER_USD = 100;
+
 function getFinalPrice(plan, billingType = "monthly") {
   const price = Number((billingType === "yearly" ? plan?.yearlyPrice : plan?.monthlyPrice) || 0);
   const discount = Number((billingType === "yearly" ? plan?.yearlyDiscount : plan?.monthlyDiscount) || 0);
@@ -9,7 +13,21 @@ function getFinalPrice(plan, billingType = "monthly") {
 }
 
 function getAiAllowanceUsd(plan, billingType = "monthly") {
-  return Number((getFinalPrice(plan, billingType) * 0.8).toFixed(2));
+  if (plan?.isFree) return 0;
+  return Number((getFinalPrice(plan, billingType) * AI_ALLOWANCE_RATIO).toFixed(2));
+}
+
+function getAiTopupChargeUsd(creditUsd) {
+  const credit = Number(creditUsd) || 0;
+  return Number((credit / AI_ALLOWANCE_RATIO).toFixed(2));
+}
+
+function creditsFromUsd(usd) {
+  return Math.round((Number(usd) || 0) * CREDITS_PER_USD);
+}
+
+function usdFromCredits(credits) {
+  return Number(((Number(credits) || 0) / CREDITS_PER_USD).toFixed(2));
 }
 
 function estimateCostFromUsage(usage, model = "") {
@@ -48,8 +66,14 @@ function createFreshAiUsage(previous, billingType = "monthly") {
 }
 
 module.exports = {
+  AI_MARGIN,
+  AI_ALLOWANCE_RATIO,
+  CREDITS_PER_USD,
   getFinalPrice,
   getAiAllowanceUsd,
+  getAiTopupChargeUsd,
+  creditsFromUsd,
+  usdFromCredits,
   estimateCostFromUsage,
   createFreshAiUsage,
 };

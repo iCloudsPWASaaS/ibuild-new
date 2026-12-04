@@ -40,7 +40,7 @@ const passport = require("passport");
 const GoogleStrategy = require("passport-google-oauth20").Strategy;
 
 const sendTemplateEmail = require("../helpers/SendResetLink");
-const { getFinalPrice, getAiAllowanceUsd } = require("../helpers/SubscriptionPlan");
+const { getFinalPrice, getAiAllowanceUsd, getAiTopupChargeUsd, creditsFromUsd } = require("../helpers/SubscriptionPlan");
 
 // -----------------------------
 // GET SIGNUP PAGE SECTION
@@ -794,6 +794,7 @@ module.exports.getProfile = async (req, res) => {
         endDate: subscription.endDate,
         status: subscription.status,
         isActive: true,
+        isFree: Boolean(plan.isFree),
         gateway: subscription.gateway || null,
         stripeCustomerId: subscription.stripeCustomerId || null,
         stripeSubscriptionId: subscription.stripeSubscriptionId || null,
@@ -822,6 +823,10 @@ module.exports.getProfile = async (req, res) => {
         topupCredit,
         aiCostRemaining: planRemaining,
         totalAiRemaining,
+        aiCredits: creditsFromUsd(costLimit),
+        planSpendCredits: creditsFromUsd(planSpend),
+        topupCredits: creditsFromUsd(topupCredit),
+        remainingCredits: creditsFromUsd(totalAiRemaining),
       };
     }
     res.json({
@@ -1531,6 +1536,7 @@ function getPlanLimits(plan, type = "M") {
   return {
     websites: Number.isFinite(websites) ? websites : 0,
     aiSpendUsd: Number.isFinite(aiSpend) ? aiSpend : 0,
+    aiCredits: plan?.isFree ? 0 : creditsFromUsd(aiSpend),
   };
 }
 exports.getPricingPlans = async (req, res) => {
@@ -2694,8 +2700,11 @@ module.exports.createPayment = async (req, res) => {
       if (!activeSubscription) {
         return res.status(403).json({ success: false, message: "An active plan is required to buy AI usage." });
       }
+      if (activeSubscription.isFree) {
+        return res.status(403).json({ success: false, message: "Upgrade to a paid plan to buy AI usage." });
+      }
       const paymentData = await createStripeTopupPayment({
-        amount: Number((credit * 1.2).toFixed(2)),
+        amount: getAiTopupChargeUsd(credit),
         aiCreditUsd: credit,
         productId: activeSubscription.planId,
         billingType: activeSubscription.billingType,

@@ -43,6 +43,8 @@ const SubscriptionPlanSchema = new mongoose.Schema(
     monthlyCostLimit: { type: Number, default: 0, min: 0 },
     yearlyCostLimit: { type: Number, default: 0, min: 0 },
     storageLimit: { type: Number, default: 0, min: 0 },
+    serviceAgentDev: { type: Boolean, default: false },
+    supportLevel: { type: String, default: "", trim: true },
 
 
     maxPages: {

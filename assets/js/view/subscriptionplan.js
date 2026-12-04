@@ -29,12 +29,12 @@ $(document).ready(function () {
             {
                 data: null,
                 render: row => {
-                    const finalMonthly = Math.round(Number(row.monthlyPrice||0) - Number(row.monthlyPrice||0) * Number(row.monthlyDiscount||0)/100);
-                    const finalYearly = Math.round(Number(row.yearlyPrice||0) - Number(row.yearlyPrice||0) * Number(row.yearlyDiscount||0)/100);
+                    const aiMonthly = row.isFree ? "Free built-in models" : `${Number(row.aiMonthlyCredits || 0).toLocaleString()} credits/mo`;
+                    const aiYearly = row.isFree ? "" : ` · ${Number(row.aiYearlyCredits || 0).toLocaleString()} credits/yr`;
                     return `
-          Websites: ${row.monthlyWebsiteLimit == 0 ? "Unlimited" : row.monthlyWebsiteLimit}/mo<br>
-          AI usage: ${row.currencySymbol}${finalMonthly*0.8}/mo · ${row.currencySymbol}${finalYearly*0.8}/yr<br>
-          Deploy Storage: ${Number(row.storageLimit || 0) === 0 ? "Unlimited" : `${Number(row.storageLimit)} MB`}
+          Service Agents: ${row.monthlyWebsiteLimit == 0 ? "Unlimited" : row.monthlyWebsiteLimit}/mo<br>
+          AI credits: ${aiMonthly}${aiYearly}<br>
+          Workspace Storage: ${Number(row.storageLimit || 0) === 0 ? "Unlimited" : `${Number(row.storageLimit)} MB`}
         `;
                 },
             },
