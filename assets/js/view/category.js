@@ -45,9 +45,8 @@ $(document).ready(function () {
     return name;
   };
 
-  const applyAgentType = () => {
-    const $option = $("#categoryName").find("option:selected");
-    let meta = $option.data("agentType");
+  const selectedAgentTypeMeta = () => {
+    let meta = $("#categoryName").find("option:selected").data("agentType");
     if (typeof meta === "string") {
       try {
         meta = JSON.parse(meta);
@@ -55,12 +54,8 @@ $(document).ready(function () {
         meta = null;
       }
     }
-    if (!meta) return;
-
-    $("#categoryDescription").val(meta.description || "");
+    return meta || {};
   };
-
-  $("#categoryName").on("change", applyAgentType);
 
   // ================= DATATABLE =================
   if ($.fn.DataTable.isDataTable("#zero_config")) {
@@ -186,7 +181,7 @@ const data = {
       iconName: $("#iconName").val(),
       shortDescription: $("#shortDescription").val(),
       categoryName: String($("#categoryName").val() || "").trim(),
-      categoryDescription: $("#categoryDescription").val(),
+      categoryDescription: selectedAgentTypeMeta().description || "",
       status: $("#categoryStatus").is(":checked") ? "true" : "false",
       env: $("#env").val(),
       opencodeJson,
@@ -229,7 +224,6 @@ const data = {
     $("#type").val(row.type);
     $("#iconName").val(row.iconName);
     $("#shortDescription").val(row.shortDescription);
-    $("#categoryDescription").val(row.category?.description || "");
     $("#categoryName").val(ensureAgentTypeOption(row.category?.name)).trigger("change");
     $("#env").val(envToText(row.env));
     $("#opencodeJson").val(row.opencodeJson || "");
