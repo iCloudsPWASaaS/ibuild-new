@@ -34,6 +34,7 @@ $(document).ready(function () {
                     return `
           Service Agents: ${row.monthlyWebsiteLimit == 0 ? "Unlimited" : row.monthlyWebsiteLimit}/mo<br>
           AI credits: ${aiMonthly}${aiYearly}<br>
+          AI allowance: ${row.isFree ? "-" : `${row.aiAllowancePercentMonthly ?? 70}% / ${row.aiAllowancePercentYearly ?? 70}%`}<br>
           Workspace Storage: ${Number(row.storageLimit || 0) === 0 ? "Unlimited" : `${Number(row.storageLimit)} MB`}
         `;
                 },

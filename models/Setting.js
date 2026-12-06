@@ -14,6 +14,7 @@ const contactSchema = new mongoose.Schema({
   favicon: { type: String, default: "" },
   currency: { type: String, default: "" },
   currencySymbol: { type: String, default: "" },
+  currencyToUsdRate: { type: Number, default: 1, min: 0 },
   supportTime:{type:String , default:""},
   email: { type: String, required: true }, 
   password: { type: String, required: true },

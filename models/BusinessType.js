@@ -50,7 +50,17 @@ const BusinessSchema = new mongoose.Schema({
   agentsMd: { type: String, default: "" },
   // "How to use" steps shown to the client as plain text.
   instructions: { type: String, default: "" },
-  // Agent-type category used to group business types in admin/client listings.
+  // Linked agent type. This is the source of truth for the category; renaming
+  // the AgentType propagates to every business type that references it.
+  categoryId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "AgentType",
+    default: null,
+    index: true,
+  },
+  // Denormalised snapshot of the linked agent type, kept in sync on save and
+  // whenever the AgentType is renamed. Serves as a fallback for legacy records
+  // that predate `categoryId`.
   category: {
     name: { type: String, trim: true, default: "" },
     description: { type: String, trim: true, default: "" },

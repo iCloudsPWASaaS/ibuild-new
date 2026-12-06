@@ -16,6 +16,7 @@ function loadContact() {
       $("#googleMapLink").val(res.data.mapUrl);
       $("#currency").val(res.data.currency || "");
       $("#currencySymbol").val(res.data.currencySymbol || "");
+      $("#currencyToUsdRate").val(res.data.currencyToUsdRate ?? 1);
       $("#facebook").val(res.data.facebook || "");
       $("#instagram").val(res.data.instagram || "");
       $("#twitter").val(res.data.twitter || "");

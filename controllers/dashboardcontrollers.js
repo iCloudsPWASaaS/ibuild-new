@@ -36,7 +36,7 @@ const APPS_ROOT = process.env.APPS_ROOT || "/app/apps";
 //helper
 const getTransporter = require("../helpers/EmailHelper");
 const sendResetLink = require("../helpers/SendResetLink");
-const { getAiAllowanceUsd, creditsFromUsd } = require("../helpers/SubscriptionPlan");
+const { getAiAllowanceUsd, getCurrencyToUsdRate, creditsFromUsd } = require("../helpers/SubscriptionPlan");
 const fs = require("fs");
 const path = require("path");
 const bcrypt = require("bcrypt");
@@ -1009,6 +1009,8 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
       features,
       monthlyDiscount, // new
       yearlyDiscount, // new
+      aiAllowancePercentMonthly,
+      aiAllowancePercentYearly,
       isPremium,
       isFree
     } = req.body;
@@ -1023,6 +1025,14 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
     const isPremiumValue = isPremium === "on";
     const isFreeValue = isFree === "on";
     const serviceAgentDevValue = serviceAgentDev === "on";
+    const normalizeAllowancePercent = (value) => {
+      if (value === undefined || value === null || value === "") return 70;
+      const percent = Number(value);
+      if (!Number.isFinite(percent)) return 70;
+      return Math.min(100, Math.max(0, percent));
+    };
+    const aiAllowancePercentMonthlyValue = isFreeValue ? 0 : normalizeAllowancePercent(aiAllowancePercentMonthly);
+    const aiAllowancePercentYearlyValue = isFreeValue ? 0 : normalizeAllowancePercent(aiAllowancePercentYearly);
     let monthlyPriceValue = monthlyPrice
     let yearlyPriceValue = yearlyPrice
     let yearlyWebsiteLimitValue = yearlyWebsiteLimit
@@ -1078,6 +1088,8 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
       plan.features = parsedFeatures;
       plan.monthlyDiscount = monthlyDiscount || 0; // set default 0 if empty
       plan.yearlyDiscount = yearlyDiscount || 0; // set default 0 if empty
+      plan.aiAllowancePercentMonthly = aiAllowancePercentMonthlyValue;
+      plan.aiAllowancePercentYearly = aiAllowancePercentYearlyValue;
       plan.isPremium = isPremiumValue;
       plan.isFree = isFreeValue;
 
@@ -1106,6 +1118,8 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
       features: parsedFeatures,
       monthlyDiscount: monthlyDiscount || 0, // set default 0 if empty
       yearlyDiscount: yearlyDiscount || 0, // set default 0 if empty
+      aiAllowancePercentMonthly: aiAllowancePercentMonthlyValue,
+      aiAllowancePercentYearly: aiAllowancePercentYearlyValue,
       isPremium: isPremiumValue,
       isFree: isFreeValue,
 
@@ -1130,13 +1144,14 @@ exports.getSubscriptionJSON = async (req, res) => {
   const Settings = await Setting.findOne({});
   const currencySymbol = Settings?.currencySymbol;
   const currencyCode = Settings?.currency;
+  const currencyToUsdRate = getCurrencyToUsdRate(Settings);
 
   const data = all.map((p) => ({
     ...p.toObject(),
     currencySymbol,
     currencyCode,
-    aiMonthlyCredits: creditsFromUsd(getAiAllowanceUsd(p, "monthly")),
-    aiYearlyCredits: creditsFromUsd(getAiAllowanceUsd(p, "yearly")),
+    aiMonthlyCredits: creditsFromUsd(getAiAllowanceUsd(p, "monthly", currencyToUsdRate)),
+    aiYearlyCredits: creditsFromUsd(getAiAllowanceUsd(p, "yearly", currencyToUsdRate)),
   }));
   res.json({ data });
 };
@@ -1475,6 +1490,10 @@ module.exports.getSettingjson = async (req, res) => {
 module.exports.saveSetting = async (req, res) => {
   try {
     const payload = { ...req.body };
+    if (payload.currencyToUsdRate !== undefined) {
+      const rate = Number(payload.currencyToUsdRate);
+      payload.currencyToUsdRate = Number.isFinite(rate) && rate > 0 ? rate : 1;
+    }
     const existing = await Setting.findOne();
 
     // --- LOGO ---
@@ -1522,7 +1541,9 @@ module.exports.saveSetting = async (req, res) => {
 module.exports.getBusinessType = async (req, res) => {
   try {
     const admin = await Admin.find();
-    const agentTypes = await AgentType.find({ status: true }).sort({ name: 1 }).lean();
+    // Load every agent type (including disabled ones) so an existing business
+    // type can still show its linked agent type in the edit form.
+    const agentTypes = await AgentType.find().sort({ name: 1 }).lean();
     res.render("Businesstype", { admin, agentTypes });
   } catch (error) {
     console.log(error);
@@ -1534,12 +1555,33 @@ module.exports.getBusinessType = async (req, res) => {
 // ================================
 module.exports.getBusinessTypeJSON = async (req, res) => {
   try {
-    const businessTypes = await BusinessType.find().sort({
-      createdAt: -1,
-      _id: -1,
+    const businessTypes = await BusinessType.find()
+      .populate("categoryId", "name description iconName status")
+      .sort({
+        createdAt: -1,
+        _id: -1,
+      })
+      .lean();
+
+    // Resolve the linked agent type so the admin list always shows its
+    // current name/description (renames propagate automatically).
+    const data = businessTypes.map((item) => {
+      const linked =
+        item.categoryId && typeof item.categoryId === "object" ? item.categoryId : null;
+      const name = linked?.name || item.category?.name || "";
+      const description = linked?.description || item.category?.description || "";
+      return {
+        ...item,
+        category: { name, description },
+        categoryId: linked
+          ? String(linked._id)
+          : item.categoryId
+            ? String(item.categoryId)
+            : "",
+      };
     });
 
-    res.json({ data: businessTypes });
+    res.json({ data });
   } catch (err) {
     res.status(500).json({
       success: false,
@@ -1632,6 +1674,7 @@ module.exports.saveBusinessType = async (req, res) => {
       deploy,
       iconName,
       shortDescription,
+      categoryId,
       categoryName,
       categoryDescription,
       env,
@@ -1647,7 +1690,36 @@ module.exports.saveBusinessType = async (req, res) => {
       });
     }
 
-    if (!String(categoryName || "").trim()) {
+    // Resolve the linked agent type. The admin form sends `categoryId`; the
+    // name fallback keeps older clients working. The agent type is the source
+    // of truth for the category name/description.
+    let agentType = null;
+    const rawCategoryId = String(categoryId || "").trim();
+    if (rawCategoryId) {
+      try {
+        agentType = await AgentType.findById(rawCategoryId);
+      } catch (err) {
+        agentType = null;
+      }
+    }
+    if (!agentType) {
+      const requestedName = String(categoryName || "").trim();
+      if (requestedName) {
+        const escapedName = requestedName.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        agentType = await AgentType.findOne({
+          name: { $regex: new RegExp(`^${escapedName}$`, "i") },
+        });
+      }
+    }
+
+    const resolvedCategoryName = agentType
+      ? String(agentType.name || "").trim()
+      : String(categoryName || "").trim();
+    const resolvedCategoryDescription = agentType
+      ? String(agentType.description || "").trim()
+      : String(categoryDescription || "").trim();
+
+    if (!resolvedCategoryName) {
       return res.status(200).json({
         success: false,
         message: "Agent type is required",
@@ -1667,9 +1739,10 @@ module.exports.saveBusinessType = async (req, res) => {
       ...(deploy !== undefined && { deploy: deploy === true || deploy === "true" }),
       iconName,
       shortDescription,
+      categoryId: agentType ? agentType._id : null,
       category: {
-        name: String(categoryName || "").trim(),
-        description: String(categoryDescription || "").trim(),
+        name: resolvedCategoryName,
+        description: resolvedCategoryDescription,
       },
       env: parseEnvBlock(env),
       opencodeJson: normalisedOpencodeJson,
@@ -1830,10 +1903,34 @@ module.exports.saveAgentType = async (req, res) => {
     };
 
     if (id) {
+      const previous = await AgentType.findById(id).lean();
+      if (!previous) {
+        return res.json({ success: false, message: "Agent Type not found" });
+      }
+
       const agentType = await AgentType.findByIdAndUpdate(id, payload, { new: true });
       if (!agentType) {
         return res.json({ success: false, message: "Agent Type not found" });
       }
+
+      // Propagate the new name/description to every business type linked to
+      // this agent type, and backfill legacy records that matched by old name.
+      const filters = [{ categoryId: agentType._id }];
+      const nameChanged = String(previous.name || "") !== String(agentType.name || "");
+      if (nameChanged && previous.name) {
+        filters.push({ categoryId: null, "category.name": previous.name });
+      }
+      await BusinessType.updateMany(
+        { $or: filters },
+        {
+          $set: {
+            categoryId: agentType._id,
+            "category.name": String(agentType.name || "").trim(),
+            "category.description": String(agentType.description || "").trim(),
+          },
+        }
+      );
+
       return res.json({ success: true, message: "Agent Type updated successfully" });
     }
 
@@ -2481,6 +2578,8 @@ module.exports.getUserDetails = async (req, res) => {
     if (!user) return res.status(404).send("User not found");
 
     const admin = await Admin.find();
+    const setting = await Setting.findOne({}, { currencyToUsdRate: 1 }).lean();
+    const currencyToUsdRate = getCurrencyToUsdRate(setting);
 
     // Find active subscription
     const subscription = await UserSubscription.findOne({
@@ -2499,7 +2598,7 @@ module.exports.getUserDetails = async (req, res) => {
         websiteCreated: subscription.websiteCreated ?? 0,
         aiUsage: subscription.aiUsage ?? {},
         costLimit: subscription.planId
-          ? getAiAllowanceUsd(subscription.planId, subscription.billingType)
+          ? getAiAllowanceUsd(subscription.planId, subscription.billingType, currencyToUsdRate)
           : 0,
         storageUsage: subscription.storageUsage ?? 0,
         storageLimit: subscription.planId?.storageLimit ?? 0,
@@ -3865,7 +3964,12 @@ function buildLandingServiceGroups(businessTypes) {
   const grouped = new Map();
 
   (businessTypes || []).forEach((item) => {
-    const category = item.category || {};
+    const linked =
+      item.categoryId && typeof item.categoryId === "object" ? item.categoryId : null;
+    const category = {
+      name: linked?.name || item.category?.name,
+      description: linked?.description || item.category?.description,
+    };
     const name = String(category.name || "").trim();
     if (!name) return;
     if (!grouped.has(name)) {
@@ -3904,8 +4008,13 @@ function buildLandingServiceGroups(businessTypes) {
 exports.landingpage = async (req, res) => {
   try {
     const [setting, businessTypes, agentTypes, faqs, blogs, plans] = await Promise.all([
-      Setting.findOne({}, { logo: 1, favicon: 1, companyName: 1, emailAddress: 1, contactNumber: 1, aboutcompany: 1, facebook: 1, instagram: 1, twitter: 1, linkedin: 1, youtube: 1, currency: 1, currencySymbol: 1 }).lean(),
-      BusinessType.find({ status: true }, { type: 1, shortDescription: 1, iconName: 1, category: 1 }).lean(),
+      Setting.findOne({}, { logo: 1, favicon: 1, companyName: 1, emailAddress: 1, contactNumber: 1, aboutcompany: 1, facebook: 1, instagram: 1, twitter: 1, linkedin: 1, youtube: 1, currency: 1, currencySymbol: 1, currencyToUsdRate: 1 }).lean(),
+      BusinessType.find(
+        { status: true },
+        { type: 1, shortDescription: 1, iconName: 1, category: 1, categoryId: 1 }
+      )
+        .populate("categoryId", "name description")
+        .lean(),
       AgentType.find({ status: true }, { name: 1, description: 1 }).sort({ name: 1 }).lean(),
       Faq.find({}).sort({ createdAt: 1 }).limit(8).lean(),
       Blog.find({}).sort({ createdAt: -1 }).limit(3).lean(),
@@ -3914,16 +4023,23 @@ exports.landingpage = async (req, res) => {
 
     const currencySymbol = String(setting?.currencySymbol || "").trim() || "£";
 
+    const currencyToUsdRate = getCurrencyToUsdRate(setting);
+
     const formatPlan = (plan, billingCycle) => {
       const isMonthly = billingCycle === "monthly";
       const price = isMonthly ? Number(plan.monthlyPrice || 0) : Number(plan.yearlyPrice || 0);
       const discount = isMonthly ? Number(plan.monthlyDiscount || 0) : Number(plan.yearlyDiscount || 0);
       const discounted = discount > 0 ? Math.max(0, price - (price * discount) / 100) : price;
       const websiteLimit = isMonthly ? plan.monthlyWebsiteLimit : plan.yearlyWebsiteLimit;
-      const aiLimit = getAiAllowanceUsd(plan, isMonthly ? "monthly" : "yearly");
+      const aiLimit = getAiAllowanceUsd(plan, isMonthly ? "monthly" : "yearly", currencyToUsdRate);
       const period = plan.isFree || isMonthly ? "month" : "year";
       const whole = (value) => Math.round(Number(value) || 0);
       const aiCredits = creditsFromUsd(aiLimit);
+      const rawAllowancePercent = isMonthly ? plan.aiAllowancePercentMonthly : plan.aiAllowancePercentYearly;
+      const aiAllowancePercent =
+        rawAllowancePercent === undefined || rawAllowancePercent === null || rawAllowancePercent === ""
+          ? 70
+          : Math.min(100, Math.max(0, Number(rawAllowancePercent) || 0));
       return {
         id: String(plan._id),
         name: plan.name || "",
@@ -3937,10 +4053,13 @@ exports.landingpage = async (req, res) => {
         isFree: !!plan.isFree,
         aiCredits,
         aiAllowanceUsd: aiLimit,
+        aiAllowancePercent: plan.isFree ? 0 : aiAllowancePercent,
         serviceLabel: Number(websiteLimit || 0) === 0 ? "Unlimited service agents" : `${websiteLimit} service agent${Number(websiteLimit) === 1 ? "" : "s"} / ${period}`,
         aiLabel: plan.isFree
           ? "Free built-in models"
-          : `${aiCredits.toLocaleString()} AI credits / ${period}`,
+          : aiAllowancePercent === 0
+            ? "Unlimited AI credits"
+            : `${aiCredits.toLocaleString()} AI credits / ${period}`,
         customAgent: !!plan.serviceAgentDev,
         supportLabel: plan.supportLevel || "",
       };

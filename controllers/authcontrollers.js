@@ -40,7 +40,14 @@ const passport = require("passport");
 const GoogleStrategy = require("passport-google-oauth20").Strategy;
 
 const sendTemplateEmail = require("../helpers/SendResetLink");
-const { getFinalPrice, getAiAllowanceUsd, getAiTopupChargeUsd, creditsFromUsd } = require("../helpers/SubscriptionPlan");
+const {
+  getFinalPrice,
+  getAiAllowanceUsd,
+  getAiTopupChargeUsd,
+  getCurrencyToUsdRate,
+  usdToLocal,
+  creditsFromUsd,
+} = require("../helpers/SubscriptionPlan");
 
 // -----------------------------
 // GET SIGNUP PAGE SECTION
@@ -757,6 +764,9 @@ module.exports.getProfile = async (req, res) => {
         .json({ success: false, message: "User not found" });
     }
 
+    const setting = await Setting.findOne({}, { currencyToUsdRate: 1 }).lean();
+    const currencyToUsdRate = getCurrencyToUsdRate(setting);
+
     // -------------------------
     //  Get active subscription
     // -------------------------
@@ -780,8 +790,8 @@ module.exports.getProfile = async (req, res) => {
       const planSpend = Number(aiUsage.planSpend ?? aiCost);
       const topupSpend = Number(aiUsage.topupSpend || 0);
       const topupCredit = Number(aiUsage.topupCredit || 0);
-      const monthlyCostLimit = getAiAllowanceUsd(plan, "monthly");
-      const yearlyCostLimit = getAiAllowanceUsd(plan, "yearly");
+      const monthlyCostLimit = getAiAllowanceUsd(plan, "monthly", currencyToUsdRate);
+      const yearlyCostLimit = getAiAllowanceUsd(plan, "yearly", currencyToUsdRate);
       const costLimit = billingType === "yearly" ? yearlyCostLimit : monthlyCostLimit;
       const planRemaining = costLimit === 0 ? 0 : Math.max(0, costLimit - planSpend);
       const totalAiRemaining = costLimit === 0 ? 0 : planRemaining + topupCredit;
@@ -1529,9 +1539,9 @@ function calculatePercentageDiscount(price, percentage) {
 
 
 
-function getPlanLimits(plan, type = "M") {
+function getPlanLimits(plan, type = "M", currencyToUsdRate = 1) {
   const websites = Number((type === "Y" ? plan.yearlyWebsiteLimit : plan.monthlyWebsiteLimit) || 0);
-  const aiSpend = getAiAllowanceUsd(plan, type === "Y" ? "yearly" : "monthly");
+  const aiSpend = getAiAllowanceUsd(plan, type === "Y" ? "yearly" : "monthly", currencyToUsdRate);
 
   return {
     websites: Number.isFinite(websites) ? websites : 0,
@@ -1553,6 +1563,7 @@ exports.getPricingPlans = async (req, res) => {
 
     const setting = await Setting.findOne({});
     const currencySymbol = setting?.currencySymbol;
+    const currencyToUsdRate = getCurrencyToUsdRate(setting);
 
     let plans = await PricingPlan.find({ status: true }).sort({ order: 1 });
 
@@ -1605,7 +1616,7 @@ exports.getPricingPlans = async (req, res) => {
           }
         }
 
-        const limits = getPlanLimits(plan, "M");
+        const limits = getPlanLimits(plan, "M", currencyToUsdRate);
         let discounts = plan.monthlyDiscount;
         let finalprice = calculatePercentageDiscount(price, discounts);
         return {
@@ -1645,7 +1656,7 @@ exports.getPricingPlans = async (req, res) => {
             }
           }
         }
-        const limits = getPlanLimits(plan, "Y");
+        const limits = getPlanLimits(plan, "Y", currencyToUsdRate);
         let discounts = plan.yearlyDiscount;
         let finalprice = calculatePercentageDiscount(price, discounts);
         return {
@@ -1860,12 +1871,29 @@ module.exports.getBusinessTypeData = async (req, res) => {
         iconName: 1,
         shortDescription: 1,
         category: 1,
+        categoryId: 1,
       },
-    );
+    )
+      .populate("categoryId", "name description")
+      .lean();
+
+    // Resolve the linked agent type so clients always see the current name.
+    const data = BusinessTypeData.map((item) => {
+      const linked =
+        item.categoryId && typeof item.categoryId === "object" ? item.categoryId : null;
+      return {
+        ...item,
+        categoryId: linked ? linked._id : item.categoryId || null,
+        category: {
+          name: linked?.name || item.category?.name || "",
+          description: linked?.description || item.category?.description || "",
+        },
+      };
+    });
 
     res.json({
       success: true,
-      data: BusinessTypeData,
+      data,
     });
   } catch (err) {
     console.error("Get Categories Error:", err);
@@ -2683,6 +2711,13 @@ module.exports.createPayment = async (req, res) => {
         .status(400)
         .json({ success: false, message: "Missing fields" });
 
+    const setting = await Setting.findOne({}, { currency: 1, currencyToUsdRate: 1 }).lean();
+    const configuredCurrency = String(setting?.currency || "USD").toUpperCase();
+    if (String(currency).toUpperCase() !== configuredCurrency) {
+      return res.status(400).json({ success: false, message: "Invalid currency" });
+    }
+    const currencyToUsdRate = getCurrencyToUsdRate(setting);
+
     const isTopup = purchaseType === "ai_topup";
 
     if (isTopup) {
@@ -2704,7 +2739,7 @@ module.exports.createPayment = async (req, res) => {
         return res.status(403).json({ success: false, message: "Upgrade to a paid plan to buy AI usage." });
       }
       const paymentData = await createStripeTopupPayment({
-        amount: getAiTopupChargeUsd(credit),
+        amount: usdToLocal(getAiTopupChargeUsd(credit), currencyToUsdRate),
         aiCreditUsd: credit,
         productId: activeSubscription.planId,
         billingType: activeSubscription.billingType,
@@ -2973,6 +3008,7 @@ module.exports.getAllGateways = async (req, res) => {
 
     const currencySymbol = settings?.currencySymbol || "$";
     const currency = settings?.currency || "USD";
+    const currencyToUsdRate = getCurrencyToUsdRate(settings);
     const gateways = await PaymentGateway.find(
       { enabled: true },
       {
@@ -2986,6 +3022,7 @@ module.exports.getAllGateways = async (req, res) => {
       ...gw.toObject(),
       currencySymbol,
       currency,
+      currencyToUsdRate,
     }));
 
     res.json({

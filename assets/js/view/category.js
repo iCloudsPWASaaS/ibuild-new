@@ -31,30 +31,55 @@ $(document).ready(function () {
   };
 
   // ================= AGENT TYPE HELPERS =================
-  const ensureAgentTypeOption = (value) => {
-    const $select = $("#categoryName");
-    const name = String(value || "").trim();
-    if (!name) return "";
-    const exists = $select
-      .find("option")
-      .filter(function () {
-        return this.value === name;
-      })
-      .length;
-    if (!exists) $select.append($("<option>", { value: name, text: name }));
-    return name;
+  // Options are keyed by AgentType id. `data-name` / `data-description` mirror
+  // the agent type so the form can post a readable fallback.
+  const selectedAgentType = () => {
+    const $option = $("#categoryName option:selected");
+    return {
+      id: String($option.val() || "").trim(),
+      name: String($option.data("name") || $option.text() || "").trim(),
+      description: String($option.data("description") || "").trim(),
+    };
   };
 
-  const selectedAgentTypeMeta = () => {
-    let meta = $("#categoryName").find("option:selected").data("agentType");
-    if (typeof meta === "string") {
-      try {
-        meta = JSON.parse(meta);
-      } catch {
-        meta = null;
-      }
+  const selectAgentTypeForRow = (row) => {
+    const $select = $("#categoryName");
+    const linkedId = String(row.categoryId || "").trim();
+    if (linkedId && $select.find(`option[value="${linkedId}"]`).length) {
+      $select.val(linkedId);
+      return;
     }
-    return meta || {};
+
+    // Legacy rows store only the category name; match it against option text.
+    const name = String(row.category?.name || "").trim().toLowerCase();
+    const $match = $select
+      .find("option")
+      .filter(function () {
+        const optionName = String(
+          $(this).data("name") || $(this).text().replace(/\s*\(disabled\)\s*$/i, "")
+        )
+          .trim()
+          .toLowerCase();
+        return optionName === name;
+      })
+      .first();
+    if ($match.length) {
+      $select.val($match.val());
+      return;
+    }
+
+    // The linked agent type no longer exists; keep a readable placeholder.
+    if (row.category?.name) {
+      $select.append(
+        $("<option>", {
+          value: "",
+          text: row.category.name,
+          "data-name": row.category.name,
+          "data-description": row.category.description || "",
+        })
+      );
+      $select.val("");
+    }
   };
 
   // ================= DATATABLE =================
@@ -175,13 +200,15 @@ $(document).ready(function () {
       }
     }
 
-const data = {
+    const agentType = selectedAgentType();
+    const data = {
       id: $("#categoryId").val(),
       type: $("#type").val(),
       iconName: $("#iconName").val(),
       shortDescription: $("#shortDescription").val(),
-      categoryName: String($("#categoryName").val() || "").trim(),
-      categoryDescription: selectedAgentTypeMeta().description || "",
+      categoryId: agentType.id,
+      categoryName: agentType.name,
+      categoryDescription: agentType.description,
       status: $("#categoryStatus").is(":checked") ? "true" : "false",
       env: $("#env").val(),
       opencodeJson,
@@ -224,7 +251,7 @@ const data = {
     $("#type").val(row.type);
     $("#iconName").val(row.iconName);
     $("#shortDescription").val(row.shortDescription);
-    $("#categoryName").val(ensureAgentTypeOption(row.category?.name)).trigger("change");
+    selectAgentTypeForRow(row);
     $("#env").val(envToText(row.env));
     $("#opencodeJson").val(row.opencodeJson || "");
     $("#agentsMd").val(row.agentsMd || "");

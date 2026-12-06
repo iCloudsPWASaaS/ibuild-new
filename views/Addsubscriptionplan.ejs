@@ -186,6 +186,34 @@
                                     </div>
                                 </div>
 
+                                <!-- AI ALLOWANCE -->
+                                <div class="row mb-4 align-items-center pb-3 isFreeHidden">
+                                    <div class="col-md-3">
+                                        <label class="fw-bold">AI Allowance (%)</label>
+                                        <div class="text-muted small">
+                                            Share of the plan price given as AI credits. Enter <code>0</code> for unlimited.
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="d-md-none text-primary fw-bold">Monthly:</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">%</span>
+                                            <input type="number" class="form-control" name="aiAllowancePercentMonthly"
+                                                value="<%= plan ? (plan.aiAllowancePercentMonthly ?? 70) : 70 %>"
+                                                placeholder="70" min="0" max="100">
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <label class="d-md-none text-success fw-bold">Yearly:</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text">%</span>
+                                            <input type="number" class="form-control" name="aiAllowancePercentYearly"
+                                                value="<%= plan ? (plan.aiAllowancePercentYearly ?? 70) : 70 %>"
+                                                placeholder="70" min="0" max="100">
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <!-- SERVICE AGENT LIMIT -->
                                 <div class="row mb-4 align-items-center border-bottom pb-3">
                                     <div class="col-md-3">

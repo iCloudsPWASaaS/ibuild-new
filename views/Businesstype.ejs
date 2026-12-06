@@ -90,11 +90,10 @@
                     <select id="categoryName" class="form-select" required>
                       <option value="" disabled>Select an agent type</option>
                       <% (agentTypes || []).forEach(function (agentType) { %>
-                        <option value="<%= agentType.name %>"
-                          data-agent-type="<%= JSON.stringify({
-                            description: agentType.description || '',
-                            iconName: agentType.iconName || ''
-                          }) %>"><%= agentType.name %></option>
+                        <option value="<%= agentType._id %>"
+                          data-name="<%= agentType.name %>"
+                          data-description="<%= agentType.description || '' %>"
+                          data-status="<%= agentType.status ? 'true' : 'false' %>"><%= agentType.name %><%= agentType.status ? '' : ' (disabled)' %></option>
                       <% }) %>
                     </select>
                   </div>

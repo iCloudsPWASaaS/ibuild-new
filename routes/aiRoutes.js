@@ -2,8 +2,10 @@ const express = require("express");
 const verifyToken = require("../middewares/jwtverify");
 const UserSubscription = require("../models/UserSubscription");
 const AiUsageLog = require("../models/AiUsageLog");
+const Setting = require("../models/Setting");
 const {
   getAiAllowanceUsd,
+  getCurrencyToUsdRate,
   estimateCostFromUsage,
   createFreshAiUsage,
 } = require("../helpers/SubscriptionPlan");
@@ -34,7 +36,10 @@ async function proxy(req, res) {
   const subscription = await UserSubscription.findOne({
     userId: req.user._id,
     status: "active",
-  }).populate("planId", "name monthlyPrice yearlyPrice monthlyDiscount yearlyDiscount isFree");
+  }).populate(
+    "planId",
+    "name monthlyPrice yearlyPrice monthlyDiscount yearlyDiscount aiAllowancePercentMonthly aiAllowancePercentYearly isFree"
+  );
   if (!subscription) {
     res.status(403).json({ success: false, message: "No active subscription" });
     return;
@@ -52,9 +57,12 @@ async function proxy(req, res) {
 
   await ensureAiPeriod(subscription);
 
+  const setting = await Setting.findOne({}, { currencyToUsdRate: 1 }).lean();
+  const currencyToUsdRate = getCurrencyToUsdRate(setting);
+
   // 0 means unlimited, matching the website and storage limit semantics.
   const isYearly = subscription.billingType === "yearly";
-  const costLimit = getAiAllowanceUsd(subscription.planId, subscription.billingType);
+  const costLimit = getAiAllowanceUsd(subscription.planId, subscription.billingType, currencyToUsdRate);
   const aiCost = Number(subscription.aiUsage?.cost || 0);
   const planSpend = Number(subscription.aiUsage?.planSpend ?? aiCost);
   const topupCredit = Number(subscription.aiUsage?.topupCredit || 0);
@@ -107,7 +115,7 @@ async function proxy(req, res) {
 
   if (!upstream.body) {
     res.end();
-    await recordUsage(subscription, model, result);
+    await recordUsage(subscription, model, result, currencyToUsdRate);
     return;
   }
 
@@ -160,7 +168,7 @@ async function proxy(req, res) {
     }
   }
 
-  await recordUsage(subscription, model, result);
+  await recordUsage(subscription, model, result, currencyToUsdRate);
 }
 
 async function ensureAiPeriod(subscription) {
@@ -185,14 +193,14 @@ async function ensureAiPeriod(subscription) {
   await subscription.save();
 }
 
-async function recordUsage(subscription, model, result) {
+async function recordUsage(subscription, model, result, currencyToUsdRate = 1) {
   try {
     const generation = result.generationId ? await lookupGeneration(result.generationId) : undefined;
     const usage = normalizeUsage(generation, model) ?? normalizeUsage(result.usage, model);
 
     if (!usage) return;
 
-    const costLimit = getAiAllowanceUsd(subscription.planId, subscription.billingType);
+    const costLimit = getAiAllowanceUsd(subscription.planId, subscription.billingType, currencyToUsdRate);
     const currentPlanSpend = Number(subscription.aiUsage?.planSpend ?? subscription.aiUsage?.cost ?? 0);
     const currentTopupCredit = Number(subscription.aiUsage?.topupCredit || 0);
     const remainingPlan = costLimit === 0 ? usage.cost : Math.max(0, costLimit - currentPlanSpend);

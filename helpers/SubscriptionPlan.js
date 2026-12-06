@@ -2,6 +2,7 @@ const PRICING = require("../config/aimodelpricing.json");
 
 const AI_MARGIN = 0.3;
 const AI_ALLOWANCE_RATIO = 1 - AI_MARGIN;
+const DEFAULT_AI_ALLOWANCE_PERCENT = 70;
 const CREDITS_PER_USD = 100;
 
 function getFinalPrice(plan, billingType = "monthly") {
@@ -12,9 +13,36 @@ function getFinalPrice(plan, billingType = "monthly") {
   return Math.max(0, Math.round(price - (price * discount) / 100));
 }
 
-function getAiAllowanceUsd(plan, billingType = "monthly") {
+function getCurrencyToUsdRate(setting) {
+  const rate = Number(setting?.currencyToUsdRate);
+  return Number.isFinite(rate) && rate > 0 ? rate : 1;
+}
+
+function getAiAllowanceRatio(plan, billingType = "monthly") {
+  const raw =
+    billingType === "yearly" ? plan?.aiAllowancePercentYearly : plan?.aiAllowancePercentMonthly;
+  if (raw === undefined || raw === null || raw === "") return DEFAULT_AI_ALLOWANCE_PERCENT / 100;
+  const percent = Number(raw);
+  if (!Number.isFinite(percent)) return DEFAULT_AI_ALLOWANCE_PERCENT / 100;
+  return Math.min(100, Math.max(0, percent)) / 100;
+}
+
+function localToUsd(local, currencyToUsdRate = 1) {
+  const value = Number(local) || 0;
+  const rate = Number(currencyToUsdRate);
+  return Number((value * (Number.isFinite(rate) && rate > 0 ? rate : 1)).toFixed(2));
+}
+
+function usdToLocal(usd, currencyToUsdRate = 1) {
+  const value = Number(usd) || 0;
+  const rate = Number(currencyToUsdRate);
+  return Number((value / (Number.isFinite(rate) && rate > 0 ? rate : 1)).toFixed(2));
+}
+
+function getAiAllowanceUsd(plan, billingType = "monthly", currencyToUsdRate = 1) {
   if (plan?.isFree) return 0;
-  return Number((getFinalPrice(plan, billingType) * AI_ALLOWANCE_RATIO).toFixed(2));
+  const local = getFinalPrice(plan, billingType) * getAiAllowanceRatio(plan, billingType);
+  return localToUsd(local, currencyToUsdRate);
 }
 
 function getAiTopupChargeUsd(creditUsd) {
@@ -68,10 +96,15 @@ function createFreshAiUsage(previous, billingType = "monthly") {
 module.exports = {
   AI_MARGIN,
   AI_ALLOWANCE_RATIO,
+  DEFAULT_AI_ALLOWANCE_PERCENT,
   CREDITS_PER_USD,
   getFinalPrice,
+  getCurrencyToUsdRate,
+  getAiAllowanceRatio,
   getAiAllowanceUsd,
   getAiTopupChargeUsd,
+  localToUsd,
+  usdToLocal,
   creditsFromUsd,
   usdFromCredits,
   estimateCostFromUsage,

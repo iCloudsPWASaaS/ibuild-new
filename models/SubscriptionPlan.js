@@ -42,6 +42,8 @@ const SubscriptionPlanSchema = new mongoose.Schema(
     yearlyWebsiteLimit: { type: Number, default: 0, required: true },
     monthlyCostLimit: { type: Number, default: 0, min: 0 },
     yearlyCostLimit: { type: Number, default: 0, min: 0 },
+    aiAllowancePercentMonthly: { type: Number, default: 70, min: 0, max: 100 },
+    aiAllowancePercentYearly: { type: Number, default: 70, min: 0, max: 100 },
     storageLimit: { type: Number, default: 0, min: 0 },
     serviceAgentDev: { type: Boolean, default: false },
     supportLevel: { type: String, default: "", trim: true },
