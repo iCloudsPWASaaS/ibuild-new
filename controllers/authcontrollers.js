@@ -439,7 +439,7 @@ const tokenGenerate = async (user) => {
       email: user.email,
     },
     process.env.JWT_SECRET,
-    { expiresIn: "7d" },
+    // { expiresIn: "7d" },
   );
 
   return token;
