@@ -93,7 +93,7 @@ async function proxy(req, res) {
       headers: {
         "content-type": "application/json",
         authorization: `Bearer ${openRouterKey}`,
-        "http-referer": "https://builder.iclouds.co.uk",
+        "http-referer": "https://iclouds.co.uk",
         "x-title": "IClouds AI",
       },
       body: req.method === "GET" || req.method === "HEAD" ? undefined : JSON.stringify(req.body ?? {}),

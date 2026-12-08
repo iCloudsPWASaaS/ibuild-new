@@ -1861,6 +1861,7 @@ module.exports.getAgentType = async (req, res) => {
 module.exports.getAgentTypeJSON = async (req, res) => {
   try {
     const agentTypes = await AgentType.find().sort({ name: 1 });
+    res.set("Cache-Control", "no-store");
     res.json({ data: agentTypes });
   } catch (err) {
     res.status(500).json({ success: false, message: err.message });

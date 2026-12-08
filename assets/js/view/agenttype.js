@@ -15,7 +15,7 @@ $(document).ready(function () {
   const table = $("#zero_config").DataTable({
     responsive: true,
     autoWidth: false,
-    ajax: { url: "/getagenttypejson", dataSrc: "data" },
+    ajax: { url: "/getagenttypejson", dataSrc: "data", cache: false },
     columns: [
       {
         data: "name",

@@ -90,10 +90,8 @@ function stripGitEnv(envMap) {
 // ---------------------------------------------------------------------------
 
 const supabaseEnv = {
-  SUPABASE_PROJECT_REF: "",
-  SUPABASE_TOKEN: "",
-  SUPABASE_SCHEMA: "",
-  SUPABASE_BUCKET: "",
+  SUPABASE_URL: "https://YOUR_PROJECT.supabase.co",
+  SUPABASE_SERVICE_ROLE_KEY: "YOUR_SECRET_KEY",
 };
 
 const mongoEnv = {
@@ -101,6 +99,11 @@ const mongoEnv = {
   MONGODB_DB: "app_appid",
   DEMO_ADMIN_EMAIL: "demo@iclouds.co.uk",
   DEMO_ADMIN_PASSWORD: "123456",
+};
+
+const mongoAppEnv = {
+  MDB_MCP_API_CLIENT_ID: "YOUR_ATLAS_CLIENT_ID",
+  MDB_MCP_API_CLIENT_SECRET: "YOUR_ATLAS_CLIENT_SECRET",
 };
 
 const mysqlEnv = {
@@ -401,15 +404,16 @@ const OPENCODE_BASE = {
 
 const OPENCODE_SUPABASE = {
   $schema: "https://opencode.ai/config.json",
-  default_agent: "build",
   mcp: {
     servers: {
       supabase: {
-        type: "remote",
-        url: "https://mcp.supabase.com/mcp?project_ref=SUPABASE_PROJECT_REF&schema=SUPABASE_SCHEMA&bucket=SUPABASE_BUCKET",
-        headers: {
-          Authorization: "Bearer SUPABASE_TOKEN",
+        type: "local",
+        command: ["npx", "-y", "@supabase/mcp-server-supabase"],
+        environment: {
+          SUPABASE_URL: "https://YOUR_PROJECT.supabase.co",
+          SUPABASE_SERVICE_ROLE_KEY: "YOUR_SECRET_KEY",
         },
+        timeout: 30000,
       },
     },
   },
@@ -424,6 +428,23 @@ const OPENCODE_MONGODB = {
       enabled: true,
       environment: {
         MDB_MCP_CONNECTION_STRING: "MONGODB_URI",
+      },
+    },
+  },
+};
+
+const OPENCODE_MONGODB_APP = {
+  $schema: "https://opencode.ai/config.json",
+  mcp: {
+    servers: {
+      mongodb: {
+        type: "local",
+        command: ["npx", "-y", "mongodb-mcp-server@latest"],
+        environment: {
+          MDB_MCP_API_CLIENT_ID: "YOUR_ATLAS_CLIENT_ID",
+          MDB_MCP_API_CLIENT_SECRET: "YOUR_ATLAS_CLIENT_SECRET",
+        },
+        timeout: 30000,
       },
     },
   },
@@ -537,12 +558,10 @@ const PROJECT_AGENTS_SUPABASE = [
   PROJECT_AGENTS,
   "",
   "## Supabase",
-  "Four settings are configured for this project: SUPABASE_PROJECT_REF, SUPABASE_TOKEN, SUPABASE_SCHEMA and SUPABASE_BUCKET.",
-  "Use the `supabase` MCP with the project reference and token for every database, auth and storage task.",
-  "Create or use the schema named by SUPABASE_SCHEMA and the storage bucket named by SUPABASE_BUCKET.",
-  "The token SUPABASE_BUCKET is replaced by the platform API with the real bucket name before the session starts.",
-  "Build the full-stack app against that schema and bucket; wire the Supabase client from the values injected by the importer.",
-  "Never print, log or store the token, URL, anon key or service key in project files.",
+  "Two settings are configured for this project: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
+  "Use the `supabase` MCP with those values for every database, auth and storage task.",
+  "Build the full-stack app against the configured Supabase project; wire the Supabase client from the values injected by the importer.",
+  "Never print, log or store the project URL or service role key in project files.",
   "Ask before destructive schema, policy or storage changes; never drop tables, policies or buckets.",
 ].join("\n");
 
@@ -553,6 +572,16 @@ const PROJECT_AGENTS_MONGODB = [
   "The `mongodb` MCP runs with `--readOnly` and MONGODB_URI already configured.",
   "Use MongoDB MCP tools to inspect collections and verify data related to the request.",
   "Never print, log or store the connection string or credentials.",
+  "Do not change collections or indexes unless the user explicitly asks in the prompt; never drop a collection.",
+].join("\n");
+
+const PROJECT_AGENTS_MONGODB_APP = [
+  PROJECT_AGENTS,
+  "",
+  "## MongoDB MCP",
+  "The `mongodb` MCP uses MDB_MCP_API_CLIENT_ID and MDB_MCP_API_CLIENT_SECRET already configured.",
+  "Use MongoDB MCP tools to inspect collections and verify data related to the request.",
+  "Never print, log or store the Atlas client ID or client secret.",
   "Do not change collections or indexes unless the user explicitly asks in the prompt; never drop a collection.",
 ].join("\n");
 
@@ -1124,14 +1153,14 @@ function projectInstructions(type, detail) {
 }
 
 const SUPABASE_INSTRUCTIONS = [
-  "1. In Supabase, open Project Settings → General and copy the Project Ref.",
-  "2. Create a Personal Access Token under Account → Access Tokens with database and storage access.",
-  "3. Choose a schema name (for example `public`) and a storage bucket name for your app.",
-  "4. Set these in the business type .env: SUPABASE_PROJECT_REF=, SUPABASE_TOKEN=, SUPABASE_SCHEMA=, SUPABASE_BUCKET=.",
+  "1. Sign in to Supabase and open your project.",
+  "2. Go to Project Settings > API and copy the Project URL. YOUR_PROJECT is the subdomain in https://YOUR_PROJECT.supabase.co.",
+  "3. Go to Project Settings > API Keys and copy the secret key (the service_role key in legacy projects). This is YOUR_SECRET_KEY.",
+  "4. Set SUPABASE_URL=https://YOUR_PROJECT.supabase.co and SUPABASE_SERVICE_ROLE_KEY=YOUR_SECRET_KEY in the Supabase App .env and opencode.json.",
   "5. Select the Supabase App project.",
   "6. Open that folder in IClouds AI.",
   "7. Describe the full-stack app you want built.",
-  "8. The agent uses the Supabase MCP with those same four values to create the schema, bucket, auth and tables, then builds the app.",
+  "8. The agent uses the Supabase MCP with SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY to create the schema, auth and tables, then builds the app.",
   "9. Use normal prompts for further changes.",
 ].join("\n");
 
@@ -1186,7 +1215,7 @@ const PAGESPEED_SEO_INSTRUCTIONS = [
 ].join("\n");
 
 const ENGINE_INSTRUCTION_DETAIL = {
-  supa: "It uses SUPABASE_PROJECT_REF, SUPABASE_TOKEN, SUPABASE_SCHEMA and SUPABASE_BUCKET with the Supabase MCP tools.",
+  supa: "It uses SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY with the Supabase MCP tools.",
   mongo: "It uses the already-configured MongoDB settings with the read-only MongoDB MCP tools.",
   node: "It uses the already-configured MySQL settings.",
   laravel: "It uses the already-configured MySQL settings.",
@@ -1250,6 +1279,14 @@ function engineForBusinessType(bt) {
   return resolveEngine(bt?.engine || bt?.env?.TYPE_OF_BUILD || "", bt?.type);
 }
 
+const MONGODB_APP_ATLAS_INSTRUCTIONS = [
+  "6. To get YOUR_ATLAS_CLIENT_ID and YOUR_ATLAS_CLIENT_SECRET, sign in to MongoDB Atlas at cloud.mongodb.com and select your project.",
+  "7. Open Project Identity & Access under SECURITY, click Create Application, then choose Service Account.",
+  "8. Enter a name, description and expiry, assign the minimum project permissions, then create the service account.",
+  "9. Copy the Client ID and Client Secret. The Client Secret is shown only once.",
+  "10. Paste the Client ID into MDB_MCP_API_CLIENT_ID and the Client Secret into MDB_MCP_API_CLIENT_SECRET in opencode.json.",
+].join("\n");
+
 function instructionsFor(bt, engine = engineForBusinessType(bt)) {
   const type = String(bt?.type || "");
   if (engine === "agent") return agentInstructions(bt);
@@ -1261,6 +1298,9 @@ function instructionsFor(bt, engine = engineForBusinessType(bt)) {
   if (type === "SEO-Google-Analytics") return GA4_SEO_INSTRUCTIONS;
   if (type === "SEO-Google-PageSpeed") return PAGESPEED_SEO_INSTRUCTIONS;
   if (type === "SEO" || engine === "seo") return SEO_INSTRUCTIONS;
+  if (type === "MongoDB App") {
+    return [projectInstructions(type, ENGINE_INSTRUCTION_DETAIL.mongo), MONGODB_APP_ATLAS_INSTRUCTIONS].join("\n");
+  }
   return projectInstructions(
     type,
     ENGINE_INSTRUCTION_DETAIL[engine] || "It uses the settings injected into this project and works in this folder."
@@ -1286,6 +1326,9 @@ function projectFilesFor(engine, type = "", bt = null) {
   }
   if (engine === "supa") {
     return { opencodeJson: JSON.stringify(OPENCODE_SUPABASE, null, 2), agentsMd: PROJECT_AGENTS_SUPABASE };
+  }
+  if (type === "MongoDB App") {
+    return { opencodeJson: JSON.stringify(OPENCODE_MONGODB_APP, null, 2), agentsMd: PROJECT_AGENTS_MONGODB_APP };
   }
   if (engine === "mongo") {
     return { opencodeJson: JSON.stringify(OPENCODE_MONGODB, null, 2), agentsMd: PROJECT_AGENTS_MONGODB };
@@ -1374,7 +1417,7 @@ const ENTRIES = [
     status: true,
     services: [],
     env: {
-      ...mongoEnv,
+      ...mongoAppEnv,
       TYPE_OF_BUILD: "mongo",
     },
   },
@@ -1639,7 +1682,7 @@ const ENTRIES = [
       delete cleanEnv.TYPE_OF_BUILD;
       for (const key of ["DEPLOY_URL", "SHIP_URL"]) delete cleanEnv[key];
       if (engine === "supa") {
-        for (const key of ["SUPABASE_PROJECT_REF", "SUPABASE_TOKEN", "SUPABASE_SCHEMA", "SUPABASE_BUCKET"]) {
+        for (const key of ["SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"]) {
           if (!(key in cleanEnv)) cleanEnv[key] = "";
         }
       }
