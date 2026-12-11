@@ -135,3 +135,54 @@
 @media(max-width:1100px){.icw-row{grid-template-columns:repeat(3,1fr)}.icw-card:after{display:none!important}}
 @media(max-width:700px){.icw-row{grid-template-columns:1fr}.icw-shot{height:240px}}
 
+
+.ib-step-cards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.ib-step-card {
+  display: block;
+  width: 100%;
+  text-align: left;
+  color: inherit;
+  text-decoration: none;
+  background: var(--ib-panel);
+  border: 1px solid var(--ib-line);
+  border-radius: 16px;
+  padding: 16px;
+  cursor: pointer;
+  font: inherit;
+  transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.ib-step-card:hover,
+.ib-step-card:focus-visible {
+  transform: translateY(-2px);
+  border-color: var(--ib-a);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--ib-a) 18%, transparent);
+}
+.ib-step-card:focus-visible {
+  outline: 2px solid var(--ib-a);
+  outline-offset: 2px;
+}
+.ib-step-card h3 {
+  margin: 10px 0 6px;
+  font-size: .95rem;
+  color: var(--ib-ink);
+}
+.ib-step-card p {
+  margin: 0;
+  font-size: .78rem;
+  line-height: 1.55;
+  color: var(--ib-mut);
+}
+.ib-step-card-link {
+  border-color: color-mix(in srgb, var(--ib-c) 35%, var(--ib-line));
+}
+@media (max-width: 900px) {
+  .ib-step-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .ib-step-cards { grid-template-columns: 1fr; }
+}

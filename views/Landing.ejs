@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title><%= companyName %> ï¿½ Get everyday work done with AI</title>
+  <title><%= companyName %> Get everyday work done with AI</title>
   <meta name="description" content="Tell IClouds AI what you need. Choose a service, explain it in plain English, and let AI prepare the steps, helpers and reminders.">
   <link rel="icon" type="image/png" href="<%= favicon ? favicon : '/images/logos/favicon.png' %>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/css/landing.css">
   <link rel="stylesheet" href="/css/iclouds-banner.css">
+  <link rel="stylesheet" href="/css/iclouds-hero.css">
   <link rel="stylesheet" href="/css/iclouds-vs-chatgpt.css">
 </head>
 <%
@@ -100,176 +101,205 @@
 
   <main>
     <!-- HERO -->
-    <section class="iclouds-banner-hero" aria-label="IClouds AI services on Windows and Android">
-      <div class="iclouds-banner-main">
-        <div class="iclouds-banner-header">
-          <h1>Every AI service, on your PC.<br><span>Connect once. Anywhere.</span></h1>
-          <p>IClouds AI Builder brings a full set of AI services to your Windows PC. Connect your Android phone once, prompt in plain English, and get app design, marketing, business or office work done from anywhere.</p>
-          <div class="ib-downloads" id="download">
-            <a class="ib-download ib-download-secondary" href="https://drive.google.com/file/d/1TSjKYuTNWRa8ojdhVzPioQVPbJ05B9JF/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-              <span class="ib-download-icon"><i class="fa-solid fa-desktop"></i></span>
-              Download Windows App
-            </a>
-            <a class="ib-download ib-download-primary" href="https://drive.google.com/file/d/1wAykJnqJJTb08LdhFyJjDCHixfk0XgFP/view?usp=sharing" target="_blank" rel="noopener noreferrer">
-              <span class="ib-download-icon"><i class="fa-brands fa-android"></i></span>
-              Download Android App
-            </a>
+    <section class="ic-hero" id="hero">
+      <div class="ic-hero-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="ic-hero-inner">
+      <h1>Every AI service, on your PC. <span>Connect once. Anywhere.</span></h1>
+      <p class="lede">IClouds AI Builder brings a full set of AI services to your Windows PC. Connect your Android phone once, prompt in plain English, and get app design, marketing, business or office work done from anywhere.</p>
+
+      <div class="flow" role="list" aria-label="How IClouds AI works">
+       <div class="stage">
+        <div class="vis">
+         <div class="pc">
+          <div class="monitor">
+           <img src="/images/connect_phone_with_button_1200x900.png" alt="IClouds desktop app with Connect phone QR code">
           </div>
+          <div class="pc-stand"></div>
+          <div class="pc-base"></div>
+         </div>
         </div>
+        <div class="cap"><h2>Ask on your PC</h2><p>Write what you need in plain English. Click Connect phone to show the QR code.</p></div>
+       </div>
 
-        <section class="ib-stage" aria-label="How IClouds connects a Windows PC to an Android phone">
-          <div class="ib-win">
-            <div class="ib-body">
-            <div class="ib-desktop-view"><img src="/iclouds-banner/qr_in_greeting_position.png" alt="Connect phone QR code in the IClouds desktop app"><span class="ib-sweep" aria-hidden="true"></span></div></div>
+       <div class="stage">
+        <div class="vis">
+         <div class="phone">
+          <div class="phone-top" aria-hidden="true"><span class="phone-cam"></span><span class="phone-speaker"></span></div>
+          <div class="phone-screen">
+           <img src="/images/projects_cropped.png" alt="Projects screen on the Android app">
           </div>
-          <div class="ib-beam" id="beam"><div class="ib-hub"><svg viewBox="0 0 100 100" id="ring" aria-hidden="true"></svg><b id="cnt">01</b></div></div>
-          <div class="ib-phone"><span class="ib-hole"></span><div class="ib-scr">
-            <div class="ib-track" id="track">
-              <div class="ib-sl ib-scan"><div class="ib-vf"><b></b><i></i></div><strong>Scan QR code</strong><p>Point your camera at the code on your computer</p></div>
-              <div class="ib-sl"><img src="/iclouds-banner/2-projects.jpeg" alt="Projects screen"></div>
-              <div class="ib-sl"><img src="/iclouds-banner/3-services.jpeg" alt="Services screen"></div>
-              <div class="ib-sl"><img src="/iclouds-banner/4-workspace.jpeg" alt="Workspace screen"></div>
-              <div class="ib-sl"><img src="/iclouds-banner/5-preview.jpeg" alt="Preview screen"></div>
-            </div></div></div>
-        </section>
+          <span class="badge">&#10003; Connected</span>
+          <div class="phone-nav" aria-hidden="true">
+           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6.5"/></svg>
+           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+          </div>
+         </div>
+        </div>
+        <div class="cap"><h2>Scan with your phone</h2><p>Scan once with the Android app. Your phone becomes the remote.</p></div>
+       </div>
 
-        <div class="ib-now" aria-live="polite"><small id="nc">Get started by picking any service type you want</small><strong id="nk"></strong><span id="nd"></span></div>
-        <ol class="ib-rail" id="rail">
-          <li class="ib-st ib-on" tabindex="0"><span class="ib-n">1</span><h3>Connect</h3><p>Open IClouds AI Builder on Windows and scan its QR code with the mobile app.</p><i class="ib-bar"></i></li>
-          <li class="ib-st" tabindex="0"><span class="ib-n">2</span><h3>Projects</h3><p>Pick a starter such as WordPress, SEO, Node + MySQL or Laravel + MySQL.</p><i class="ib-bar"></i></li>
-          <li class="ib-st" tabindex="0"><span class="ib-n">3</span><h3>Services</h3><p>Open any of your services from the list and tap Edit to manage it.</p><i class="ib-bar"></i></li>
-          <li class="ib-st" tabindex="0"><span class="ib-n">4</span><h3>Workspace</h3><p>Ask the agent to plan, write, search, organise or build. It works on your computer.</p><i class="ib-bar"></i></li>
-          <li class="ib-st" tabindex="0"><span class="ib-n">5</span><h3>Preview</h3><p>See results live on your phone, including web previews from your computer.</p><i class="ib-bar"></i></li>
-        </ol>
+       <a class="stage stage-link" href="#hero">
+        <div class="vis">
+         <div class="tools-vis">
+          <p class="tag">Configure your agent using 3rd-party tools</p>
+          <svg class="ill" viewBox="10 0 200 200" role="img" aria-label="Your agent connected to everyday 3rd-party tools with API keys">
+       <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7AB6"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient></defs>
+       <g stroke="url(#g3)" stroke-width="1.5" stroke-dasharray="3 5" class="flowline"><path d="M110 100L110.0 22.0"/><path d="M110 100L177.5 61.0"/><path d="M110 100L177.5 139.0"/><path d="M110 100L110.0 178.0"/><path d="M110 100L42.5 139.0"/><path d="M110 100L42.5 61.0"/></g>
+       <circle cx="110" cy="100" r="44" fill="url(#g3)" opacity=".15"/>
+       <circle cx="110" cy="100" r="32" fill="url(#g3)"/>
+       <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" transform="translate(110 100)"><circle cx="-7" cy="0" r="7"/><path d="M0 0h13M9 0v5M13 0v4"/></g>
+       <g transform="translate(110.0 22.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-5" width="14" height="10" rx="1.5"/><path d="M-7-4l7 5 7-5"/></g></g><g transform="translate(177.5 61.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-6" width="14" height="13" rx="1.5"/><path d="M-7-2h14M-3-8v4M3-8v4"/></g></g><g transform="translate(177.5 139.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-6" width="14" height="12" rx="1"/><path d="M-7-1h14M-7 3h14M-2-6v12"/></g></g><g transform="translate(110.0 178.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-8-6h3l2 9h9l2-6H-4"/><circle cx="-2" cy="6" r="1"/><circle cx="5" cy="6" r="1"/></g></g><g transform="translate(42.5 139.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-8" y="-5" width="16" height="11" rx="1.5"/><path d="M-8-1h16"/></g></g><g transform="translate(42.5 61.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-7-6h14v9h-8l-4 3v-3h-2z"/></g></g></svg>
+         </div>
+        </div>
+        <div class="cap"><h2>Plug in your everyday tools</h2><p>Add an API key for each 3rd-party tool you use. You only do this once.</p></div>
+       </a>
+
+       <a class="stage stage-link" href="#hero">
+        <div class="vis">
+         <div class="resp" role="img" aria-label="IClouds AI response with finished websites, apps, reports, charts and automations">
+          <div class="who"><svg viewBox="0 0 24 24" width="22" height="22"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7AB6"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient></defs><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="url(#g4)"/></svg><b>IClouds AI</b></div>
+          <p class="msg">Done. Here's what I built for you:</p>
+          <ul><li><svg viewBox="-10 -10 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle r="7"/><path d="M-7 0h14M0-7c-3 4-3 10 0 14c3-4 3-10 0-14"/></svg>Websites &amp; apps<span class="tick">&#10003;</span></li><li><svg viewBox="-10 -10 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="-4.5" y="-8" width="9" height="16" rx="2"/><path d="M-1 5h2"/></svg>Reports &amp; charts<span class="tick">&#10003;</span></li><li><svg viewBox="-10 -10 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-5-8h7l4 4v12h-11z"/><path d="M-2 0h5M-2 3h5"/></svg>Automations &amp; more<span class="tick">&#10003;</span></li></ul>
+          <svg class="chart" viewBox="0 0 200 70" aria-hidden="true"><defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient><linearGradient id="g6" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF7AB6"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient></defs>
+           <path d="M0 55L33 48L66 52L100 34L133 38L166 20L200 10V70H0z" fill="url(#g5)"/><path d="M0 55L33 48L66 52L100 34L133 38L166 20L200 10" fill="none" stroke="url(#g6)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="10" r="3.5" fill="#5B8CFF"/></svg>
+          <p class="kpi"><b>+18%</b> sales this week</p>
+         </div>
+        </div>
+        <div class="cap"><h2>Get finished work</h2><p>IClouds AI builds anything for your digital life.</p></div>
+       </a>
+      </div>
+      <div class="note"><span><b>No coding</b> needed</span><span><b>Your files</b> never leave your PC</span><span><b>You approve</b> every important step</span></div>
+      <div class="hero-downloads" id="download">
+        <a class="hero-dl hero-dl-secondary" href="https://drive.google.com/file/d/1TSjKYuTNWRa8ojdhVzPioQVPbJ05B9JF/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Download Windows App</a>
+        <a class="hero-dl hero-dl-primary" href="https://drive.google.com/file/d/1wAykJnqJJTb08LdhFyJjDCHixfk0XgFP/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-android" aria-hidden="true"></i> Download Android App</a>
+      </div>
       </div>
     </section>
+
     <!-- ICLOUDSAI VS CHATGPT -->
     <section id="iclouds-vs-chatgpt" class="icx-compare">
-      <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
-        <symbol id="icx-i1" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-5 6-5s6 1.7 6 5"/><circle cx="17" cy="9" r="2.4"/><path d="M17 14c2.5 0 4 1.4 4 4"/></symbol>
-        <symbol id="icx-i2" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></symbol>
-        <symbol id="icx-i3" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
-        <symbol id="icx-i4" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
-        <symbol id="icx-i5" viewBox="0 0 24 24"><path d="M12 3l2.2 5.3L20 10l-5.8 1.7L12 17l-2.2-5.3L4 10l5.8-1.7z"/><path d="M19 17v4M17 19h4"/></symbol>
-        <symbol id="icx-i6" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01"/></symbol>
-        <symbol id="icx-i7" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
-        <symbol id="icx-i8" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
-      </defs></svg>
+      <style>
+        .icx-compare{--icx-bg:#fff7f2;--icx-ink:#1c1530;--icx-mute:#6a6180;--icx-glass:rgba(255,255,255,.62);--icx-edge:rgba(255,255,255,.9);--icx-sh:0 20px 50px rgba(124,92,255,.18);--icx-a:#ff7a45;--icx-b:#ff4d9d;--icx-c:#7c5cff;--icx-d:#3aa0ff;--icx-ok:#12a36b;--icx-mid:#d98a00;--icx-no:#e0463a;position:relative;overflow:hidden;isolation:isolate;background:var(--icx-bg);color:var(--icx-ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0}
+        @media (prefers-color-scheme:dark){.icx-compare{--icx-bg:#0d0a1c;--icx-ink:#f4f0ff;--icx-mute:#a99fc4;--icx-glass:rgba(255,255,255,.07);--icx-edge:rgba(255,255,255,.16);--icx-sh:0 20px 60px rgba(0,0,0,.45);--icx-ok:#4cd4a0;--icx-mid:#f5c04a;--icx-no:#ff7d70}}
+        .icx-compare *,.icx-compare *::before,.icx-compare *::after{box-sizing:border-box}
+        .icx-compare .icx-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+        .icx-compare .icx-bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:icx-drift 18s ease-in-out infinite alternate;display:block}
+        .icx-compare .icx-bg i:nth-child(1){width:46%;height:46%;left:-8%;top:-10%;background:var(--icx-a)}
+        .icx-compare .icx-bg i:nth-child(2){width:40%;height:40%;right:-8%;top:6%;background:var(--icx-b);animation-delay:-6s}
+        .icx-compare .icx-bg i:nth-child(3){width:44%;height:44%;left:28%;top:34%;background:var(--icx-c);animation-delay:-12s}
+        .icx-compare .icx-bg i:nth-child(4){width:30%;height:30%;right:6%;bottom:-6%;background:var(--icx-d);animation-delay:-3s}
+        @keyframes icx-drift{to{transform:translate(4vw,5vw) scale(1.12)}}
+        .icx-compare .icx-wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:64px 18px;text-align:center}
+        .icx-compare .icx-top{max-width:820px;margin:0 auto;text-align:center}
+        .icx-compare h1,.icx-compare h2{font-family:"Bricolage Grotesque","Inter",system-ui,sans-serif;letter-spacing:-.03em;line-height:1.05}
+        .icx-compare h1{font-size:clamp(34px,6.4vw,68px);font-weight:800;margin:0 auto 14px;max-width:900px;text-align:center;background:linear-gradient(100deg,var(--icx-a),var(--icx-b) 45%,var(--icx-c));-webkit-background-clip:text;background-clip:text;color:transparent}
+        .icx-compare .icx-lead{font-size:19px;color:var(--icx-mute);margin:0 auto 26px;max-width:560px;text-align:center}
+        .icx-compare .icx-btn{display:inline-block;padding:14px 28px;border-radius:99px;font-weight:600;text-decoration:none;color:#fff;background:linear-gradient(100deg,var(--icx-a),var(--icx-b),var(--icx-c));box-shadow:0 10px 30px rgba(255,77,157,.35)}
+        .icx-compare .icx-glass{background:var(--icx-glass);border:1px solid var(--icx-edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--icx-sh)}
+        .icx-compare .icx-scene{position:relative;display:flex;align-items:center;justify-content:center;margin:56px 0 24px;gap:0}
+        .icx-compare .icx-laptop{width:min(400px,58vw);border-radius:20px;padding:14px;text-align:left}
+        .icx-compare .icx-dots{display:flex;gap:6px;margin-bottom:12px}.icx-compare .icx-dots i{width:9px;height:9px;border-radius:50%;background:var(--icx-a);display:block;position:static;filter:none;opacity:1;animation:none}.icx-compare .icx-dots i:nth-child(2){background:var(--icx-mid)}.icx-compare .icx-dots i:nth-child(3){background:var(--icx-ok)}
+        .icx-compare .icx-task{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;margin:9px 0}
+        .icx-compare .icx-task span{flex:0 0 96px;color:var(--icx-ink)}
+        .icx-compare .icx-task u{flex:1;height:8px;border-radius:9px;background:rgba(124,92,255,.15);overflow:hidden;text-decoration:none;display:block}
+        .icx-compare .icx-task u::after{content:"";display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--icx-a),var(--icx-b),var(--icx-c));animation:icx-fill 5s ease-in-out infinite}
+        .icx-compare .icx-task:nth-child(3) u::after{animation-delay:.8s}.icx-compare .icx-task:nth-child(4) u::after{animation-delay:1.6s}
+        @keyframes icx-fill{0%{width:0}55%,100%{width:100%}}
+        .icx-compare .icx-beam{width:clamp(60px,12vw,130px);height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--icx-a),var(--icx-b),var(--icx-c),transparent);background-size:200% 100%;animation:icx-flow 1.8s linear infinite;box-shadow:0 0 18px var(--icx-b);flex:0 0 auto}
+        @keyframes icx-flow{to{background-position:-200% 0}}
+        .icx-compare .icx-phone{width:clamp(120px,22vw,160px);border-radius:28px;padding:16px 12px;text-align:left;font-size:12.5px;transform:rotate(3deg);flex:0 0 auto}
+        .icx-compare .icx-bub{padding:8px 10px;border-radius:14px 14px 14px 4px;background:linear-gradient(100deg,var(--icx-c),var(--icx-d));color:#fff;margin-bottom:10px}
+        .icx-compare .icx-ok-btn{display:block;text-align:center;padding:8px;border-radius:12px;font-weight:600;color:#fff;background:var(--icx-ok);animation:icx-pulse 2s ease-in-out infinite}
+        @keyframes icx-pulse{50%{box-shadow:0 0 0 7px rgba(18,163,107,.22)}}
+        .icx-compare .icx-chip{position:absolute;padding:7px 13px;border-radius:99px;font-size:13px;font-weight:600;animation:icx-float 5s ease-in-out infinite alternate;color:var(--icx-ink);z-index:2}
+        .icx-compare .c1{left:2%;top:-18px}.icx-compare .c2{right:2%;top:-12px;animation-delay:-2s}.icx-compare .c3{left:10%;bottom:-18px;animation-delay:-1s}.icx-compare .c4{right:8%;bottom:-20px;animation-delay:-3s}
+        @keyframes icx-float{to{transform:translateY(-9px)}}
+        .icx-compare .icx-steps{color:var(--icx-mute);font-weight:500;margin:0}
+        .icx-compare h2{font-size:clamp(26px,4vw,40px);font-weight:800;margin:72px 0 22px;color:var(--icx-ink)}
+        .icx-compare .icx-score{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:28px}
+        .icx-compare .icx-score svg{width:130px;height:130px;transform:rotate(-90deg);display:block}
+        .icx-compare .icx-score circle{fill:none;stroke-width:12;stroke-linecap:round}
+        .icx-compare .icx-leg{text-align:left;font-weight:500;line-height:2;color:var(--icx-mute)}
+        .icx-compare .icx-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:middle}
+        .icx-compare .icx-vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
+        .icx-compare .icx-col{border-radius:24px;padding:22px;background:transparent}
+        .icx-compare .icx-col.us{border:1.5px solid transparent;background:linear-gradient(var(--icx-bg),var(--icx-bg)) padding-box,linear-gradient(130deg,var(--icx-a),var(--icx-b),var(--icx-c)) border-box;box-shadow:0 20px 60px rgba(255,77,157,.22)}
+        .icx-compare .icx-col h3{margin:0 0 12px;font-family:"Bricolage Grotesque","Inter",sans-serif;font-size:22px;color:var(--icx-ink)}
+        .icx-compare .icx-col ul{list-style:none;margin:0;padding:0}
+        .icx-compare .icx-col li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--icx-edge);font-size:15px;color:var(--icx-ink)}
+        .icx-compare .icx-col li:first-child{border-top:0}
+        .icx-compare .icx-ic{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700}
+        .icx-compare .icx-ic.y{background:var(--icx-ok)}.icx-compare .icx-ic.h{background:var(--icx-mid)}.icx-compare .icx-ic.n{background:var(--icx-no)}
+        .icx-compare .icx-col small{display:block;color:var(--icx-mute);font-size:13px}
+        .icx-compare .icx-note{font-size:13px;color:var(--icx-mute);margin:16px 0 0}
+        .icx-compare .icx-cta{margin-top:64px;border-radius:32px;padding:44px 20px}
+        .icx-compare .icx-cta h2{margin:0 0 8px}
+        .icx-compare .icx-cta p{margin:0 0 22px;color:var(--icx-mute)}
+        @media(max-width:640px){
+          .icx-compare .icx-wrap{padding:44px 14px}
+          .icx-compare .icx-scene{flex-direction:column;gap:0}.icx-compare .icx-laptop{width:100%;max-width:340px}
+          .icx-compare .icx-beam{width:4px;height:56px;background:linear-gradient(180deg,transparent,var(--icx-a),var(--icx-b),var(--icx-c),transparent);background-size:100% 200%;animation:icx-flowv 1.8s linear infinite}
+          @keyframes icx-flowv{to{background-position:0 -200%}}
+          .icx-compare .icx-phone{width:170px;transform:none}.icx-compare .icx-chip{display:none}
+          .icx-compare .icx-vs{grid-template-columns:1fr}
+        }
+        @media(prefers-reduced-motion:reduce){.icx-compare *,.icx-compare *::before,.icx-compare *::after{animation:none!important}.icx-compare .icx-task u::after{width:100%}}
+      </style>
+      <div class="icx-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
       <div class="icx-wrap">
-        <header class="icx-hero">
-          <div>
-            <h1>An AI helper that works <em>on your own computer.</em></h1>
-            <p class="icx-lead">ChatGPT answers you from the cloud. IClouds AI gets the work done on your PC, and you control it from your phone.</p>
-            <a class="icx-btn" href="#download">See IClouds AI</a><a class="icx-btn icx-o" href="#compare">Compare all 8</a>
-          </div>
-          <div class="icx-art">
-            <svg viewBox="0 0 420 300" role="img" aria-label="Illustration of a PC with AI helpers, an Android phone controlling it, a local folder and a security shield">
-              <rect x="20" y="30" width="250" height="170" rx="14" fill="var(--icx-soft)" stroke="var(--icx-line)" stroke-width="2"/>
-              <rect x="34" y="44" width="222" height="142" rx="8" fill="var(--icx-card)"/>
-              <g fill="var(--icx-brand)"><rect x="48" y="58" width="46" height="30" rx="7" opacity=".95"/><rect x="104" y="58" width="46" height="30" rx="7" opacity=".7"/><rect x="160" y="58" width="46" height="30" rx="7" opacity=".5"/><rect x="216" y="58" width="30" height="30" rx="7" opacity=".3"/><rect x="48" y="98" width="46" height="30" rx="7" opacity=".6"/><rect x="104" y="98" width="46" height="30" rx="7" opacity=".9"/><rect x="160" y="98" width="46" height="30" rx="7" opacity=".4"/><rect x="216" y="98" width="30" height="30" rx="7" opacity=".7"/></g>
-              <rect x="48" y="142" width="198" height="10" rx="5" fill="var(--icx-brand2)"/><rect x="48" y="160" width="130" height="10" rx="5" fill="var(--icx-brand2)"/>
-              <rect x="125" y="200" width="40" height="18" fill="var(--icx-line)"/><rect x="95" y="216" width="100" height="10" rx="5" fill="var(--icx-line)"/>
-              <text x="145" y="250" text-anchor="middle">Your PC does the work</text>
-              <rect x="318" y="50" width="78" height="150" rx="16" fill="var(--icx-soft)" stroke="var(--icx-line)" stroke-width="2"/><rect x="326" y="64" width="62" height="118" rx="8" fill="var(--icx-card)"/>
-              <g fill="var(--icx-ink)"><rect x="338" y="82" width="12" height="12"/><rect x="360" y="82" width="12" height="12"/><rect x="338" y="104" width="12" height="12"/><rect x="349" y="93" width="12" height="12"/><rect x="360" y="115" width="12" height="12"/></g>
-              <rect x="334" y="146" width="46" height="22" rx="11" fill="var(--icx-brand)"/>
-              <text x="357" y="226" text-anchor="middle">Your phone</text><text x="357" y="242" text-anchor="middle" style="font-weight:400;fill:var(--icx-sub)">remote control</text>
-              <path d="M276 110h34" stroke="var(--icx-brand)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
-            </svg>
-          </div>
-        </header>
-
-        <div class="icx-stats">
-          <div class="icx-st icx-g"><b>5</b><span>features where IClouds AI is ahead</span></div>
-          <div class="icx-st icx-m"><b>2</b><span>features that are equal</span></div>
-          <div class="icx-st icx-r"><b>1</b><span>feature where ChatGPT is ahead</span></div>
+        <div class="icx-top">
+          <h1>An AI helper that works on your own computer</h1>
+          <p class="icx-lead">Ask from your phone. Your PC does the work. You approve.</p>
+          <a class="icx-btn" href="#download">Try it free</a>
         </div>
 
-        <section class="icx-sec" id="built">
-          <h2>How each one is built</h2>
-          <p>The same eight points, shown as real things. The numbers on each picture match the list below.</p>
-          <div class="icx-pn">
-            <div class="icx-gc"><h3 style="color:var(--icx-brand)">IClouds AI</h3><p>Your PC does the work. Your phone is the remote.</p>
-              <svg class="icx-ob" viewBox="0 0 410 440" role="img" aria-label="IClouds AI: a PC with 92 helpers, controlled by a phone, reading local files, using your own accounts and building websites">
-                <rect x="95" y="6" width="210" height="30" rx="15" class="icx-bg"/><text x="200" y="26" text-anchor="middle" class="icx-t">Models through AI credits</text>
-                <rect x="24" y="62" width="262" height="176" rx="18" class="icx-o"/><rect x="38" y="76" width="234" height="148" rx="10" class="icx-sf"/>
-                <g class="icx-ac"><rect x="52" y="90" width="46" height="30" rx="8"/><rect x="106" y="90" width="46" height="30" rx="8" opacity=".75"/><rect x="160" y="90" width="46" height="30" rx="8" opacity=".55"/><rect x="214" y="90" width="44" height="30" rx="8" opacity=".35"/><rect x="52" y="128" width="46" height="30" rx="8" opacity=".6"/><rect x="106" y="128" width="46" height="30" rx="8"/><rect x="160" y="128" width="46" height="30" rx="8" opacity=".45"/><rect x="214" y="128" width="44" height="30" rx="8" opacity=".8"/></g>
-                <rect x="52" y="168" width="206" height="8" rx="4" class="icx-bg"/><text x="155" y="206" text-anchor="middle" class="icx-m">92 built-in helpers</text>
-                <rect x="136" y="238" width="38" height="14" class="icx-lnf"/><rect x="104" y="250" width="102" height="9" rx="4.5" class="icx-lnf"/>
-                <text x="155" y="282" text-anchor="middle" class="icx-t">Windows PC</text>
-                <rect x="312" y="80" width="76" height="152" rx="20" class="icx-o"/><rect x="320" y="94" width="60" height="122" rx="10" class="icx-sf"/>
-                <g fill="var(--icx-ink)" opacity=".85"><rect x="334" y="112" width="11" height="11" rx="2"/><rect x="354" y="112" width="11" height="11" rx="2"/><rect x="334" y="132" width="11" height="11" rx="2"/><rect x="344" y="122" width="11" height="11" rx="2"/><rect x="354" y="142" width="11" height="11" rx="2"/></g>
-                <rect x="330" y="176" width="40" height="22" rx="11" class="icx-ac"/>
-                <text x="350" y="254" text-anchor="middle" class="icx-t">Android phone</text><text x="350" y="269" text-anchor="middle" class="icx-m">scan once</text>
-                <path d="M292 150h16" class="icx-dsh"/>
-                <rect x="30" y="336" width="72" height="52" rx="12" class="icx-bg"/><rect x="30" y="328" width="30" height="14" rx="6" class="icx-bg"/>
-                <path d="M66 322v-56" class="icx-dsh"/><path d="M59 274l7-8 7 8" class="icx-ln"/>
-                <text x="66" y="408" text-anchor="middle" class="icx-t">Local files</text><text x="66" y="423" text-anchor="middle" class="icx-m">no upload</text>
-                <rect x="152" y="344" width="38" height="32" rx="9" class="icx-bg"/><path d="M159 344v-8a12 12 0 0 1 24 0v8" class="icx-ln"/>
-                <text x="171" y="408" text-anchor="middle" class="icx-t">Your keys</text><text x="171" y="423" text-anchor="middle" class="icx-m">you approve</text>
-                <rect x="250" y="326" width="140" height="72" rx="12" class="icx-o"/><path d="M250 346h140" class="icx-ln2"/><circle cx="262" cy="336" r="3" class="icx-ac"/><circle cx="272" cy="336" r="3" class="icx-ac" opacity=".5"/>
-                <rect x="262" y="356" width="52" height="32" rx="6" class="icx-sf"/><rect x="322" y="356" width="56" height="9" rx="4.5" class="icx-ac"/><rect x="322" y="371" width="40" height="9" rx="4.5" class="icx-bg"/>
-                <text x="315" y="401" text-anchor="middle" class="icx-t" style="font-size:11px">Builds sites and apps,</text><text x="315" y="415" text-anchor="middle" class="icx-t" style="font-size:11px">reports, charts, invoices,</text><text x="315" y="429" text-anchor="middle" class="icx-t" style="font-size:11px">statements and more.</text>
-                <g transform="translate(95,21)"><circle r="12" fill="var(--icx-card)" stroke="var(--icx-brand)" stroke-width="3"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:var(--icx-brand)">5</text></g>
-                <g transform="translate(24,62)"><circle r="12" fill="var(--icx-brand)"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:#fff">1</text></g>
-                <g transform="translate(222,276)"><circle r="12" fill="var(--icx-brand)"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:#fff">7</text></g>
-                <g transform="translate(388,80)"><circle r="12" fill="var(--icx-brand)"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:#fff">2</text></g>
-                <g transform="translate(30,336)"><circle r="12" fill="var(--icx-brand)"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:#fff">8</text></g>
-                <g transform="translate(102,340)"><circle r="12" fill="var(--icx-brand)"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:#fff">4</text></g>
-                <g transform="translate(190,348)"><circle r="12" fill="var(--icx-brand)"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:#fff">3</text></g>
-                <g transform="translate(390,326)"><circle r="12" fill="var(--icx-brand)"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:#fff">6</text></g>
-              </svg>
-            </div>
-            <div class="icx-gc"><h3 style="color:var(--icx-alt)">ChatGPT</h3><p>Everything runs in the cloud. Your devices only chat.</p>
-              <svg class="icx-ob" viewBox="0 0 410 440" role="img" aria-label="ChatGPT: an OpenAI cloud with premium models and a few custom GPTs, reached from a phone app and laptop, with files uploaded to the cloud">
-                <path d="M84 206a44 44 0 0 1 6-86a64 64 0 0 1 120-22a54 54 0 0 1 98 34a42 42 0 0 1 8 74z" class="icx-o"/>
-                <text x="205" y="194" text-anchor="middle" class="icx-t">OpenAI cloud</text>
-                <rect x="124" y="110" width="86" height="22" rx="11" class="icx-or"/><rect x="124" y="138" width="86" height="22" rx="11" class="icx-or" opacity=".7"/>
-                <text x="167" y="125" text-anchor="middle" class="icx-w">Premium models</text><text x="167" y="153" text-anchor="middle" class="icx-w">Premium models</text>
-                <rect x="228" y="110" width="26" height="26" rx="8" class="icx-bg2"/><rect x="260" y="110" width="26" height="26" rx="8" class="icx-bg2"/>
-                <text x="257" y="150" text-anchor="middle" class="icx-m">few helpers</text>
-                <rect x="228" y="158" width="32" height="22" rx="6" class="icx-bg2"/><path d="M233 175l8-9 6 6 4-4 6 7" class="icx-ln"/><rect x="268" y="158" width="20" height="22" rx="6" class="icx-bg2"/>
-                <ellipse cx="104" cy="134" rx="12" ry="5" class="icx-bg2"/><path d="M92 134v22c0 7 24 7 24 0v-22" class="icx-bg2"/>
-                <rect x="30" y="296" width="60" height="106" rx="16" class="icx-o"/><rect x="37" y="310" width="46" height="78" rx="8" class="icx-sf"/>
-                <text x="60" y="422" text-anchor="middle" class="icx-t">Phone app</text><text x="60" y="437" text-anchor="middle" class="icx-m">chat only</text>
-                <rect x="136" y="306" width="122" height="78" rx="10" class="icx-o"/><rect x="146" y="316" width="102" height="58" rx="5" class="icx-sf"/><rect x="122" y="384" width="150" height="9" rx="4.5" class="icx-lnf"/>
-                <text x="197" y="414" text-anchor="middle" class="icx-t">Laptop</text><text x="197" y="429" text-anchor="middle" class="icx-m">limited control</text>
-                <rect x="294" y="352" width="72" height="50" rx="12" class="icx-bg2"/><rect x="294" y="344" width="30" height="14" rx="6" class="icx-bg2"/>
-                <text x="330" y="422" text-anchor="middle" class="icx-t">Your files</text><text x="330" y="437" text-anchor="middle" class="icx-m">must be uploaded</text>
-                <path d="M60 292V200" class="icx-dsh"/><path d="M197 302V200" class="icx-dsh"/><path d="M330 338V210" class="icx-dsh"/><path d="M323 218l7-9 7 9" class="icx-ln"/>
-                <text x="278" y="244" class="icx-m">connectors</text>
-                <g transform="translate(124,110)"><circle r="12" fill="var(--icx-alt)"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:#fff">5</text></g>
-                <g transform="translate(228,110)"><circle r="12" fill="var(--icx-card)" stroke="var(--icx-alt)" stroke-width="3"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:var(--icx-alt)">1</text></g>
-                <g transform="translate(228,158)"><circle r="12" fill="var(--icx-alt)"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:#fff">6</text></g>
-                <g transform="translate(92,134)"><circle r="12" fill="var(--icx-soft)" stroke="var(--icx-sub)" stroke-width="2" stroke-dasharray="3 3"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:var(--icx-sub)">8</text></g>
-                <g transform="translate(90,296)"><circle r="12" fill="var(--icx-soft)" stroke="var(--icx-sub)" stroke-width="2" stroke-dasharray="3 3"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:var(--icx-sub)">2</text></g>
-                <g transform="translate(258,306)"><circle r="12" fill="var(--icx-card)" stroke="var(--icx-alt)" stroke-width="3"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:var(--icx-alt)">7</text></g>
-                <g transform="translate(366,352)"><circle r="12" fill="var(--icx-card)" stroke="var(--icx-alt)" stroke-width="3"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:var(--icx-alt)">4</text></g>
-                <g transform="translate(264,240)"><circle r="12" fill="var(--icx-alt)"/><text text-anchor="middle" y="4.5" style="font-size:12px;font-weight:700;fill:#fff">3</text></g>
-              </svg>
-            </div>
-          </div>
-          <div class="icx-gc" style="margin-top:14px">
-            <div class="icx-key"><span><b class="icx-kb icx-f2">1</b>Full</span><span><b class="icx-kb icx-f1">1</b>Partly</span><span><b class="icx-kb icx-f0">1</b>Not evident</span></div>
-            <div class="icx-kl" id="icxLegend"></div>
-          </div>
-        </section>
+        <div class="icx-scene" aria-label="Phone sends a request to your PC, which does the work">
+          <div class="icx-glass icx-chip c1">Website ready</div>
+          <div class="icx-glass icx-chip c2">Invoice made</div>
+          <div class="icx-glass icx-chip c3">Files stay on your PC</div>
+          <div class="icx-glass icx-chip c4">You say OK first</div>
+          <div class="icx-glass icx-phone"><div class="icx-bub">Make an invoice for Sam</div><span class="icx-ok-btn">Approve</span></div>
+          <div class="icx-beam"></div>
+          <div class="icx-glass icx-laptop"><div class="icx-dots"><i></i><i></i><i></i></div>
+            <div class="icx-task"><span>Reading files</span><u></u></div>
+            <div class="icx-task"><span>Writing</span><u></u></div>
+            <div class="icx-task"><span>Building</span><u></u></div></div>
+        </div>
+        <p class="icx-steps">Ask &rarr; Work &rarr; Approve</p>
 
-        <section class="icx-sec" id="why" style="margin-top:44px">
-          <h2>Eight things people care about</h2>
-          <p>Here is what each one gives you, in plain words.</p>
-          <div class="icx-grid" id="icxGrid"></div>
-        </section>
+        <h2 id="compare">IClouds AI vs ChatGPT</h2>
+        <div class="icx-score">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" stroke="var(--icx-ok)" stroke-dasharray="144 251.3"/><circle cx="50" cy="50" r="40" stroke="var(--icx-mid)" stroke-dasharray="52 251.3" stroke-dashoffset="-157"/><circle cx="50" cy="50" r="40" stroke="var(--icx-no)" stroke-dasharray="21 251.3" stroke-dashoffset="-220"/></svg>
+          <div class="icx-leg"><div><i style="background:var(--icx-ok)"></i>5 ahead</div><div><i style="background:var(--icx-mid)"></i>2 equal</div><div><i style="background:var(--icx-no)"></i>1 behind</div></div>
+        </div>
+        <div class="icx-vs">
+          <div class="icx-col us"><h3>IClouds AI</h3><ul>
+            <li><span class="icx-ic y">&#10003;</span><div>Works on your PC</div></li>
+            <li><span class="icx-ic y">&#10003;</span><div>Uses your own files<small>No uploading</small></div></li>
+            <li><span class="icx-ic y">&#10003;</span><div>92 ready-made helpers</div></li>
+            <li><span class="icx-ic y">&#10003;</span><div>Builds finished work<small>Sites, apps, reports</small></div></li>
+            <li><span class="icx-ic y">&#10003;</span><div>Phone controls your PC</div></li>
+            <li><span class="icx-ic h">=</span><div>You approve key actions</div></li>
+            <li><span class="icx-ic h">=</span><div>Easy, plain English</div></li>
+            <li><span class="icx-ic h">~</span><div>Top AI models<small>Via credits, list not published</small></div></li></ul></div>
+          <div class="icx-col icx-glass"><h3>ChatGPT</h3><ul>
+            <li><span class="icx-ic n">&#10007;</span><div>Runs in the cloud</div></li>
+            <li><span class="icx-ic n">&#10007;</span><div>Files must be uploaded</div></li>
+            <li><span class="icx-ic h">~</span><div>Fewer helpers</div></li>
+            <li><span class="icx-ic h">~</span><div>Mostly text and code</div></li>
+            <li><span class="icx-ic h">~</span><div>Phone is chat only</div></li>
+            <li><span class="icx-ic h">=</span><div>Asks before sensitive actions</div></li>
+            <li><span class="icx-ic h">=</span><div>Easy, plain English</div></li>
+            <li><span class="icx-ic y">&#10003;</span><div>Newest premium models</div></li></ul></div>
+        </div>
+        <p class="icx-note">Our own ratings, not a lab test.</p>
 
-        <section class="icx-sec icx-table" id="compare" style="padding:0"><div id="icxTable"></div></section>
-
-        <section class="icx-cta">
-          <h2>Ready to let your PC do the work?</h2>
-          <p>Start free with 2 helpers a month. Pro is <%= currencySymbol %>9 a month.</p>
+        <div class="icx-glass icx-cta">
+          <h2>Let your PC do the work</h2>
+          <p>Free to start. Pro is $9 a month.</p>
           <a class="icx-btn" href="#download">Try IClouds AI</a>
-        </section>
-
-        <p class="icx-foot">Ratings are our own judgement from the iclouds.co.uk homepage and general knowledge of ChatGPT, not a lab test. Which AI models IClouds credits cover is not listed on its site, so that row is unconfirmed. Prices are as shown on the IClouds homepage.</p>
+        </div>
       </div>
     </section>
 
@@ -662,12 +692,14 @@
   
   <script>
   (function(){var st=document.querySelectorAll('.ib-st'),tr=document.getElementById('track'),bm=document.getElementById('beam'),i=0,t,D=3800;
+  if(!st.length||!tr||!bm)return;
   function go(n){i=n;st.forEach(function(s,k){s.classList.remove('ib-on');if(k==n){void s.offsetWidth;s.classList.add('ib-on')}});
   tr.style.transform='translateX(-'+n*20+'%)';var ok=n>0;bm.classList.toggle('ib-ok',ok);window.__ringStep&&window.__ringStep(n)}
   function loop(){clearInterval(t);t=setInterval(function(){go((i+1)%5)},D)}
-  st.forEach(function(s,k){s.onclick=function(){go(k);loop()};s.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();go(k);loop()}}});
+  st.forEach(function(s,k){s.onclick=function(){go(k);loop(); if(k===2||k===3){location.hash='#hero';}};s.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();go(k);loop(); if(k===2||k===3){location.hash='#hero';}}}});
   go(0);loop();window.__goStep=function(n){go(n);loop()}})();
   (function(){var S=<%- JSON.stringify(agentTypes.map(function(a){ return { n: a.name, d: a.description }; })).replace(/</g, "\\u003c") %>,n=S.length;if(!n)return;var r=document.getElementById('ring'),cnt=document.getElementById('cnt'),nk=document.getElementById('nk'),nd=document.getElementById('nd'),nc=document.getElementById('nc'),now=document.querySelector('.ib-now'),cards=[],seg=[],k=0,tm,NS='http://www.w3.org/2000/svg',R=40,full=2*Math.PI/n,gap=.13;
+  if(!r||!cnt||!nk||!nd||!nc||!now)return;
   function pt(a){return[(50+R*Math.cos(a)).toFixed(2),(50+R*Math.sin(a)).toFixed(2)]}
   for(var i=0;i<n;i++){var p=document.createElementNS(NS,'path'),a0=i*full+gap/2,a1=(i+1)*full-gap/2,s=pt(a0),e=pt(a1);p.setAttribute('d','M'+s[0]+' '+s[1]+'A'+R+' '+R+' 0 0 1 '+e[0]+' '+e[1]);p.setAttribute('class','ib-sg');(function(i){p.onclick=function(){window.__goStep(Math.floor(i*5/n))}})(i);r.appendChild(p);seg.push(p)}
   function show(j){k=j;seg.forEach(function(p,x){p.setAttribute('class','ib-sg')});cnt.textContent=('0'+(j+1)).slice(-2);now.classList.add('ib-sw');setTimeout(function(){nk.textContent=S[j].n;nd.textContent=S[j].d;now.classList.remove('ib-sw')},180)}
@@ -914,4 +946,10 @@
   </script>
 </body>
 </html>
+
+
+
+
+
+
 
