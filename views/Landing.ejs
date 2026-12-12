@@ -197,8 +197,8 @@
         .icx-compare .icx-lead{font-size:19px;color:var(--icx-mute);margin:0 auto 26px;max-width:560px;text-align:center}
         .icx-compare .icx-btn{display:inline-block;padding:14px 28px;border-radius:99px;font-weight:600;text-decoration:none;color:#fff;background:linear-gradient(100deg,var(--icx-a),var(--icx-b),var(--icx-c));box-shadow:0 10px 30px rgba(255,77,157,.35)}
         .icx-compare .icx-glass{background:var(--icx-glass);border:1px solid var(--icx-edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--icx-sh)}
-        .icx-compare .icx-scene{position:relative;display:flex;align-items:center;justify-content:center;margin:56px 0 24px;gap:0}
-        .icx-compare .icx-laptop{width:min(400px,58vw);border-radius:20px;padding:14px;text-align:left}
+        .icx-compare .icx-scene{position:relative;display:flex;align-items:center;justify-content:center;margin:96px 0 64px;padding:84px 40px;gap:0;overflow:visible}
+        .icx-compare .icx-laptop{width:min(400px,58vw);border-radius:20px;padding:14px;text-align:left;position:relative;z-index:3}
         .icx-compare .icx-dots{display:flex;gap:6px;margin-bottom:12px}.icx-compare .icx-dots i{width:9px;height:9px;border-radius:50%;background:var(--icx-a);display:block;position:static;filter:none;opacity:1;animation:none}.icx-compare .icx-dots i:nth-child(2){background:var(--icx-mid)}.icx-compare .icx-dots i:nth-child(3){background:var(--icx-ok)}
         .icx-compare .icx-task{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;margin:9px 0}
         .icx-compare .icx-task span{flex:0 0 96px;color:var(--icx-ink)}
@@ -208,12 +208,12 @@
         @keyframes icx-fill{0%{width:0}55%,100%{width:100%}}
         .icx-compare .icx-beam{width:clamp(60px,12vw,130px);height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--icx-a),var(--icx-b),var(--icx-c),transparent);background-size:200% 100%;animation:icx-flow 1.8s linear infinite;box-shadow:0 0 18px var(--icx-b);flex:0 0 auto}
         @keyframes icx-flow{to{background-position:-200% 0}}
-        .icx-compare .icx-phone{width:clamp(120px,22vw,160px);border-radius:28px;padding:16px 12px;text-align:left;font-size:12.5px;transform:rotate(3deg);flex:0 0 auto}
+        .icx-compare .icx-phone{width:clamp(120px,22vw,160px);border-radius:28px;padding:16px 12px;text-align:left;font-size:12.5px;transform:rotate(3deg);flex:0 0 auto;position:relative;z-index:3}
         .icx-compare .icx-bub{padding:8px 10px;border-radius:14px 14px 14px 4px;background:linear-gradient(100deg,var(--icx-c),var(--icx-d));color:#fff;margin-bottom:10px}
         .icx-compare .icx-ok-btn{display:block;text-align:center;padding:8px;border-radius:12px;font-weight:600;color:#fff;background:var(--icx-ok);animation:icx-pulse 2s ease-in-out infinite}
         @keyframes icx-pulse{50%{box-shadow:0 0 0 7px rgba(18,163,107,.22)}}
-        .icx-compare .icx-chip{position:absolute;padding:7px 13px;border-radius:99px;font-size:13px;font-weight:600;animation:icx-float 5s ease-in-out infinite alternate;color:var(--icx-ink);z-index:2}
-        .icx-compare .c1{left:2%;top:-18px}.icx-compare .c2{right:2%;top:-12px;animation-delay:-2s}.icx-compare .c3{left:10%;bottom:-18px;animation-delay:-1s}.icx-compare .c4{right:8%;bottom:-20px;animation-delay:-3s}
+        .icx-compare .icx-chip{position:absolute;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;animation:icx-float 5s ease-in-out infinite alternate;color:var(--icx-ink);z-index:2;box-shadow:0 12px 28px rgba(124,92,255,.12)}
+        .icx-compare .icx-chip:nth-child(3n){color:#b24a1a}.icx-compare .icx-chip:nth-child(3n+1){color:#6a49d8}.icx-compare .icx-chip:nth-child(3n+2){color:#0b7f86}
         @keyframes icx-float{to{transform:translateY(-9px)}}
         .icx-compare .icx-steps{color:var(--icx-mute);font-weight:500;margin:0}
         .icx-compare h2{font-size:clamp(26px,4vw,40px);font-weight:800;margin:72px 0 22px;color:var(--icx-ink)}
@@ -236,9 +236,13 @@
         .icx-compare .icx-cta{margin-top:64px;border-radius:32px;padding:44px 20px}
         .icx-compare .icx-cta h2{margin:0 0 8px}
         .icx-compare .icx-cta p{margin:0 0 22px;color:var(--icx-mute)}
+        @media(max-width:900px){
+          .icx-compare .icx-scene{padding:56px 10px;margin:72px 0 40px}
+          .icx-compare .icx-chip{font-size:11px;padding:7px 10px}
+        }
         @media(max-width:640px){
           .icx-compare .icx-wrap{padding:44px 14px}
-          .icx-compare .icx-scene{flex-direction:column;gap:0}.icx-compare .icx-laptop{width:100%;max-width:340px}
+          .icx-compare .icx-scene{flex-direction:column;gap:0;padding:24px 0;margin:36px 0 18px}.icx-compare .icx-laptop{width:100%;max-width:340px}
           .icx-compare .icx-beam{width:4px;height:56px;background:linear-gradient(180deg,transparent,var(--icx-a),var(--icx-b),var(--icx-c),transparent);background-size:100% 200%;animation:icx-flowv 1.8s linear infinite}
           @keyframes icx-flowv{to{background-position:0 -200%}}
           .icx-compare .icx-phone{width:170px;transform:none}.icx-compare .icx-chip{display:none}
@@ -255,10 +259,25 @@
         </div>
 
         <div class="icx-scene" aria-label="Phone sends a request to your PC, which does the work">
-          <div class="icx-glass icx-chip c1">Website ready</div>
-          <div class="icx-glass icx-chip c2">Invoice made</div>
-          <div class="icx-glass icx-chip c3">Files stay on your PC</div>
-          <div class="icx-glass icx-chip c4">You say OK first</div>
+          <%
+            var _chips = (typeof agentTypes !== 'undefined' && agentTypes && agentTypes.length)
+              ? agentTypes.map(function(a){ return a && a.name ? String(a.name) : ''; }).filter(Boolean)
+              : ['Website ready','Invoice made','Files stay on your PC','You approve first'];
+            var _slots = [
+              'left:2%;top:-22px;','right:2%;top:-16px;','left:8%;bottom:-24px;','right:8%;bottom:-24px;',
+              'left:-2%;top:18%;','right:-2%;top:18%;','left:-1%;bottom:18%;','right:-1%;bottom:18%;',
+              'left:18%;top:-46px;','right:18%;top:-46px;','left:20%;bottom:-48px;','right:20%;bottom:-48px;',
+              'left:38%;top:-58px;','right:38%;top:-56px;','left:36%;bottom:-58px;','right:36%;bottom:-56px;',
+              'left:-4%;top:42%;','right:-4%;top:42%;','left:6%;top:6%;','right:6%;top:6%;',
+              'left:10%;bottom:6%;','right:10%;bottom:6%;','left:28%;top:-34px;','right:28%;bottom:-36px;'
+            ];
+            _chips.forEach(function(name, idx){
+              var pos = _slots[idx % _slots.length];
+              var delay = (-(idx % 7) * 0.7).toFixed(1);
+              var dur = (4.6 + (idx % 5) * 0.5).toFixed(1);
+          %>
+          <div class="icx-glass icx-chip" style="<%= pos %>animation-delay:<%= delay %>s;animation-duration:<%= dur %>s;"><%= name %></div>
+          <% }); %>
           <div class="icx-glass icx-phone"><div class="icx-bub">Make an invoice for Sam</div><span class="icx-ok-btn">Approve</span></div>
           <div class="icx-beam"></div>
           <div class="icx-glass icx-laptop"><div class="icx-dots"><i></i><i></i><i></i></div>
