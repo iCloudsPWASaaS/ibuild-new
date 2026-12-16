@@ -5,8 +5,8 @@
 // type carries everything the generated app needs:
 //
 //   env          business env map (app_appid / app-appid placeholders resolved later)
-//   opencodeJson full opencode.json text with VAR placeholders
-//   agentsMd     full AGENTS.md text with VAR placeholders
+//   opencodeJson full opencode.json text with {env:VAR} placeholders
+//   agentsMd     full AGENTS.md text with {env:VAR} placeholders
 //   instructions "How to use" steps
 //
 // No opencode.json / AGENTS.md templates are kept in helpers/opencode-project;
@@ -410,8 +410,8 @@ const OPENCODE_SUPABASE = {
         type: "local",
         command: ["npx", "-y", "@supabase/mcp-server-supabase"],
         environment: {
-          SUPABASE_URL: "https://YOUR_PROJECT.supabase.co",
-          SUPABASE_SERVICE_ROLE_KEY: "YOUR_SECRET_KEY",
+          SUPABASE_URL: "{env:SUPABASE_URL}",
+          SUPABASE_SERVICE_ROLE_KEY: "{env:SUPABASE_SERVICE_ROLE_KEY}",
         },
         timeout: 30000,
       },
@@ -427,7 +427,7 @@ const OPENCODE_MONGODB = {
       command: ["npx", "-y", "mongodb-mcp-server@latest", "--readOnly"],
       enabled: true,
       environment: {
-        MDB_MCP_CONNECTION_STRING: "MONGODB_URI",
+        MDB_MCP_CONNECTION_STRING: "{env:MONGODB_URI}",
       },
     },
   },
@@ -441,8 +441,8 @@ const OPENCODE_MONGODB_APP = {
         type: "local",
         command: ["npx", "-y", "mongodb-mcp-server@latest"],
         environment: {
-          MDB_MCP_API_CLIENT_ID: "YOUR_ATLAS_CLIENT_ID",
-          MDB_MCP_API_CLIENT_SECRET: "YOUR_ATLAS_CLIENT_SECRET",
+          MDB_MCP_API_CLIENT_ID: "{env:MDB_MCP_API_CLIENT_ID}",
+          MDB_MCP_API_CLIENT_SECRET: "{env:MDB_MCP_API_CLIENT_SECRET}",
         },
         timeout: 30000,
       },
@@ -458,9 +458,9 @@ const OPENCODE_WORDPRESS = {
       command: ["npx", "-y", "@automattic/mcp-wordpress-remote"],
       enabled: true,
       environment: {
-        WP_API_URL: "WP_API_URL",
-        WP_API_USERNAME: "WP_API_USERNAME",
-        WP_API_PASSWORD: "WP_API_PASSWORD",
+        WP_API_URL: "{env:WP_API_URL}",
+        WP_API_USERNAME: "{env:WP_API_USERNAME}",
+        WP_API_PASSWORD: "{env:WP_API_PASSWORD}",
         OAUTH_ENABLED: "false",
       },
     },
@@ -475,7 +475,7 @@ const OPENCODE_SEO = {
       url: "https://api.openseo.gg/mcp",
       enabled: true,
       headers: {
-        Authorization: "Bearer OPENSEO_API_KEY",
+        Authorization: "Bearer {env:OPENSEO_API_KEY}",
       },
     },
   },
@@ -489,7 +489,7 @@ const OPENCODE_MORNINGSCORE_SEO = {
       url: "https://mcp.morningscore.io/mcp",
       enabled: true,
       headers: {
-        Authorization: "Bearer MORNINGSCORE_API_KEY",
+        Authorization: "Bearer {env:MORNINGSCORE_API_KEY}",
       },
     },
   },
@@ -558,7 +558,7 @@ const PROJECT_AGENTS_SUPABASE = [
   PROJECT_AGENTS,
   "",
   "## Supabase",
-  "Two settings are configured for this project: SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.",
+  "Two settings are configured for this project: {env:SUPABASE_URL} and {env:SUPABASE_SERVICE_ROLE_KEY}.",
   "Use the `supabase` MCP with those values for every database, auth and storage task.",
   "Build the full-stack app against the configured Supabase project; wire the Supabase client from the values injected by the importer.",
   "Never print, log or store the project URL or service role key in project files.",
@@ -569,7 +569,7 @@ const PROJECT_AGENTS_MONGODB = [
   PROJECT_AGENTS,
   "",
   "## MongoDB MCP",
-  "The `mongodb` MCP runs with `--readOnly` and MONGODB_URI already configured.",
+  "The `mongodb` MCP runs with `--readOnly` and {env:MONGODB_URI} already configured.",
   "Use MongoDB MCP tools to inspect collections and verify data related to the request.",
   "Never print, log or store the connection string or credentials.",
   "Do not change collections or indexes unless the user explicitly asks in the prompt; never drop a collection.",
@@ -579,7 +579,7 @@ const PROJECT_AGENTS_MONGODB_APP = [
   PROJECT_AGENTS,
   "",
   "## MongoDB MCP",
-  "The `mongodb` MCP uses MDB_MCP_API_CLIENT_ID and MDB_MCP_API_CLIENT_SECRET already configured.",
+  "The `mongodb` MCP uses {env:MDB_MCP_API_CLIENT_ID} and {env:MDB_MCP_API_CLIENT_SECRET} already configured.",
   "Use MongoDB MCP tools to inspect collections and verify data related to the request.",
   "Never print, log or store the Atlas client ID or client secret.",
   "Do not change collections or indexes unless the user explicitly asks in the prompt; never drop a collection.",
@@ -617,7 +617,7 @@ const TOOLS_AGENTS_WORDPRESS = [
   "",
   "## WordPress",
   "Use the `wordpress` MCP tools to read/create posts, pages, media and users.",
-  "WP_API_URL, WP_API_USERNAME and WP_API_PASSWORD are already configured; OAuth is disabled.",
+  "{env:WP_API_URL}, {env:WP_API_USERNAME} and {env:WP_API_PASSWORD} are already configured; OAuth is disabled.",
   "Carry out the requested WordPress work in the same prompt. Never change site settings or delete content unless explicitly asked.",
 ].join("\n");
 
@@ -625,8 +625,8 @@ const TOOLS_AGENTS_SEO = [
   TOOLS_AGENTS,
   "",
   "## SEO work",
-  "Business details are already configured: BUSINESS_URL, BUSINESS_NAME, BUSINESS_LOCATION, BUSINESS_SERVICES.",
-  "Use the `seo` MCP tools for research with OPENSEO_API_KEY already configured; do not fabricate metrics.",
+  "Business details are already configured: {env:BUSINESS_URL}, {env:BUSINESS_NAME}, {env:BUSINESS_LOCATION}, {env:BUSINESS_SERVICES}.",
+  "Use the `seo` MCP tools for research with {env:OPENSEO_API_KEY} already configured; do not fabricate metrics.",
   "Do the requested research or audit immediately; ask only before publishing changes or making destructive edits.",
 ].join("\n");
 
@@ -659,14 +659,14 @@ const TOOLS_AGENTS_MORNINGSCORE_SEO = [
   "Business information is configured through environment variables.",
   "",
   "Read:",
-  "- BUSINESS_URL",
-  "- BUSINESS_NAME",
-  "- BUSINESS_LOCATION",
-  "- BUSINESS_SERVICES",
-  "- MORNINGSCORE_API_KEY",
-  "- SEO_TARGET_COUNTRY",
-  "- SEO_TARGET_LANGUAGE",
-  "- SEO_EXECUTION_MODE",
+  "- {env:BUSINESS_URL}",
+  "- {env:BUSINESS_NAME}",
+  "- {env:BUSINESS_LOCATION}",
+  "- {env:BUSINESS_SERVICES}",
+  "- {env:MORNINGSCORE_API_KEY}",
+  "- {env:SEO_TARGET_COUNTRY}",
+  "- {env:SEO_TARGET_LANGUAGE}",
+  "- {env:SEO_EXECUTION_MODE}",
   "",
   "Never print, log, expose or commit API keys or secrets.",
   "",
@@ -1298,7 +1298,7 @@ function instructionsFor(bt, engine = engineForBusinessType(bt)) {
   if (type === "SEO-Google-Analytics") return GA4_SEO_INSTRUCTIONS;
   if (type === "SEO-Google-PageSpeed") return PAGESPEED_SEO_INSTRUCTIONS;
   if (type === "SEO" || engine === "seo") return SEO_INSTRUCTIONS;
-  if (type === "MongoDB App") {
+  if (type === "MongoDB App" || type === "E-Commerce Store") {
     return [projectInstructions(type, ENGINE_INSTRUCTION_DETAIL.mongo), MONGODB_APP_ATLAS_INSTRUCTIONS].join("\n");
   }
   return projectInstructions(
@@ -1327,7 +1327,7 @@ function projectFilesFor(engine, type = "", bt = null) {
   if (engine === "supa") {
     return { opencodeJson: JSON.stringify(OPENCODE_SUPABASE, null, 2), agentsMd: PROJECT_AGENTS_SUPABASE };
   }
-  if (type === "MongoDB App") {
+  if (type === "MongoDB App" || type === "E-Commerce Store") {
     return { opencodeJson: JSON.stringify(OPENCODE_MONGODB_APP, null, 2), agentsMd: PROJECT_AGENTS_MONGODB_APP };
   }
   if (engine === "mongo") {
@@ -1674,10 +1674,11 @@ const ENTRIES = [
     const allTypes = await BusinessType.find({});
     for (const bt of allTypes) {
       const categoryMeta = categoryMetaForBusinessType(bt);
+      const useMongoAppSetup = bt.type === "E-Commerce Store";
       const useMongoIdea =
-        categoryMeta.name === "App Builder Agent" && APP_BUILDER_TEMPLATE_TYPES.has(bt.type);
-      const engine = useMongoIdea ? "mongo" : engineForBusinessType(bt);
-      const cleanEnv = stripGitEnv(useMongoIdea ? mongoEnv : bt.env);
+        !useMongoAppSetup && categoryMeta.name === "App Builder Agent" && APP_BUILDER_TEMPLATE_TYPES.has(bt.type);
+      const engine = useMongoIdea || useMongoAppSetup ? "mongo" : engineForBusinessType(bt);
+      const cleanEnv = stripGitEnv(useMongoAppSetup ? mongoAppEnv : useMongoIdea ? mongoEnv : bt.env);
       delete cleanEnv.ENGINE;
       delete cleanEnv.TYPE_OF_BUILD;
       for (const key of ["DEPLOY_URL", "SHIP_URL"]) delete cleanEnv[key];
@@ -1701,7 +1702,7 @@ const ENTRIES = [
         bt.deploy = shouldDeploy;
         changed = true;
       }
-      if (useMongoIdea && !bt.status) {
+      if ((useMongoIdea || useMongoAppSetup) && !bt.status) {
         bt.status = true;
         changed = true;
       }

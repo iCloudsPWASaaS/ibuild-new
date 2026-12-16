@@ -327,144 +327,119 @@ function getAppUrl(appId) {
 // GENERATION FLOW
 // ==========================================
 async function generateAppOpencode(req, res) {
-  let appId;
   try {
-    const prompt = null;
+    const userId = req.user?._id;
+    if (!userId) {
+      return res.status(401).json({ success: false, message: "Unauthorized" });
+    }
 
-    appId = Date.now().toString(36) + Math.random().toString(36).substring(2, 6);
+    const categoryId = req.body.categoryId || req.params.categoryId;
+    if (!categoryId || categoryId === "undefined") {
+      return res.status(400).json({ success: false, message: "categoryId is required" });
+    }
 
-    const openRouterKey = process.env.OPENROUTER_KEY;
-    if (!openRouterKey) {
+    const user = await User.findById(userId).select("_id");
+    if (!user) {
+      return res.status(200).json({ success: false, message: "User not found." });
+    }
+
+    const subscription = await UserSubscription.findOne({
+      userId,
+      status: "active",
+    }).populate("planId", "monthlyWebsiteLimit yearlyWebsiteLimit");
+    if (!subscription) {
       return res.status(200).json({
         success: false,
-        message: "OpenRouter key not configured",
+        message: "No active subscription. Please purchase a plan.",
       });
     }
 
-    // ── Resolve the engine + appName + services from the BusinessType ──
-    // The engine key (e.g. "supa", "mongo", "node", "laravel") is the template
-    // repo name; the services list is the app's Coolify layout.
-    const categoryId = req.body.categoryId || req.params.categoryId;
-    let appName = req.body.websiteName || "Generated App";
-    let businessServices = [];
-    let businessEnv = {};
-    let businessEngine = "";
-
-    if (categoryId && categoryId !== "undefined") {
-      const businessType = await BusinessType.findById(categoryId).select("type engine services env");
-      if (businessType) {
-        appName = businessType.type || appName;
-        businessEngine = businessType.engine || resolveEngine(businessType.env?.TYPE_OF_BUILD, businessType.type);
-        businessEnv = businessType.env || {};
-        businessServices = (businessType.services || []).map((s) => ({
-          name: s.name,
-          baseDir: s.baseDir || "/",
-          port: s.port || 3000,
-          subdomainPrefix: s.subdomainPrefix || "",
-        }));
-      }
+    const planLimit =
+      subscription.billingType === "yearly"
+        ? subscription.planId?.yearlyWebsiteLimit
+        : subscription.planId?.monthlyWebsiteLimit;
+    const websiteLimit = Number(planLimit ?? subscription.totalWebsite ?? 0);
+    if (websiteLimit > 0 && Number(subscription.websiteCreated || 0) >= websiteLimit) {
+      return res.status(200).json({
+        success: false,
+        message: "Services limit reached. Upgrade your plan to continue.",
+      });
     }
 
-    // ── User validation (authenticated route only) ──
-    let preference = null;
-    if (req.user) {
-      const userId = req.user._id;
-
-      const user = await User.findById(userId).select("firstName");
-      if (!user) {
-        return res.status(200).json({
-          success: false,
-          message: "User not found.",
-        });
-      }
-
-      const subscription = await UserSubscription.findOne({
-        userId,
-        status: "active",
-      }).populate("planId", "monthlyWebsiteLimit");
-      if (!subscription) {
-        return res.status(200).json({
-          success: false,
-          message: "No active subscription. Please purchase a plan.",
-        });
-      }
-
-      const websiteLimit = Number(subscription.totalWebsite ?? subscription.planId?.monthlyWebsiteLimit ?? 0);
-      if (websiteLimit > 0 && Number(subscription.websiteCreated || 0) >= websiteLimit) {
-        return res.status(200).json({
-          success: false,
-          message: "Website limit reached. Upgrade your plan to continue.",
-        });
-      }
-
-      // Storage is checked at ship time against the deployed branch size.
-
-
-      // Track the request for authenticated users (the Preference schema
-      // requires userId/subscriptionId/categoryId — guests have none).
-      preference = await Preference.create({
-        userId: req.user._id,
-        subscriptionId: subscription._id,
-        categoryId: categoryId !== "undefined" ? categoryId : undefined,
-        businessType: appName,
-        name: appName,
-        userInput: { appId, prompt, status: "generating", services: businessServices },
-        config: { site: { websiteName: appName } },
-        status: "draft"
-      });
-
-      subscription.websiteCreated = Number(subscription.websiteCreated || 0) + 1;
-      await subscription.save();
+    const businessType = await BusinessType.findById(categoryId).select("type engine env opencodeJson agentsMd");
+    if (!businessType) {
+      return res.status(404).json({ success: false, message: "Business type not found" });
     }
 
-    if (preference) {
-      // Respond immediately with the tracking id and finish the work in the
-      // background. The frontend polls getAppStatus (status: "generating") until
-      // it flips to "ready"/"error".
-      res.status(202).json({
-        success: true,
-        message: "App generation started",
-        data: { appId, preferenceId: preference._id, status: "generating" },
-      });
-      runGenerationBackground(appId, prompt, openRouterKey, businessEngine, preference, businessEnv).catch((err) =>
-        console.error(`[${appId}] background generation crashed:`, err)
-      );
+    const appId = Date.now().toString(36) + Math.random().toString(36).substring(2, 6);
+    const appName = req.body.websiteName || businessType.type || "Generated App";
+
+    const replaceAppId = (value) =>
+      String(value ?? "")
+        .replace(/app_appid/gi, `app_${appId}`)
+        .replace(/\{\{\s*appId\s*\}\}/gi, appId)
+        .replace(/\bappid\b/gi, appId);
+
+    const env = Object.fromEntries(
+      Object.entries(businessType.env || {}).flatMap(([key, value]) => {
+        if (WRAPPER_KEYS.includes(key)) return [];
+        if (value === null || value === undefined) return [];
+        return [[key, replaceAppId(value)]];
+      })
+    );
+
+    let opencodeObj;
+    if (businessType.opencodeJson && typeof businessType.opencodeJson === "object" && !Array.isArray(businessType.opencodeJson)) {
+      opencodeObj = businessType.opencodeJson;
     } else {
-      // Guests have no Preference to poll — run the pipeline synchronously and
-      // return the result directly.
-      const result = await runGenerationAndBuildResponse(appId, prompt, openRouterKey, businessEngine, null, null, businessEnv);
-      return res.status(200).json(result);
+      try {
+        const parsed = JSON.parse(String(businessType.opencodeJson || ""));
+        opencodeObj = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
+      } catch {
+        opencodeObj = null;
+      }
     }
+    const opencodeJson = JSON.stringify(opencodeObj || { $schema: "https://opencode.ai/config.json", permission: { bash: { "*": "allow" } } }, null, 2) + "\n";
+
+    const agentsMd = String(businessType.agentsMd || "").trim()
+      ? String(businessType.agentsMd).replace(/\s*$/, "") + "\n"
+      : [
+          "# Autonomous project agent. Follow on every session.",
+          "Treat the user's first prompt as a build request.",
+          "Do not run git commands.",
+          "",
+        ].join("\n");
+
+    const preference = await Preference.create({
+      userId,
+      subscriptionId: subscription._id,
+      categoryId,
+      businessType: appName,
+      name: appName,
+      userInput: { appId, env, opencodeJson, agentsMd, filesReady: true },
+      config: { site: { websiteName: appName } },
+      status: "draft",
+    });
+
+    subscription.websiteCreated = Number(subscription.websiteCreated || 0) + 1;
+    await subscription.save();
+
+    return res.status(200).json({
+      success: true,
+      data: {
+        appId,
+        preferenceId: preference._id,
+        appName,
+        downloadUrl: `${req.protocol}://${req.get("host")}/api/apps/${encodeURIComponent(appId)}/opencode-project`,
+      },
+    });
   } catch (error) {
     console.error("generateAppOpencode Error:", error);
     if (!res.headersSent) {
-      res.status(500).json({
-        success: false,
-        message: error.message || "Internal Server Error",
-      });
+      res.status(500).json({ success: false, message: error.message || "Internal Server Error" });
     }
   }
 }
-
-// Background worker for authenticated generation: provisions DB/storage and
-// snapshots the project after the request has already responded (202). Failures
-// are recorded on the Preference so the frontend's poll can surface them.
-async function runGenerationBackground(appId, prompt, openRouterKey, engine, preference, businessEnv) {
-  console.log(`[${appId}] generation started in background`);
-  try {
-    await runGenerationAndBuildResponse(appId, prompt, openRouterKey, engine, preference, null, businessEnv);
-    console.log(`[${appId}] generation finished`);
-  } catch (err) {
-    console.error(`[${appId}] background generation failed:`, err);
-    preference.userInput = { ...preference.userInput, buildError: err.message, status: "error" };
-    await preference.save().catch((saveErr) => console.error(`[${appId}] failed to persist error state:`, saveErr));
-  }
-}
-
-// Provisions the app's database/storage and shapes the generation response.
-// Nothing is cloned, built or deployed here: the Coolify app is created only
-// when the user says "ship" (POST /apps/:appId/ship), after the opencode agent
-// has pushed its branch.
 async function runGenerationAndBuildResponse(appId, prompt, openRouterKey, engine, preference, subscription, businessEnv) {
   const appEngine = engine || resolveEngine(businessEnv?.TYPE_OF_BUILD) || "supa";
   const appName = preference?.name || "Generated App";
@@ -980,16 +955,18 @@ async function resolveProjectFiles(preference) {
     opencodeJsonOverride: ready ? null : (preference.userInput?.opencodeJson || null),
     businessType,
   });
-  if (!ready) return built;
+  if (!ready) {
+    return {
+      ...built,
+      instructions: built.instructions,
+    };
+  }
 
   return {
     ...built,
     opencodeJson: preference.userInput?.opencodeJson || built.opencodeJson,
     agentsMd: preference.userInput?.agentsMd || built.agentsMd,
-    instructions:
-      typeof preference.userInput?.instructions === "string" && preference.userInput.instructions.trim()
-        ? preference.userInput.instructions
-        : built.instructions,
+    instructions: built.instructions,
   };
 }
 
