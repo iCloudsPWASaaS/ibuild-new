@@ -267,7 +267,7 @@ async function loadBusinessType(preference) {
   try {
     if (preference?.categoryId) {
       const bt = await BusinessType.findById(preference.categoryId)
-        .select("engine type env opencodeJson agentsMd instructions deploy")
+        .select("engine type env opencodeJson agentsMd instructions prompts deploy")
         .lean();
       if (bt) return bt;
     }

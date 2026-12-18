@@ -1653,6 +1653,29 @@ function parseInstructionsBlock(value) {
   return String(value).replace(/\s+$/, "");
 }
 
+function parsePromptsBlock(value) {
+  if (!value) return [];
+  let items = value;
+  if (typeof value === "string") {
+    const text = value.trim();
+    if (!text) return [];
+    try { items = JSON.parse(text); }
+    catch {
+      items = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).map((prompt) => ({ prompt }));
+    }
+  }
+  if (!Array.isArray(items)) return [];
+  return items
+    .map((p, i) => {
+      if (typeof p === "string") return { title: `Prompt ${i + 1}`, prompt: p.trim() };
+      return {
+        title: String(p?.title || p?.name || `Prompt ${i + 1}`).trim(),
+        prompt: String(p?.prompt || p?.text || p?.content || "").trim(),
+      };
+    })
+    .filter((p) => p.prompt);
+}
+
 function normaliseOpencodeJson(value) {
   if (!value) return "";
   if (typeof value === "object") return JSON.stringify(value, null, 2);
@@ -1681,6 +1704,7 @@ module.exports.saveBusinessType = async (req, res) => {
       opencodeJson,
       agentsMd,
       instructions,
+      prompts,
     } = req.body;
 
     if (!type) {
@@ -1748,6 +1772,7 @@ module.exports.saveBusinessType = async (req, res) => {
       opencodeJson: normalisedOpencodeJson,
       agentsMd: typeof agentsMd === "string" ? agentsMd : "",
       instructions: parseInstructionsBlock(instructions),
+      prompts: parsePromptsBlock(prompts),
     };
 
     // UPDATE

@@ -1872,6 +1872,7 @@ module.exports.getBusinessTypeData = async (req, res) => {
         shortDescription: 1,
         category: 1,
         categoryId: 1,
+        prompts: 1,
       },
     )
       .populate("categoryId", "name description")

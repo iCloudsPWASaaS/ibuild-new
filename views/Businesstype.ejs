@@ -107,7 +107,7 @@
                   <div class="mb-3">
                     <label class="form-label">Environment variables (.env)</label>
                     <textarea id="env" class="form-control font-monospace" rows="3"></textarea>
-                    <small class="text-muted">One KEY=value per line. Copied to the app's .env; appid / app_appid / {{branch}} / {{deployUrl}} placeholders resolve at generation.</small>
+                    <small class="text-muted">One KEY=value per line. Use <code>{env:VAR_NAME}</code> in opencode.json / AGENTS.md / prompts to reference values dynamically.</small>
                   </div>
 
                   <div class="mb-3">
@@ -126,6 +126,20 @@
                     <label class="form-label">Instruction</label>
                     <textarea id="instructions" class="form-control" rows="6"></textarea>
                     <small class="text-muted">Plain text shown to clients. One step per line.</small>
+                  </div>
+
+                  <div class="mb-3">
+                    <div class="d-flex align-items-center justify-content-between mb-2">
+                      <label class="form-label mb-0">My Prompts</label>
+                      <button type="button" class="btn btn-sm btn-outline-primary" id="addPromptBtn">
+                        <i class="fa-solid fa-plus me-1"></i>Add Prompt
+                      </button>
+                    </div>
+                    <small class="text-muted d-block mb-2">Built-in prompts (Prompt 1..n). Use <code>{env:VAR_NAME}</code> to pull values from env dynamically.</small>
+                    <ul class="nav nav-tabs mb-2" id="promptTabs" role="tablist"></ul>
+                    <div class="tab-content border rounded p-3 bg-light-subtle" id="promptTabsContent" style="min-height:120px;">
+                      <div class="text-muted small" id="promptsEmpty">No prompts yet. Click "Add Prompt".</div>
+                    </div>
                   </div>
 
                   <div class="form-check form-switch mb-3">

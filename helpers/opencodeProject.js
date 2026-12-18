@@ -70,6 +70,16 @@ function normalizeInstructions(value) {
     .join("\n");
 }
 
+function normalizePromptItems(prompts) {
+  if (!Array.isArray(prompts)) return [];
+  return prompts
+    .map((p, i) => ({
+      title: String(p?.title || p?.name || `Prompt ${i + 1}`).trim(),
+      prompt: String(p?.prompt || p?.text || p?.content || (typeof p === "string" ? p : "") || ""),
+    }))
+    .filter((p) => p.prompt);
+}
+
 // Minimal safety fallback for a business type that has not been filled in.
 // Normal content lives on the business type, not here.
 const FALLBACK_OPENCODE = {
@@ -123,17 +133,8 @@ function buildOpencodeFiles({
   const appOverrides = { ...(overrides || {}) };
   for (const key of WRAPPER_KEYS) delete appOverrides[key];
   const businessEnv = { ...((businessType && businessType.env) || {}) };
-  // Resolve app placeholders (app_appid -> app_<appId>, {{appId}} -> appId)
-  const replaceAppId = (value, appId) => {
-    return String(value)
-      .replace(/app_appid/gi, `app_${appId}`)
-      .replace(/\{\{\s*appId\s*\}\}/gi, appId)
-      .replace(/\bappid\b/gi, appId);
-  };
   const appEnv = {
-    env: Object.fromEntries(
-      Object.entries(businessEnv).map(([k, v]) => [k, replaceAppId(v, appId)])
-    ),
+    env: { ...businessEnv },
     engine: businessType?.engine
       ? resolveEngine(businessType.engine, businessType.type)
       : businessEnv?.TYPE_OF_BUILD
@@ -161,6 +162,7 @@ function buildOpencodeFiles({
     engine: appEnv.engine,
     deploys: true,
     instructions: normalizeInstructions(businessType && businessType.instructions),
+    prompts: normalizePromptItems(businessType && businessType.prompts),
   };
 }
 
@@ -179,22 +181,14 @@ function buildProjectSnapshot({ appId, branch, provision, businessType }) {
     businessType,
   });
   const businessEnv = { ...((businessType && businessType.env) || {}) };
-  // Resolve app placeholders (app_appid -> app_<appId>, {{appId}} -> appId)
-  const replaceAppId = (value, appId) => {
-    return String(value)
-      .replace(/app_appid/gi, `app_${appId}`)
-      .replace(/\{\{\s*appId\s*\}\}/gi, appId)
-      .replace(/\bappid\b/gi, appId);
-  };
-  const map = Object.fromEntries(
-    Object.entries(businessEnv).map(([k, v]) => [k, replaceAppId(v, appId)])
-  );
+  const map = { ...businessEnv };
   return {
     env: map,
     envFile: files.envFile,
     opencodeJson: files.opencodeJson,
     agentsMd: files.agentsMd,
     instructions: normalizeInstructions(businessType && businessType.instructions),
+    prompts: normalizePromptItems(businessType && businessType.prompts),
     engine: files.engine,
     deploys: files.deploys,
   };
@@ -216,7 +210,7 @@ async function streamOpencodeProject(res, appId) {
   // The business type is the per-type layer for env / opencode.json / AGENTS.md.
   // Read live so edits to the type are picked up by the next download.
   const businessType = pref.categoryId
-    ? await BusinessType.findById(pref.categoryId).select("type engine env opencodeJson agentsMd instructions deploy").lean()
+    ? await BusinessType.findById(pref.categoryId).select("type engine env opencodeJson agentsMd instructions prompts deploy").lean()
     : null;
 
   // Branch = the app's dynamic branch recorded at creation, falling back to the

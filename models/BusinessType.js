@@ -50,6 +50,20 @@ const BusinessSchema = new mongoose.Schema({
   agentsMd: { type: String, default: "" },
   // "How to use" steps shown to the client as plain text.
   instructions: { type: String, default: "" },
+  // Built-in prompts per service. `prompt` can reference env via {env:VAR} and
+  // app placeholders like {{appId}} / app_appid, which are resolved at export/use.
+  prompts: {
+    type: [
+      new mongoose.Schema(
+        {
+          title: { type: String, trim: true, default: "" },
+          prompt: { type: String, default: "" },
+        },
+        { _id: false }
+      ),
+    ],
+    default: [],
+  },
   // Linked agent type. This is the source of truth for the category; renaming
   // the AgentType propagates to every business type that references it.
   categoryId: {

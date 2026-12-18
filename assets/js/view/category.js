@@ -30,6 +30,73 @@ $(document).ready(function () {
       .join("\n");
   };
 
+  // ================= PROMPTS (tabs) =================
+  let promptItems = [];
+  const escapeHtml = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+
+  function renderPromptTabs(active = 0) {
+    const $tabs = $("#promptTabs").empty();
+    const $content = $("#promptTabsContent").empty();
+    if (!promptItems.length) {
+      $("#promptsEmpty").show();
+      return;
+    }
+    $("#promptsEmpty").hide();
+    promptItems.forEach((p, i) => {
+      const id = `prompt-${i}`;
+      const fallback = `Prompt ${i + 1}`;
+      const label = escapeHtml((p.title || "").trim() || fallback);
+      $tabs.append(`
+        <li class="nav-item" role="presentation">
+          <button class="nav-link ${i===active?"active":""}" data-bs-toggle="tab" data-bs-target="#${id}" type="button" role="tab">
+            <span class="prompt-tab-label">${label}</span> <span class="ms-1 text-danger prompt-remove" data-index="${i}" title="Remove">&times;</span>
+          </button>
+        </li>`);
+      $content.append(`
+        <div class="tab-pane fade ${i===active?"show active":""}" id="${id}" role="tabpanel">
+          <div class="mb-2">
+            <label class="form-label small mb-1">Title</label>
+            <input type="text" class="form-control form-control-sm prompt-field" data-index="${i}" data-field="title" value="${escapeHtml(p.title || fallback)}" placeholder="${fallback}">
+          </div>
+          <div class="mb-2">
+            <label class="form-label small mb-1">Prompt</label>
+            <textarea class="form-control font-monospace prompt-field" rows="10" data-index="${i}" data-field="prompt" placeholder="Write the prompt. Use {env:SUPABASE_URL}, {env:SUPABASE_SERVICE_ROLE_KEY} ...">${escapeHtml(p.prompt||"")}</textarea>
+          </div>
+        </div>`);
+    });
+  }
+
+  function setPromptItems(items) {
+    promptItems = Array.isArray(items) ? items.map((p, i) => ({
+      title: String(p?.title || p?.name || `Prompt ${i + 1}`),
+      prompt: String(p?.prompt || p?.text || p?.content || (typeof p === "string" ? p : "") || ""),
+    })) : [];
+    renderPromptTabs(0);
+  }
+
+  $(document).on("click", "#addPromptBtn", function () {
+    const i = promptItems.length;
+    promptItems.push({ title: `Prompt ${i + 1}`, prompt: "" });
+    renderPromptTabs(i);
+  });
+
+  $(document).on("input", ".prompt-field", function () {
+    const i = Number($(this).data("index"));
+    const field = $(this).data("field");
+    if (promptItems[i]) promptItems[i][field] = $(this).val();
+    if (field === "title") {
+      const label = (promptItems[i].title || "").trim() || `Prompt ${i + 1}`;
+      $($("#promptTabs .prompt-tab-label")[i]).text(label);
+    }
+  });
+
+  $(document).on("click", ".prompt-remove", function (e) {
+    e.preventDefault(); e.stopPropagation();
+    const i = Number($(this).data("index"));
+    promptItems.splice(i, 1);
+    renderPromptTabs(Math.max(0, i - 1));
+  });
+
   // ================= AGENT TYPE HELPERS =================
   // Options are keyed by AgentType id. `data-name` / `data-description` mirror
   // the agent type so the form can post a readable fallback.
@@ -171,6 +238,7 @@ $(document).ready(function () {
     $("#categoryModalLabel").text("Add BusinessType");
     const firstAgentType = $("#categoryName option:not(:disabled)").first().val() || "";
     $("#categoryName").val(firstAgentType).trigger("change");
+    setPromptItems([]);
     modal.show();
   });
 
@@ -214,6 +282,7 @@ $(document).ready(function () {
       opencodeJson,
       agentsMd: $("#agentsMd").val(),
       instructions: $("#instructions").val(),
+      prompts: promptItems,
     };
 
     $.ajax({
@@ -256,6 +325,7 @@ $(document).ready(function () {
     $("#opencodeJson").val(row.opencodeJson || "");
     $("#agentsMd").val(row.agentsMd || "");
     $("#instructions").val(instructionsToText(row.instructions));
+    setPromptItems(row.prompts || []);
     $("#categoryStatus").prop("checked", row.status);
 
     $("#categoryModalLabel").text("Edit BusinessType");
