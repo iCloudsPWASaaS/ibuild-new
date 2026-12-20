@@ -277,25 +277,24 @@ async function loadBusinessType(preference) {
   return null;
 }
 
-// Generates and saves the full project snapshot (env map + opencode.json +
-// AGENTS.md + how-to-use) on the Preference. Runs once at app creation; legacy
-// apps are snapshotted on their first status fetch.
+// Marks project files ready and stores only user-changeable preference content.
+// opencode.json / instructions / prompts always come from the BusinessType.
 async function saveProjectSnapshot(preference, { appId, branch, provision }) {
   if (!preference) return null;
   const { buildProjectSnapshot } = require("../helpers/opencodeProject");
   const businessType = await loadBusinessType(preference);
   if (!businessType) return null;
   const snapshot = buildProjectSnapshot({ appId, branch, provision, businessType });
-  preference.userInput = {
-    ...preference.userInput,
-    env: { ...snapshot.env, ...(preference.userInput?.env || {}) },
-    opencodeJson: preference.userInput?.opencodeJson || snapshot.opencodeJson,
-    agentsMd: preference.userInput?.agentsMd || snapshot.agentsMd,
-    instructions: snapshot.instructions,
-    filesReady: true,
-  };
+  const prev = preference.userInput && typeof preference.userInput === "object" ? preference.userInput : {};
+  const next = { ...prev };
+  delete next.opencodeJson;
+  delete next.instructions;
+  next.env = { ...snapshot.env, ...(prev.env || {}) };
+  next.agentsMd = typeof prev.agentsMd === "string" && prev.agentsMd.trim() ? prev.agentsMd : snapshot.agentsMd;
+  next.filesReady = true;
+  preference.userInput = next;
+  preference.markModified("userInput");
   preference.markModified("userInput.env");
-  preference.markModified("userInput.instructions");
   await preference.save();
   return snapshot;
 }
@@ -366,7 +365,7 @@ async function generateAppOpencode(req, res) {
       });
     }
 
-    const businessType = await BusinessType.findById(categoryId).select("type engine env opencodeJson agentsMd");
+    const businessType = await BusinessType.findById(categoryId).select("type engine env agentsMd");
     if (!businessType) {
       return res.status(404).json({ success: false, message: "Business type not found" });
     }
@@ -388,19 +387,6 @@ async function generateAppOpencode(req, res) {
       })
     );
 
-    let opencodeObj;
-    if (businessType.opencodeJson && typeof businessType.opencodeJson === "object" && !Array.isArray(businessType.opencodeJson)) {
-      opencodeObj = businessType.opencodeJson;
-    } else {
-      try {
-        const parsed = JSON.parse(String(businessType.opencodeJson || ""));
-        opencodeObj = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
-      } catch {
-        opencodeObj = null;
-      }
-    }
-    const opencodeJson = JSON.stringify(opencodeObj || { $schema: "https://opencode.ai/config.json", permission: { bash: { "*": "allow" } } }, null, 2) + "\n";
-
     const agentsMd = String(businessType.agentsMd || "").trim()
       ? String(businessType.agentsMd).replace(/\s*$/, "") + "\n"
       : [
@@ -416,7 +402,7 @@ async function generateAppOpencode(req, res) {
       categoryId,
       businessType: appName,
       name: appName,
-      userInput: { appId, env, opencodeJson, agentsMd, filesReady: true },
+      userInput: { appId, env, agentsMd, filesReady: true },
       config: { site: { websiteName: appName } },
       status: "draft",
     });
@@ -709,26 +695,19 @@ async function getAppStatus(req, res) {
       preference.userInput?.env?.TYPE_OF_BUILD ||
       null;
 
-    // ── Migrate legacy apps ──
-    // Older records have no saved project snapshot. Generate one now (best
-    // effort) so every app's .env / opencode.json / AGENTS.md / how-to-use is
-    // fixed on the Preference and editable from the preview page.
-    if (appId && !preference.userInput?.filesReady && preference.userInput?.status !== "generating") {
-      await saveProjectSnapshot(preference, {
-        appId,
-        branch: preference.userInput?.branch || `${slugify(preference.name) || "app"}-${appId}`,
-        provision: preference.userInput?.provision,
-      }).catch((e) =>
-        console.error(`[${preference._id}] failed to snapshot project files:`, e.message)
-      );
-    }
+    // Legacy migration commented out: project source-of-truth is BusinessType + user env/agentsMd preference.
+    // if (appId && !preference.userInput?.filesReady && preference.userInput?.status !== "generating") {
+    //   await saveProjectSnapshot(preference, {
+    //     appId,
+    //     branch: preference.userInput?.branch || `${slugify(preference.name) || "app"}-${appId}`,
+    //     provision: preference.userInput?.provision,
+    //   }).catch((e) =>
+    //     console.error(`[${preference._id}] failed to snapshot project files:`, e.message)
+    //   );
+    // }
 
-    // "How to use" steps: saved on the app at creation; fall back to the
-    // business type for records that could not be snapshotted yet.
-    let instructions = preference.userInput?.instructions;
-    if (typeof instructions !== "string" || !instructions.trim()) {
-      instructions = businessType?.instructions || "";
-    }
+    // "How to use" comes from BusinessType only.
+    const instructions = typeof businessType?.instructions === "string" ? businessType.instructions : "";
 
     // Check Coolify directly: is the app actually running? A newly created app
     // has a Coolify resource but no build yet (branch doesn't exist until the
@@ -746,6 +725,7 @@ async function getAppStatus(req, res) {
       success: true,
       data: {
         appId,
+        categoryId: preference.categoryId ? String(preference.categoryId) : "",
         url,
         previewUrl: url,
         deployUrl,
@@ -782,20 +762,20 @@ async function getAppStatus(req, res) {
 // GET /apps/:appId/opencode-project — streams a zip the user opens in opencode
 // Desktop to edit this app locally: opencode.json, AGENTS.md, and a .env whose
 // app-settings block comes from the business type env.
-async function downloadOpencodeProject(req, res) {
-  try {
-    const { streamOpencodeProject } = require("../helpers/opencodeProject");
-    await streamOpencodeProject(res, req.params.appId);
-  } catch (error) {
-    console.error("downloadOpencodeProject Error:", error);
-    if (!res.headersSent) {
-      res.status(error.status || 500).json({ success: false, message: error.message || "Internal Server Error" });
-    } else {
-      res.end();
-    }
-  }
-}
-
+// async function downloadOpencodeProject(req, res) {
+//   try {
+//     const { streamOpencodeProject } = require("../helpers/opencodeProject");
+//     await streamOpencodeProject(res, req.params.appId);
+//   } catch (error) {
+//     console.error("downloadOpencodeProject Error:", error);
+//     if (!res.headersSent) {
+//       res.status(error.status || 500).json({ success: false, message: error.message || "Internal Server Error" });
+//     } else {
+//       res.end();
+//     }
+//   }
+// }
+//
 // ==========================================
 // APP ENV (per-app settings the user edits from the frontend)
 // ==========================================
@@ -1157,7 +1137,7 @@ module.exports = {
   generateAppOpencode,
   shipApp,
   getAppStatus,
-  downloadOpencodeProject,
+  // downloadOpencodeProject,
   deleteCoolifyApps,
   deleteUserProject,
   getAppEnv,

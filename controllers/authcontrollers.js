@@ -4094,6 +4094,7 @@ exports.getUserWebHistory = async (req, res) => {
       designStyle: d?.config?.ui?.designStyle || "",
       user: d.user ? `${d.user.firstName} ${d.user.lastName}` : "Deleted User",
       email: d.user?.email || "",
+      categoryId: d.categoryId ? String(d.categoryId) : "",
       category: d.category?.type || "",
       status: d.status,
       zipUrl: d.zipUrl || "",

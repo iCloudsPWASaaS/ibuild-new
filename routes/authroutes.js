@@ -70,7 +70,7 @@ router.post("/generate-app-opencode/:categoryId",adminPermission,verifytoken, au
 router.get("/app-status/:preferenceId", authcontrollerextra.getAppStatus);
 
 router.get("/apps", verifytoken, authcontrollerextra.listApps);
-router.get("/apps/:appId/opencode-project", authcontrollerextra.downloadOpencodeProject);
+// router.get("/apps/:appId/opencode-project", authcontrollerextra.downloadOpencodeProject);
 router.delete("/webhistory/:preferenceId", verifytoken, authcontrollerextra.deleteUserProject);
 
 // Called when the AI Builder user says "ship". Creates the Coolify app from the
