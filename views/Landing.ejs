@@ -8,11 +8,11 @@
   <link rel="icon" type="image/png" href="<%= favicon ? favicon : '/images/logos/favicon.png' %>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Sora:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
   <link rel="stylesheet" href="/css/landing.css">
   <link rel="stylesheet" href="/css/iclouds-banner.css">
-  <link rel="stylesheet" href="/css/iclouds-hero.css">
+  <link rel="stylesheet" href="/css/iclouds-hero.css?v=20260402e">
   <link rel="stylesheet" href="/css/iclouds-vs-chatgpt.css">
 </head>
 <%
@@ -101,226 +101,167 @@
 
   <main>
     <!-- HERO -->
-    <section class="ic-hero" id="hero">
-      <div class="ic-hero-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="ic-hero-inner">
-      <h1>Every AI service, on your PC. <span>Connect once. Anywhere.</span></h1>
-      <p class="lede">IClouds AI Builder brings a full set of AI services to your Windows PC. Connect your Android phone once, prompt in plain English, and get app design, marketing, business or office work done from anywhere.</p>
+    <section class="ask-hero" id="hero" aria-label="IClouds AI hero">
+      <div class="ask-hero-inner">
+        <h1>Make your PC an AI server</h1>
+        <p class="ask-sub">Do all your complex digital tasks and everyday work on your PC &mdash; just ask from your phone or computer.</p>
+        <select class="ask-select" id="askSel" aria-label="Choose an agent type"></select>
+        <div class="ask-pick" id="askPick" role="tablist" aria-label="Example agent types">
+          <button type="button" aria-pressed="false" data-i="0"><i class="fa-solid fa-globe" aria-hidden="true"></i> App Builder &amp; Site Tooling</button>
+          <button type="button" aria-pressed="false" data-i="1"><i class="fa-solid fa-server" aria-hidden="true"></i> Application Operations Tooling</button>
+          <button type="button" aria-pressed="false" data-i="2"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> Daily Planning</button>
+          <button type="button" aria-pressed="false" data-i="3"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email and Communication</button>
+          <button type="button" aria-pressed="false" data-i="4"><i class="fa-solid fa-house" aria-hidden="true"></i> Family, Pets, Household</button>
+          <button type="button" aria-pressed="false" data-i="5"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Files, Documents, and Notes</button>
+          <button type="button" aria-pressed="false" data-i="6"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i> Food, Grocery, Shopping</button>
+          <button type="button" aria-pressed="false" data-i="7"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Health and Fitness</button>
+          <button type="button" aria-pressed="false" data-i="8"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Learning and Research</button>
+          <button type="button" aria-pressed="false" data-i="9"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Maps, Local Life, Weather</button>
+          <button type="button" aria-pressed="false" data-i="10"><i class="fa-solid fa-music" aria-hidden="true"></i> Music and Entertainment</button>
+          <button type="button" aria-pressed="true" data-i="11" class="is-on"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> Personal Finance and Admin</button>
+          <button type="button" aria-pressed="false" data-i="12"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> SEO Agent</button>
+          <button type="button" aria-pressed="false" data-i="13"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Smart Home</button>
+          <button type="button" aria-pressed="false" data-i="14"><i class="fa-solid fa-hashtag" aria-hidden="true"></i> Social Media</button>
+          <button type="button" aria-pressed="false" data-i="15"><i class="fa-solid fa-plane" aria-hidden="true"></i> Travel</button>
+        </div>
 
-      <div class="flow" role="list" aria-label="How IClouds AI works">
-       <div class="stage">
-        <div class="vis">
-         <div class="pc">
-          <div class="monitor">
-           <img src="/images/connect_phone_with_button_1200x900.png" alt="IClouds desktop app with Connect phone QR code">
+        <div class="ask-stage">
+          <div class="ask-who">
+            <p class="ask-say" id="askSay">&ldquo;Make an invoice for Sam&rdquo;</p>
+            <svg class="ask-person" viewBox="0 0 220 270" role="img" aria-label="Person using their phone" fill="none" stroke="#14213f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M70 112C40 20 180 20 150 112c-4 14 8 26 14 30-14 6-28 0-30-8M70 112c4 14-8 26-14 30 14 6 28 0 30-8"/>
+              <path d="M76 80c0 62 68 62 68 0M76 80c24 2 42-8 50-24 4 12 10 20 18 24M76 80c0-44 68-44 68 0"/>
+              <path d="M91 87q5-4 10 0M119 87q5-4 10 0M98 108q12 10 24 0M99 125v18M121 125v18"/>
+              <path d="M99 143c-40 6-64 30-68 122M121 143c40 6 64 30 68 122M31 265h158"/>
+              <path d="M58 190c-8 58 28 64 66 34M80 196c-4 24 12 26 36 10"/>
+              <rect x="118" y="180" width="30" height="54" rx="7" fill="#ffd9ec" transform="rotate(18 133 207)"/>
+              <path d="M118 224q12 8 22-6"/>
+            </svg>
           </div>
-          <div class="pc-stand"></div>
-          <div class="pc-base"></div>
-         </div>
-        </div>
-        <div class="cap"><h2>Ask on your PC</h2><p>Write what you need in plain English. Click Connect phone to show the QR code.</p></div>
-       </div>
 
-       <div class="stage">
-        <div class="vis">
-         <div class="phone">
-          <div class="phone-top" aria-hidden="true"><span class="phone-cam"></span><span class="phone-speaker"></span></div>
-          <div class="phone-screen">
-           <img src="/images/projects_cropped.png" alt="Projects screen on the Android app">
+          <div class="ask-screens">
+            <div class="ask-pc">
+              <div class="ask-monitor">
+                <img src="/iclouds-banner/hero-pc.jpg" alt="IClouds AI on a Windows PC" loading="eager">
+              </div>
+              <div class="ask-neck"></div>
+              <div class="ask-foot"></div>
+              <div class="ask-keys"></div>
+            </div>
+            <div class="ask-holder">
+              <div class="ask-notch"><b></b><span></span></div>
+              <div class="ask-scr">
+                <img src="/iclouds-banner/hero-mobile.jpg" alt="IClouds AI on an Android phone" loading="eager">
+              </div>
+              <div class="ask-navb" aria-hidden="true">
+                <i class="fa-solid fa-house"></i>
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <i class="fa-solid fa-bell"></i>
+                <i class="fa-solid fa-user"></i>
+              </div>
+            </div>
           </div>
-          <span class="badge">&#10003; Connected</span>
-          <div class="phone-nav" aria-hidden="true">
-           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="6.5"/></svg>
-           <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+
+          <ul class="ask-out" id="askOut" aria-live="polite" aria-label="What you get">
+            <li class="on">Invoice</li><li class="on">Budget sheet</li><li class="on">Expense report</li><li class="on">Payment reminder</li><li class="on">Renewal list</li>
+          </ul>
+        </div>
+
+        <div class="ask-vault">
+          <div>
+            <h2><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> Your keys and sign-ins</h2>
+            <small>Add each one once, securely. Your agent uses them for your jobs.</small>
           </div>
-         </div>
-        </div>
-        <div class="cap"><h2>Scan with your phone</h2><p>Scan once with the Android app. Your phone becomes the remote.</p></div>
-       </div>
-
-       <a class="stage stage-link" href="#hero">
-        <div class="vis">
-         <div class="tools-vis">
-          <p class="tag">Configure your agent using 3rd-party tools</p>
-          <svg class="ill" viewBox="10 0 200 200" role="img" aria-label="Your agent connected to everyday 3rd-party tools with API keys">
-       <defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7AB6"/><stop offset=".55" stop-color="#8B5CF6"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient></defs>
-       <g stroke="url(#g3)" stroke-width="1.5" stroke-dasharray="3 5" class="flowline"><path d="M110 100L110.0 22.0"/><path d="M110 100L177.5 61.0"/><path d="M110 100L177.5 139.0"/><path d="M110 100L110.0 178.0"/><path d="M110 100L42.5 139.0"/><path d="M110 100L42.5 61.0"/></g>
-       <circle cx="110" cy="100" r="44" fill="url(#g3)" opacity=".15"/>
-       <circle cx="110" cy="100" r="32" fill="url(#g3)"/>
-       <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" transform="translate(110 100)"><circle cx="-7" cy="0" r="7"/><path d="M0 0h13M9 0v5M13 0v4"/></g>
-       <g transform="translate(110.0 22.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-5" width="14" height="10" rx="1.5"/><path d="M-7-4l7 5 7-5"/></g></g><g transform="translate(177.5 61.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-6" width="14" height="13" rx="1.5"/><path d="M-7-2h14M-3-8v4M3-8v4"/></g></g><g transform="translate(177.5 139.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-7" y="-6" width="14" height="12" rx="1"/><path d="M-7-1h14M-7 3h14M-2-6v12"/></g></g><g transform="translate(110.0 178.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-8-6h3l2 9h9l2-6H-4"/><circle cx="-2" cy="6" r="1"/><circle cx="5" cy="6" r="1"/></g></g><g transform="translate(42.5 139.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="-8" y="-5" width="16" height="11" rx="1.5"/><path d="M-8-1h16"/></g></g><g transform="translate(42.5 61.0)"><circle r="19" fill="var(--card)" stroke="url(#g3)" stroke-width="1.5"/><g fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M-7-6h14v9h-8l-4 3v-3h-2z"/></g></g></svg>
-         </div>
-        </div>
-        <div class="cap"><h2>Plug in your everyday tools</h2><p>Add an API key for each 3rd-party tool you use. You only do this once.</p></div>
-       </a>
-
-       <a class="stage stage-link" href="#hero">
-        <div class="vis">
-         <div class="resp" role="img" aria-label="IClouds AI response with finished websites, apps, reports, charts and automations">
-          <div class="who"><svg viewBox="0 0 24 24" width="22" height="22"><defs><linearGradient id="g4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF7AB6"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient></defs><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z" fill="url(#g4)"/></svg><b>IClouds AI</b></div>
-          <p class="msg">Done. Here's what I built for you:</p>
-          <ul><li><svg viewBox="-10 -10 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle r="7"/><path d="M-7 0h14M0-7c-3 4-3 10 0 14c3-4 3-10 0-14"/></svg>Websites &amp; apps<span class="tick">&#10003;</span></li><li><svg viewBox="-10 -10 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="-4.5" y="-8" width="9" height="16" rx="2"/><path d="M-1 5h2"/></svg>Reports &amp; charts<span class="tick">&#10003;</span></li><li><svg viewBox="-10 -10 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M-5-8h7l4 4v12h-11z"/><path d="M-2 0h5M-2 3h5"/></svg>Automations &amp; more<span class="tick">&#10003;</span></li></ul>
-          <svg class="chart" viewBox="0 0 200 70" aria-hidden="true"><defs><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8B5CF6" stop-opacity=".35"/><stop offset="1" stop-color="#8B5CF6" stop-opacity="0"/></linearGradient><linearGradient id="g6" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FF7AB6"/><stop offset="1" stop-color="#5B8CFF"/></linearGradient></defs>
-           <path d="M0 55L33 48L66 52L100 34L133 38L166 20L200 10V70H0z" fill="url(#g5)"/><path d="M0 55L33 48L66 52L100 34L133 38L166 20L200 10" fill="none" stroke="url(#g6)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="200" cy="10" r="3.5" fill="#5B8CFF"/></svg>
-          <p class="kpi"><b>+18%</b> sales this week</p>
-         </div>
-        </div>
-        <div class="cap"><h2>Get finished work</h2><p>IClouds AI builds anything for your digital life.</p></div>
-       </a>
-      </div>
-      <div class="note"><span><b>No coding</b> needed</span><span><b>Your files</b> never leave your PC</span><span><b>You approve</b> every important step</span></div>
-      <div class="hero-downloads" id="download">
-        <a class="hero-dl hero-dl-secondary" href="https://drive.google.com/file/d/1TSjKYuTNWRa8ojdhVzPioQVPbJ05B9JF/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-desktop" aria-hidden="true"></i> Download Windows App</a>
-        <a class="hero-dl hero-dl-primary" href="https://drive.google.com/file/d/1wAykJnqJJTb08LdhFyJjDCHixfk0XgFP/view?usp=sharing" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-android" aria-hidden="true"></i> Download Android App</a>
-      </div>
-      </div>
-    </section>
-
-    <!-- ICLOUDSAI VS CHATGPT -->
-    <section id="iclouds-vs-chatgpt" class="icx-compare">
-      <style>
-        .icx-compare{--icx-bg:#fff7f2;--icx-ink:#1c1530;--icx-mute:#6a6180;--icx-glass:rgba(255,255,255,.62);--icx-edge:rgba(255,255,255,.9);--icx-sh:0 20px 50px rgba(124,92,255,.18);--icx-a:#ff7a45;--icx-b:#ff4d9d;--icx-c:#7c5cff;--icx-d:#3aa0ff;--icx-ok:#12a36b;--icx-mid:#d98a00;--icx-no:#e0463a;position:relative;overflow:hidden;isolation:isolate;background:var(--icx-bg);color:var(--icx-ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0}
-        @media (prefers-color-scheme:dark){.icx-compare{--icx-bg:#0d0a1c;--icx-ink:#f4f0ff;--icx-mute:#a99fc4;--icx-glass:rgba(255,255,255,.07);--icx-edge:rgba(255,255,255,.16);--icx-sh:0 20px 60px rgba(0,0,0,.45);--icx-ok:#4cd4a0;--icx-mid:#f5c04a;--icx-no:#ff7d70}}
-        .icx-compare *,.icx-compare *::before,.icx-compare *::after{box-sizing:border-box}
-        .icx-compare .icx-bg{position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-        .icx-compare .icx-bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:icx-drift 18s ease-in-out infinite alternate;display:block}
-        .icx-compare .icx-bg i:nth-child(1){width:46%;height:46%;left:-8%;top:-10%;background:var(--icx-a)}
-        .icx-compare .icx-bg i:nth-child(2){width:40%;height:40%;right:-8%;top:6%;background:var(--icx-b);animation-delay:-6s}
-        .icx-compare .icx-bg i:nth-child(3){width:44%;height:44%;left:28%;top:34%;background:var(--icx-c);animation-delay:-12s}
-        .icx-compare .icx-bg i:nth-child(4){width:30%;height:30%;right:6%;bottom:-6%;background:var(--icx-d);animation-delay:-3s}
-        @keyframes icx-drift{to{transform:translate(4vw,5vw) scale(1.12)}}
-        .icx-compare .icx-wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:64px 18px;text-align:center}
-        .icx-compare .icx-top{max-width:820px;margin:0 auto;text-align:center}
-        .icx-compare h1,.icx-compare h2{font-family:"Bricolage Grotesque","Inter",system-ui,sans-serif;letter-spacing:-.03em;line-height:1.05}
-        .icx-compare h1{font-size:clamp(34px,6.4vw,68px);font-weight:800;margin:0 auto 14px;max-width:900px;text-align:center;background:linear-gradient(100deg,var(--icx-a),var(--icx-b) 45%,var(--icx-c));-webkit-background-clip:text;background-clip:text;color:transparent}
-        .icx-compare .icx-lead{font-size:19px;color:var(--icx-mute);margin:0 auto 26px;max-width:560px;text-align:center}
-        .icx-compare .icx-btn{display:inline-block;padding:14px 28px;border-radius:99px;font-weight:600;text-decoration:none;color:#fff;background:linear-gradient(100deg,var(--icx-a),var(--icx-b),var(--icx-c));box-shadow:0 10px 30px rgba(255,77,157,.35)}
-        .icx-compare .icx-glass{background:var(--icx-glass);border:1px solid var(--icx-edge);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:var(--icx-sh)}
-        .icx-compare .icx-scene{position:relative;display:flex;align-items:center;justify-content:center;margin:96px 0 64px;padding:84px 40px;gap:0;overflow:visible}
-        .icx-compare .icx-laptop{width:min(400px,58vw);border-radius:20px;padding:14px;text-align:left;position:relative;z-index:3}
-        .icx-compare .icx-dots{display:flex;gap:6px;margin-bottom:12px}.icx-compare .icx-dots i{width:9px;height:9px;border-radius:50%;background:var(--icx-a);display:block;position:static;filter:none;opacity:1;animation:none}.icx-compare .icx-dots i:nth-child(2){background:var(--icx-mid)}.icx-compare .icx-dots i:nth-child(3){background:var(--icx-ok)}
-        .icx-compare .icx-task{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;margin:9px 0}
-        .icx-compare .icx-task span{flex:0 0 96px;color:var(--icx-ink)}
-        .icx-compare .icx-task u{flex:1;height:8px;border-radius:9px;background:rgba(124,92,255,.15);overflow:hidden;text-decoration:none;display:block}
-        .icx-compare .icx-task u::after{content:"";display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--icx-a),var(--icx-b),var(--icx-c));animation:icx-fill 5s ease-in-out infinite}
-        .icx-compare .icx-task:nth-child(3) u::after{animation-delay:.8s}.icx-compare .icx-task:nth-child(4) u::after{animation-delay:1.6s}
-        @keyframes icx-fill{0%{width:0}55%,100%{width:100%}}
-        .icx-compare .icx-beam{width:clamp(60px,12vw,130px);height:4px;border-radius:4px;background:linear-gradient(90deg,transparent,var(--icx-a),var(--icx-b),var(--icx-c),transparent);background-size:200% 100%;animation:icx-flow 1.8s linear infinite;box-shadow:0 0 18px var(--icx-b);flex:0 0 auto}
-        @keyframes icx-flow{to{background-position:-200% 0}}
-        .icx-compare .icx-phone{width:clamp(120px,22vw,160px);border-radius:28px;padding:16px 12px;text-align:left;font-size:12.5px;transform:rotate(3deg);flex:0 0 auto;position:relative;z-index:3}
-        .icx-compare .icx-bub{padding:8px 10px;border-radius:14px 14px 14px 4px;background:linear-gradient(100deg,var(--icx-c),var(--icx-d));color:#fff;margin-bottom:10px}
-        .icx-compare .icx-ok-btn{display:block;text-align:center;padding:8px;border-radius:12px;font-weight:600;color:#fff;background:var(--icx-ok);animation:icx-pulse 2s ease-in-out infinite}
-        @keyframes icx-pulse{50%{box-shadow:0 0 0 7px rgba(18,163,107,.22)}}
-        .icx-compare .icx-chip{position:absolute;padding:8px 14px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap;animation:icx-float 5s ease-in-out infinite alternate;color:var(--icx-ink);z-index:2;box-shadow:0 12px 28px rgba(124,92,255,.12)}
-        .icx-compare .icx-chip:nth-child(3n){color:#b24a1a}.icx-compare .icx-chip:nth-child(3n+1){color:#6a49d8}.icx-compare .icx-chip:nth-child(3n+2){color:#0b7f86}
-        @keyframes icx-float{to{transform:translateY(-9px)}}
-        .icx-compare .icx-steps{color:var(--icx-mute);font-weight:500;margin:0}
-        .icx-compare h2{font-size:clamp(26px,4vw,40px);font-weight:800;margin:72px 0 22px;color:var(--icx-ink)}
-        .icx-compare .icx-score{display:flex;align-items:center;justify-content:center;gap:24px;flex-wrap:wrap;margin-bottom:28px}
-        .icx-compare .icx-score svg{width:130px;height:130px;transform:rotate(-90deg);display:block}
-        .icx-compare .icx-score circle{fill:none;stroke-width:12;stroke-linecap:round}
-        .icx-compare .icx-leg{text-align:left;font-weight:500;line-height:2;color:var(--icx-mute)}
-        .icx-compare .icx-leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:middle}
-        .icx-compare .icx-vs{display:grid;grid-template-columns:1fr 1fr;gap:18px;text-align:left}
-        .icx-compare .icx-col{border-radius:24px;padding:22px;background:transparent}
-        .icx-compare .icx-col.us{border:1.5px solid transparent;background:linear-gradient(var(--icx-bg),var(--icx-bg)) padding-box,linear-gradient(130deg,var(--icx-a),var(--icx-b),var(--icx-c)) border-box;box-shadow:0 20px 60px rgba(255,77,157,.22)}
-        .icx-compare .icx-col h3{margin:0 0 12px;font-family:"Bricolage Grotesque","Inter",sans-serif;font-size:22px;color:var(--icx-ink)}
-        .icx-compare .icx-col ul{list-style:none;margin:0;padding:0}
-        .icx-compare .icx-col li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--icx-edge);font-size:15px;color:var(--icx-ink)}
-        .icx-compare .icx-col li:first-child{border-top:0}
-        .icx-compare .icx-ic{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700}
-        .icx-compare .icx-ic.y{background:var(--icx-ok)}.icx-compare .icx-ic.h{background:var(--icx-mid)}.icx-compare .icx-ic.n{background:var(--icx-no)}
-        .icx-compare .icx-col small{display:block;color:var(--icx-mute);font-size:13px}
-        .icx-compare .icx-note{font-size:13px;color:var(--icx-mute);margin:16px 0 0}
-        .icx-compare .icx-cta{margin-top:64px;border-radius:32px;padding:44px 20px}
-        .icx-compare .icx-cta h2{margin:0 0 8px}
-        .icx-compare .icx-cta p{margin:0 0 22px;color:var(--icx-mute)}
-        @media(max-width:900px){
-          .icx-compare .icx-scene{padding:56px 10px;margin:72px 0 40px}
-          .icx-compare .icx-chip{font-size:11px;padding:7px 10px}
-        }
-        @media(max-width:640px){
-          .icx-compare .icx-wrap{padding:44px 14px}
-          .icx-compare .icx-scene{flex-direction:column;gap:0;padding:24px 0;margin:36px 0 18px}.icx-compare .icx-laptop{width:100%;max-width:340px}
-          .icx-compare .icx-beam{width:4px;height:56px;background:linear-gradient(180deg,transparent,var(--icx-a),var(--icx-b),var(--icx-c),transparent);background-size:100% 200%;animation:icx-flowv 1.8s linear infinite}
-          @keyframes icx-flowv{to{background-position:0 -200%}}
-          .icx-compare .icx-phone{width:170px;transform:none}.icx-compare .icx-chip{display:none}
-          .icx-compare .icx-vs{grid-template-columns:1fr}
-        }
-        @media(prefers-reduced-motion:reduce){.icx-compare *,.icx-compare *::before,.icx-compare *::after{animation:none!important}.icx-compare .icx-task u::after{width:100%}}
-      </style>
-      <div class="icx-bg" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="icx-wrap">
-        <div class="icx-top">
-          <h1>An AI helper that works on your own computer</h1>
-          <p class="icx-lead">Ask from your phone. Your PC does the work. You approve.</p>
-          <a class="icx-btn" href="#download">Try it free</a>
+          <ul>
+            <li><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email <b>Signed in <span class="ask-ok">&#10003;</span></b></li>
+            <li><i class="fa-solid fa-cart-shopping" aria-hidden="true"></i> Shop API key <b class="ask-masked">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; <i class="fa-solid fa-lock" aria-hidden="true"></i></b></li>
+            <li><i class="fa-solid fa-credit-card" aria-hidden="true"></i> Payments key <b class="ask-masked">&bull;&bull;&bull;&bull; &bull;&bull;&bull;&bull; <i class="fa-solid fa-lock" aria-hidden="true"></i></b></li>
+            <li><i class="fa-solid fa-globe" aria-hidden="true"></i> Website password <b class="ask-masked">&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull; <i class="fa-solid fa-lock" aria-hidden="true"></i></b></li>
+          </ul>
         </div>
 
-        <div class="icx-scene" aria-label="Phone sends a request to your PC, which does the work">
-          <%
-            var _chips = (typeof agentTypes !== 'undefined' && agentTypes && agentTypes.length)
-              ? agentTypes.map(function(a){ return a && a.name ? String(a.name) : ''; }).filter(Boolean)
-              : ['Website ready','Invoice made','Files stay on your PC','You approve first'];
-            var _slots = [
-              'left:2%;top:-22px;','right:2%;top:-16px;','left:8%;bottom:-24px;','right:8%;bottom:-24px;',
-              'left:-2%;top:18%;','right:-2%;top:18%;','left:-1%;bottom:18%;','right:-1%;bottom:18%;',
-              'left:18%;top:-46px;','right:18%;top:-46px;','left:20%;bottom:-48px;','right:20%;bottom:-48px;',
-              'left:38%;top:-58px;','right:38%;top:-56px;','left:36%;bottom:-58px;','right:36%;bottom:-56px;',
-              'left:-4%;top:42%;','right:-4%;top:42%;','left:6%;top:6%;','right:6%;top:6%;',
-              'left:10%;bottom:6%;','right:10%;bottom:6%;','left:28%;top:-34px;','right:28%;bottom:-36px;'
-            ];
-            _chips.forEach(function(name, idx){
-              var pos = _slots[idx % _slots.length];
-              var delay = (-(idx % 7) * 0.7).toFixed(1);
-              var dur = (4.6 + (idx % 5) * 0.5).toFixed(1);
-          %>
-          <div class="icx-glass icx-chip" style="<%= pos %>animation-delay:<%= delay %>s;animation-duration:<%= dur %>s;"><%= name %></div>
-          <% }); %>
-          <div class="icx-glass icx-phone"><div class="icx-bub">Make an invoice for Sam</div><span class="icx-ok-btn">Approve</span></div>
-          <div class="icx-beam"></div>
-          <div class="icx-glass icx-laptop"><div class="icx-dots"><i></i><i></i><i></i></div>
-            <div class="icx-task"><span>Reading files</span><u></u></div>
-            <div class="icx-task"><span>Writing</span><u></u></div>
-            <div class="icx-task"><span>Building</span><u></u></div></div>
+        <div class="ask-cloud">
+          <div>
+            <h2><i class="fa-solid fa-cloud" aria-hidden="true"></i> See and manage it from the cloud</h2>
+            <small>Check progress from anywhere. Nothing important goes out without your OK.</small>
+          </div>
+          <ul class="ask-chips">
+            <li><i class="fa-solid fa-eye" aria-hidden="true"></i> See jobs</li>
+            <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Approve</li>
+            <li><i class="fa-solid fa-pause" aria-hidden="true"></i> Pause</li>
+            <li><i class="fa-solid fa-trash" aria-hidden="true"></i> Delete</li>
+          </ul>
         </div>
-        <p class="icx-steps">Ask &rarr; Work &rarr; Approve</p>
 
-        <h2 id="compare">IClouds AI vs ChatGPT</h2>
-        <div class="icx-score">
-          <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" stroke="var(--icx-ok)" stroke-dasharray="144 251.3"/><circle cx="50" cy="50" r="40" stroke="var(--icx-mid)" stroke-dasharray="52 251.3" stroke-dashoffset="-157"/><circle cx="50" cy="50" r="40" stroke="var(--icx-no)" stroke-dasharray="21 251.3" stroke-dashoffset="-220"/></svg>
-          <div class="icx-leg"><div><i style="background:var(--icx-ok)"></i>5 ahead</div><div><i style="background:var(--icx-mid)"></i>2 equal</div><div><i style="background:var(--icx-no)"></i>1 behind</div></div>
-        </div>
-        <div class="icx-vs">
-          <div class="icx-col us"><h3>IClouds AI</h3><ul>
-            <li><span class="icx-ic y">&#10003;</span><div>Works on your PC</div></li>
-            <li><span class="icx-ic y">&#10003;</span><div>Uses your own files<small>No uploading</small></div></li>
-            <li><span class="icx-ic y">&#10003;</span><div>92 ready-made helpers</div></li>
-            <li><span class="icx-ic y">&#10003;</span><div>Builds finished work<small>Sites, apps, reports</small></div></li>
-            <li><span class="icx-ic y">&#10003;</span><div>Phone controls your PC</div></li>
-            <li><span class="icx-ic h">=</span><div>You approve key actions</div></li>
-            <li><span class="icx-ic h">=</span><div>Easy, plain English</div></li>
-            <li><span class="icx-ic h">~</span><div>Top AI models<small>Via credits, list not published</small></div></li></ul></div>
-          <div class="icx-col icx-glass"><h3>ChatGPT</h3><ul>
-            <li><span class="icx-ic n">&#10007;</span><div>Runs in the cloud</div></li>
-            <li><span class="icx-ic n">&#10007;</span><div>Files must be uploaded</div></li>
-            <li><span class="icx-ic h">~</span><div>Fewer helpers</div></li>
-            <li><span class="icx-ic h">~</span><div>Mostly text and code</div></li>
-            <li><span class="icx-ic h">~</span><div>Phone is chat only</div></li>
-            <li><span class="icx-ic h">=</span><div>Asks before sensitive actions</div></li>
-            <li><span class="icx-ic h">=</span><div>Easy, plain English</div></li>
-            <li><span class="icx-ic y">&#10003;</span><div>Newest premium models</div></li></ul></div>
-        </div>
-        <p class="icx-note">Our own ratings, not a lab test.</p>
-
-        <div class="icx-glass icx-cta">
-          <h2>Let your PC do the work</h2>
-          <p>Free to start. Pro is $9 a month.</p>
-          <a class="icx-btn" href="#download">Try IClouds AI</a>
+        <div class="ask-btns">
+          <a href="https://drive.google.com/file/d/1TSjKYuTNWRa8ojdhVzPioQVPbJ05B9JF/view?usp=sharing" target="_blank" rel="noopener noreferrer">Download for Windows</a>
+          <a href="https://drive.google.com/file/d/1wAykJnqJJTb08LdhFyJjDCHixfk0XgFP/view?usp=sharing" target="_blank" rel="noopener noreferrer">Get the Android app</a>
         </div>
       </div>
     </section>
+    <script>
+    (function(){
+      var data=[
+        ["Build a website for my caf\u00e9", ["Website", "Online menu", "Booking page", "Contact form", "Mobile layout"]],
+        ["Check my app is healthy", ["Health report", "Error summary", "Backup checklist", "Update plan", "Alerts"]],
+        ["Plan my day", ["Daily plan", "Priority list", "Reminders", "Meeting notes", "Tomorrow's tasks"]],
+        ["Reply to my new enquiries", ["Draft replies", "Follow-ups", "Inbox summary", "Meeting invite", "Message templates"]],
+        ["Organise our family week", ["Family calendar", "Chore list", "Vet reminder", "Bill reminders", "Birthday list"]],
+        ["Tidy up my documents", ["Sorted folders", "Summaries", "Meeting notes", "Letters", "PDF reports"]],
+        ["Plan meals for the week", ["Meal plan", "Shopping list", "Recipes", "Price comparison", "Order draft"]],
+        ["Make me a gym routine", ["Workout plan", "Habit tracker", "Meal ideas", "Progress chart", "Reminders"]],
+        ["Help me learn Spanish", ["Study plan", "Flashcards", "Quiz", "Research summary", "Reading list"]],
+        ["What can we do this weekend?", ["Local ideas", "Weather check", "Route plan", "Opening times", "Day plan"]],
+        ["Find something for tonight", ["Playlist", "Film picks", "Event ideas", "Watch list", "Party plan"]],
+        ["Make an invoice for Sam", ["Invoice", "Budget sheet", "Expense report", "Payment reminder", "Renewal list"]],
+        ["Get more visitors to my site", ["Keyword list", "Page fixes", "Ranking report", "Meta descriptions", "Content plan"]],
+        ["Set up an evening routine", ["Evening scene", "Device list", "Schedules", "Energy tips", "Alerts"]],
+        ["Plan this week's posts", ["Post drafts", "Captions", "Content calendar", "Image ideas", "Comment replies"]],
+        ["Plan a trip to Paris", ["Itinerary", "Packing list", "Budget", "Booking checklist", "Travel reminders"]]
+      ];
+      var pick=document.getElementById('askPick');
+      var btns=pick ? pick.getElementsByTagName('button') : [];
+      var out=document.getElementById('askOut');
+      var say=document.getElementById('askSay');
+      var sel=document.getElementById('askSel');
+      if(!btns.length||!out||!say||!sel) return;
+      var i=0, timer=null;
+      sel.innerHTML='';
+      for(var k=0;k<btns.length;k++){
+        sel.options[sel.options.length]=new Option((btns[k].textContent||'').replace(/\s+/g,' ').trim(), String(k));
+      }
+      function renderOutputs(items){
+        out.innerHTML='';
+        for(var j=0;j<items.length;j++){
+          var li=document.createElement('li');
+          li.className='on';
+          li.textContent=items[j];
+          out.appendChild(li);
+        }
+      }
+      function show(n){
+        i=n;
+        if(i>=data.length) i=0;
+        if(i<0) i=data.length-1;
+        sel.value=String(i);
+        say.textContent='\u201C'+data[i][0]+'\u201D';
+        renderOutputs(data[i][1]);
+        for(var k=0;k<btns.length;k++){
+          var on=k===i;
+          btns[k].className = on ? 'is-on' : '';
+          btns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+        }
+      }
+      function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+      function start(){ stop(); timer=setInterval(function(){ show(i+1); }, 2200); }
+      for(var k=0;k<btns.length;k++){
+        (function(idx){ btns[idx].onclick=function(){ stop(); show(idx); start(); }; })(k);
+      }
+      sel.onchange=function(){ stop(); show(parseInt(sel.value,10)||0); start(); };
+      show(0);
+      start();
+    })();
+    </script>
 
     <!-- HOW TO USE -->
     <section id="how-it-works" class="section alt">
@@ -710,22 +651,7 @@
 
   
   <script>
-  (function(){var st=document.querySelectorAll('.ib-st'),tr=document.getElementById('track'),bm=document.getElementById('beam'),i=0,t,D=3800;
-  if(!st.length||!tr||!bm)return;
-  function go(n){i=n;st.forEach(function(s,k){s.classList.remove('ib-on');if(k==n){void s.offsetWidth;s.classList.add('ib-on')}});
-  tr.style.transform='translateX(-'+n*20+'%)';var ok=n>0;bm.classList.toggle('ib-ok',ok);window.__ringStep&&window.__ringStep(n)}
-  function loop(){clearInterval(t);t=setInterval(function(){go((i+1)%5)},D)}
-  st.forEach(function(s,k){s.onclick=function(){go(k);loop(); if(k===2||k===3){location.hash='#hero';}};s.onkeydown=function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();go(k);loop(); if(k===2||k===3){location.hash='#hero';}}}});
-  go(0);loop();window.__goStep=function(n){go(n);loop()}})();
-  (function(){var S=<%- JSON.stringify(agentTypes.map(function(a){ return { n: a.name, d: a.description }; })).replace(/</g, "\\u003c") %>,n=S.length;if(!n)return;var r=document.getElementById('ring'),cnt=document.getElementById('cnt'),nk=document.getElementById('nk'),nd=document.getElementById('nd'),nc=document.getElementById('nc'),now=document.querySelector('.ib-now'),cards=[],seg=[],k=0,tm,NS='http://www.w3.org/2000/svg',R=40,full=2*Math.PI/n,gap=.13;
-  if(!r||!cnt||!nk||!nd||!nc||!now)return;
-  function pt(a){return[(50+R*Math.cos(a)).toFixed(2),(50+R*Math.sin(a)).toFixed(2)]}
-  for(var i=0;i<n;i++){var p=document.createElementNS(NS,'path'),a0=i*full+gap/2,a1=(i+1)*full-gap/2,s=pt(a0),e=pt(a1);p.setAttribute('d','M'+s[0]+' '+s[1]+'A'+R+' '+R+' 0 0 1 '+e[0]+' '+e[1]);p.setAttribute('class','ib-sg');(function(i){p.onclick=function(){window.__goStep(Math.floor(i*5/n))}})(i);r.appendChild(p);seg.push(p)}
-  function show(j){k=j;seg.forEach(function(p,x){p.setAttribute('class','ib-sg')});cnt.textContent=('0'+(j+1)).slice(-2);now.classList.add('ib-sw');setTimeout(function(){nk.textContent=S[j].n;nd.textContent=S[j].d;now.classList.remove('ib-sw')},180)}
-  var pg=document.createElementNS(NS,'circle'),C=2*Math.PI*R;pg.setAttribute('cx',50);pg.setAttribute('cy',50);pg.setAttribute('r',R);pg.setAttribute('fill','none');pg.setAttribute('stroke','var(--c)');pg.setAttribute('stroke-width',7);pg.style.pointerEvents='none';pg.style.filter='drop-shadow(0 0 5px var(--c))';pg.style.strokeDasharray=C;pg.style.strokeDashoffset=C;r.appendChild(pg);
-  var rt=[];window.__ringStep=function(s5){rt.forEach(clearTimeout);rt=[];pg.style.transition='none';pg.style.strokeDashoffset=C*(1-s5/5);void pg.getBoundingClientRect();pg.style.transition='stroke-dashoffset 3.8s linear';pg.style.strokeDashoffset=C*(1-(s5+1)/5);var a=Math.floor(s5*n/5),b=Math.floor((s5+1)*n/5)-1,c=b-a+1;for(var q=0;q<c;q++)(function(q){rt.push(setTimeout(function(){show(a+q)},q*3800/c))})(q)};
-  window.__ringStep(0)})();
-  </script>
+
 
   <script>
   (function(){

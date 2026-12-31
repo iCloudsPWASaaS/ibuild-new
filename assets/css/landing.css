@@ -7,8 +7,8 @@
 :root{
   --primary:#4f46e5;--primary-dark:#4338ca;--accent:#06b6d4;--bg:#f2f9fb;--bg-soft:#e5f2f6;
   --fg:#0f172a;--muted:#475569;--muted2:#64748b;--border:#e2e8f0;--card:#fff;--radius:16px;
-  --font:'InterLocal',Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
-  --font-head:Sora,'InterLocal',Inter,system-ui,sans-serif;
+  --font:'Plus Jakarta Sans','InterLocal',Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+  --font-head:'Plus Jakarta Sans','InterLocal',Inter,system-ui,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box} html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--font);color:var(--fg);background:#fff;line-height:1.5;-webkit-font-smoothing:antialiased}
