@@ -958,7 +958,7 @@ module.exports.AddSubscriptionPlan = async (req, res) => {
       admin,
       currencySymbol,
       categories,
-      features: plan?.features || {},
+      // features: plan?.features || {},
     });
   } catch (err) {
     res.send(err.message);
@@ -980,7 +980,7 @@ module.exports.AddSubscriptionPlanPage = async (req, res) => {
       admin,
       currencySymbol,
       categories,
-      features: plan?.features || {},
+      // features: plan?.features || {},
     });
   } catch (err) {
     res.send(err.message);
@@ -1002,11 +1002,11 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
       monthlyWebsiteLimit,
       yearlyWebsiteLimit,
       storageLimit,
-      maxPages,
-      maxSectionsPerPage,
+      // maxPages,
+      // maxSectionsPerPage,
       serviceAgentDev,
       supportLevel,
-      features,
+      // features,
       monthlyDiscount, // new
       yearlyDiscount, // new
       aiAllowancePercentMonthly,
@@ -1015,12 +1015,12 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
       isFree
     } = req.body;
 
-    let parsedFeatures = {};
-    try {
-      parsedFeatures = features ? JSON.parse(features) : {};
-    } catch (e) {
-      parsedFeatures = {};
-    }
+    // let parsedFeatures = {};
+    // try {
+    //   parsedFeatures = features ? JSON.parse(features) : {};
+    // } catch (e) {
+    //   parsedFeatures = {};
+    // }
 
     const isPremiumValue = isPremium === "on";
     const isFreeValue = isFree === "on";
@@ -1081,11 +1081,11 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
       plan.monthlyWebsiteLimit = monthlyWebsiteLimit;
       plan.yearlyWebsiteLimit = yearlyWebsiteLimitValue;
       plan.storageLimit = Number(storageLimit) || 0;
-      plan.maxPages = maxPages;
-      plan.maxSectionsPerPage = maxSectionsPerPage;
+      // plan.maxPages = maxPages;
+      // plan.maxSectionsPerPage = maxSectionsPerPage;
       plan.serviceAgentDev = serviceAgentDevValue;
       plan.supportLevel = supportLevel || "";
-      plan.features = parsedFeatures;
+      // plan.features = parsedFeatures;
       plan.monthlyDiscount = monthlyDiscount || 0; // set default 0 if empty
       plan.yearlyDiscount = yearlyDiscount || 0; // set default 0 if empty
       plan.aiAllowancePercentMonthly = aiAllowancePercentMonthlyValue;
@@ -1111,11 +1111,11 @@ module.exports.saveSubscriptionPlan = async (req, res) => {
       monthlyWebsiteLimit,
       yearlyWebsiteLimit: yearlyWebsiteLimitValue,
       storageLimit: Number(storageLimit) || 0,
-      maxPages:maxPages,
-      maxSectionsPerPage:maxSectionsPerPage,
+      // maxPages:maxPages,
+      // maxSectionsPerPage:maxSectionsPerPage,
       serviceAgentDev: serviceAgentDevValue,
       supportLevel: supportLevel || "",
-      features: parsedFeatures,
+      // features: parsedFeatures,
       monthlyDiscount: monthlyDiscount || 0, // set default 0 if empty
       yearlyDiscount: yearlyDiscount || 0, // set default 0 if empty
       aiAllowancePercentMonthly: aiAllowancePercentMonthlyValue,
@@ -1543,7 +1543,7 @@ module.exports.getBusinessType = async (req, res) => {
     const admin = await Admin.find();
     // Load every agent type (including disabled ones) so an existing business
     // type can still show its linked agent type in the edit form.
-    const agentTypes = await AgentType.find().sort({ name: 1 }).lean();
+    const agentTypes = await AgentType.find().sort({ order: 1, name: 1 }).lean();
     res.render("Businesstype", { admin, agentTypes });
   } catch (error) {
     console.log(error);
@@ -1885,7 +1885,7 @@ module.exports.getAgentType = async (req, res) => {
 // ================================
 module.exports.getAgentTypeJSON = async (req, res) => {
   try {
-    const agentTypes = await AgentType.find().sort({ name: 1 });
+    const agentTypes = await AgentType.find().sort({ order: 1, name: 1 });
     res.set("Cache-Control", "no-store");
     res.json({ data: agentTypes });
   } catch (err) {
@@ -1905,6 +1905,9 @@ module.exports.saveAgentType = async (req, res) => {
       description,
       safetyNote,
       status,
+      order,
+      examplePrompt,
+      exampleOutputs,
     } = req.body;
 
     const agentTypeName = String(name || "").trim();
@@ -1927,6 +1930,15 @@ module.exports.saveAgentType = async (req, res) => {
       safetyNote: String(safetyNote || "").trim(),
       status: status === "true",
     };
+    if (order !== undefined && order !== "" && Number.isFinite(Number(order))) {
+      payload.order = Number(order);
+    }
+    if (examplePrompt !== undefined) {
+      payload.examplePrompt = String(examplePrompt || "").trim();
+    }
+    if (Array.isArray(exampleOutputs)) {
+      payload.exampleOutputs = exampleOutputs.map((value) => String(value || "").trim()).filter(Boolean);
+    }
 
     if (id) {
       const previous = await AgentType.findById(id).lean();
@@ -2349,10 +2361,10 @@ module.exports.toggleuserStatus = async (req, res) => {
 
     // status logic
     if (user.status === 1) {
-      // Active → Inactive
+      // Active â†’ Inactive
       user.status = 0;
     } else if (user.status === 0) {
-      // Inactive → Active
+      // Inactive â†’ Active
       user.status = 1;
     }
 
@@ -2677,11 +2689,11 @@ module.exports.deleteUserApp = async (req, res) => {
       .lean();
 
     // Delete the Coolify application(s) this app owns (one per service).
-    // Best-effort — deleteCoolifyApps never throws.
+    // Best-effort â€” deleteCoolifyApps never throws.
     try { await deleteCoolifyApps(preference); results.coolify = true; } catch (e) { console.warn(`[delete ${appId}] coolify:`, e.message); }
 
     // Drop this app's own database/storage (schema/bucket/mysql database).
-    // Best-effort — deprovisionApp never throws.
+    // Best-effort â€” deprovisionApp never throws.
     let engine = preference?.userInput?.env?.TYPE_OF_BUILD;
     if (!engine && preference?.categoryId) {
       const bt = await BusinessType.findById(preference.categoryId).select("type engine env").lean();
@@ -3969,46 +3981,84 @@ function landingServiceKey(name) {
     .replace(/^-+|-+$/g, "") || "other";
 }
 
-function buildLandingAgentTypes(agentTypes) {
-  const grouped = new Map();
-
-  (agentTypes || []).forEach((item) => {
-    const name = String(item.name || "").trim();
-    if (!name) return;
-    const description = String(item.description || "").trim();
-    if (!grouped.has(name) || (!grouped.get(name) && description)) {
-      grouped.set(name, description);
-    }
-  });
-
-  return Array.from(grouped, ([name, description]) => ({ name, description })).sort((a, b) =>
-    a.name.localeCompare(b.name)
-  );
+function landingOrderCompare(a, b) {
+  const ao = Number.isFinite(Number(a.order)) ? Number(a.order) : Number.MAX_SAFE_INTEGER;
+  const bo = Number.isFinite(Number(b.order)) ? Number(b.order) : Number.MAX_SAFE_INTEGER;
+  if (ao !== bo) return ao - bo;
+  return String(a.name || "").localeCompare(String(b.name || ""));
 }
 
-function buildLandingServiceGroups(businessTypes) {
-  const grouped = new Map();
+function normalizeLandingAgentType(item) {
+  const name = String(item?.name || "").trim();
+  if (!name) return null;
+  const exampleOutputs = Array.isArray(item.exampleOutputs)
+    ? item.exampleOutputs.map((value) => String(value || "").trim()).filter(Boolean)
+    : [];
+  return {
+    id: String(item._id || item.id || ""),
+    key: landingServiceKey(name),
+    name,
+    description: String(item.description || "").trim(),
+    iconName: String(item.iconName || "").trim(),
+    order: Number.isFinite(Number(item.order)) ? Number(item.order) : Number.MAX_SAFE_INTEGER,
+    examplePrompt: String(item.examplePrompt || "").trim() || `Help me with ${name.toLowerCase()}`,
+    exampleOutputs: exampleOutputs.length ? exampleOutputs : ["Plan", "Draft", "Summary", "Checklist", "Next steps"],
+  };
+}
+
+function buildLandingAgentTypes(agentTypes) {
+  const byId = new Map();
+  (agentTypes || []).forEach((item) => {
+    const normalized = normalizeLandingAgentType(item);
+    if (normalized && normalized.id && !byId.has(normalized.id)) {
+      byId.set(normalized.id, normalized);
+    }
+  });
+  return Array.from(byId.values()).sort(landingOrderCompare);
+}
+
+function buildLandingServiceGroups(businessTypes, agentTypes = []) {
+  const groups = new Map();
+  const byId = new Map();
+  const byName = new Map();
+
+  (agentTypes || []).forEach((item) => {
+    const normalized = normalizeLandingAgentType(item);
+    if (!normalized) return;
+    if (normalized.id && !byId.has(normalized.id)) byId.set(normalized.id, normalized);
+    if (!byName.has(normalized.name)) byName.set(normalized.name, normalized);
+  });
+
+  byName.forEach((group) => {
+    groups.set(group.name, {
+      key: group.key,
+      name: group.name,
+      description: group.description,
+      iconName: group.iconName,
+      order: group.order,
+      items: [],
+    });
+  });
 
   (businessTypes || []).forEach((item) => {
     const linked =
       item.categoryId && typeof item.categoryId === "object" ? item.categoryId : null;
-    const category = {
-      name: linked?.name || item.category?.name,
-      description: linked?.description || item.category?.description,
-    };
-    const name = String(category.name || "").trim();
+    const matched = (linked?._id && byId.get(String(linked._id))) || null;
+    const name = String(matched?.name || linked?.name || item.category?.name || "").trim();
     if (!name) return;
-    if (!grouped.has(name)) {
-      grouped.set(name, {
+    const description = String(matched?.description || linked?.description || item.category?.description || "").trim();
+    if (!groups.has(name)) {
+      groups.set(name, {
+        key: landingServiceKey(name),
         name,
-        description: String(category.description || "").trim(),
+        description,
+        iconName: matched?.iconName || "",
+        order: matched ? matched.order : Number.MAX_SAFE_INTEGER,
         items: [],
       });
     }
-    const group = grouped.get(name);
-    if (!group.description && category.description) {
-      group.description = String(category.description).trim();
-    }
+    const group = groups.get(name);
+    if (!group.description && description) group.description = description;
     group.items.push({
       id: String(item._id || item.id || ""),
       type: item.type || "",
@@ -4017,14 +4067,7 @@ function buildLandingServiceGroups(businessTypes) {
     });
   });
 
-  return Array.from(grouped.values())
-    .map((group) => ({
-      key: landingServiceKey(group.name),
-      name: group.name,
-      description: group.description,
-      items: group.items,
-    }))
-    .sort((a, b) => a.name.localeCompare(b.name));
+  return Array.from(groups.values()).sort(landingOrderCompare);
 }
 
 // ================================
@@ -4039,15 +4082,15 @@ exports.landingpage = async (req, res) => {
         { status: true },
         { type: 1, shortDescription: 1, iconName: 1, category: 1, categoryId: 1 }
       )
-        .populate("categoryId", "name description")
+        .populate("categoryId", "name description iconName order")
         .lean(),
-      AgentType.find({ status: true }, { name: 1, description: 1 }).sort({ name: 1 }).lean(),
+      AgentType.find({ status: true }).sort({ order: 1, name: 1 }).lean(),
       Faq.find({}).sort({ createdAt: 1 }).limit(8).lean(),
       Blog.find({}).sort({ createdAt: -1 }).limit(3).lean(),
       SubscriptionPlan.find({ status: true }).sort({ order: 1, createdAt: 1 }).lean(),
     ]);
 
-    const currencySymbol = String(setting?.currencySymbol || "").trim() || "£";
+    const currencySymbol = String(setting?.currencySymbol || "").trim() || "Â£";
 
     const currencyToUsdRate = getCurrencyToUsdRate(setting);
 
@@ -4091,7 +4134,8 @@ exports.landingpage = async (req, res) => {
       };
     };
 
-    const serviceGroups = buildLandingServiceGroups(businessTypes);
+    const heroAgentTypes = buildLandingAgentTypes(agentTypes);
+    const serviceGroups = buildLandingServiceGroups(businessTypes, agentTypes);
 
     return res.render("Landing", {
       logo: "/images/logos/logo.png",
@@ -4110,7 +4154,7 @@ exports.landingpage = async (req, res) => {
         youtube: setting?.youtube || "",
       },
       businessTypes,
-      agentTypes: buildLandingAgentTypes(agentTypes),
+      agentTypes: heroAgentTypes,
       serviceGroups,
       totalServices: serviceGroups.reduce((total, group) => total + group.items.length, 0),
       faqs,
@@ -5235,7 +5279,7 @@ exports.savePaymentGateway = async (req, res) => {
         });
     }
 
-    // If ID is provided → update
+    // If ID is provided â†’ update
     if (id) {
       const updated = await PaymentGateway.findByIdAndUpdate(
         id,
@@ -5269,7 +5313,7 @@ exports.savePaymentGateway = async (req, res) => {
       });
     }
 
-    // If no ID → add new, prevent duplicate
+    // If no ID â†’ add new, prevent duplicate
     const existing = await PaymentGateway.findOne({ name });
     if (existing) {
       return res.json({
@@ -5464,7 +5508,7 @@ exports.saveSeo = async (req, res) => {
       return res.json({ success: false, message: "Page type missing" });
     }
 
-    // keywords → array
+    // keywords â†’ array
     const keywordsArr = metaKeywords
       ? metaKeywords
         .split(",")
@@ -5927,7 +5971,7 @@ exports.deletePortfolio = async (req, res) => {
         .json({ success: false, message: "Record not found!" });
     }
 
-    // 🧹 DELETE IMAGE FROM FOLDER
+    // ðŸ§¹ DELETE IMAGE FROM FOLDER
     if (deleted.image) {
       const imagePath = path.join(__dirname, "..", deleted.image);
 
@@ -6355,7 +6399,7 @@ module.exports.addPage = async (req, res) => {
       });
     }
 
-    // Ensure pageId is between 1–7
+    // Ensure pageId is between 1â€“7
     if (![1, 2, 3, 4, 5, 6, 7].includes(Number(pageId))) {
       return res.status(200).json({
         success: false,

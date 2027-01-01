@@ -60,7 +60,7 @@ function isImageField(key, value) {
     (lowerKey.includes('image') ||
       lowerKey.includes('img') ||
       lowerKey.includes('thumbnail')) &&
-    value.trim() !== '' // ✅ no empty
+    value.trim() !== '' // âœ… no empty
   );
 }
 async function processImagesDeep(data, sectionType) {
@@ -103,8 +103,8 @@ function safeJSONParse(text) {
 
   // smart quotes to normal quotes
   cleaned = cleaned
-    .replace(/[“”]/g, '"')
-    .replace(/[‘’]/g, "'");
+    .replace(/[â€œâ€]/g, '"')
+    .replace(/[â€˜â€™]/g, "'");
 
   // try direct parse first
   try {
@@ -251,8 +251,8 @@ function buildFullGeneratePrompt({
   allowedSections = [],
   sectionVariants = {},
   sectionSchemas = {},
-  maxPages,
-  maxSectionsPerPage,
+  // maxPages,
+  // maxSectionsPerPage,
   previousVariantsPrompt = {}
 }) {
   const safeSelectedPages = Array.isArray(selectedPages) ? selectedPages : [];
@@ -372,14 +372,14 @@ GLOBAL PAGE RULES:
 6. Each page must include exactly ONE header and exactly ONE footer
 7. If page id is not "home", do NOT generate hero
 8. Each page must have at least 3 sections
-9. Each page must NOT exceed ${maxSectionsPerPage === 0 ? "4 to 7" : maxSectionsPerPage} sections
+9. Each page should have a reasonable number of sections (typically 4 to 7)
 10. Content must be meaningful, readable, industry-specific, and aligned with design style, brand tone, and content length
 11. Do not use dummy text or placeholders like "sample text", "dummy", or "your text here"
 
 
 HOME PAGE SECTION RULES:
 - Home page must include exactly one header, one hero and one footer
-- Home page should also include 3 to ${maxSectionsPerPage === 0 ? "7" : maxSectionsPerPage} of these if available:
+- Home page should also include 3 to 7 of these if available:
   about, features, services, products, stats, testimonials, pricing, faq, cta, gallery
 
 HEADER NAVIGATION RULES:
@@ -444,13 +444,7 @@ ICON RULES:
 ${sectionDataRules}
 
 LIMIT RULES:
-- Maximum pages allowed: ${maxPages === 0 ? "3 to 12" : maxPages}
-- Maximum sections per page: ${maxSectionsPerPage === 0 ? "4 to 7" : maxSectionsPerPage}
-
-STRICT:
-- Do NOT exceed page limit
-- Do NOT exceed section limit per page
-- If no limit is specified, keep the structure reasonable and well-balanced.
+- Keep the structure reasonable and well-balanced (typically 3 to 12 pages, 4 to 7 sections per page).
 
 IMPORTANT:
 - "type" must match one of the available sections
@@ -477,8 +471,8 @@ function buildContentOnlyPrompt({
   contentLength = "medium",
   existingPages = [],
   sectionSchemas = {},
-  maxPages,
-  maxSectionsPerPage
+  // maxPages,
+  // maxSectionsPerPage
 }) {
   const safeExistingPages = Array.isArray(existingPages) ? existingPages : [];
 
@@ -606,13 +600,7 @@ ICON RULES:
 ${sectionDataRules}
 
 LIMIT RULES:
-- Maximum pages allowed: ${maxPages === 0 ? "No Limit" : maxPages}
-- Maximum sections per page: ${maxSectionsPerPage === 0 ? "No Limit" : maxSectionsPerPage}
-
-STRICT:
-- Do NOT exceed page limit
-- Do NOT exceed section limit per page
-- If no limit is specified, keep the structure reasonable and well-balanced.
+- Keep the structure reasonable and well-balanced.
 
 IMPORTANT:
 - Preserve the exact structure
@@ -621,32 +609,18 @@ IMPORTANT:
 Return ONLY JSON.
 `;
 }
-function filterAIResponse(aiResponse, maxPages, maxSectionsPerPage) {
+function filterAIResponse(aiResponse) {
   if (!aiResponse || !Array.isArray(aiResponse)) {
     throw new Error("Invalid AI response");
   }
 
   let pages = aiResponse;
 
-  // =========================
-  // 🔹 PAGE LIMIT
-  // =========================
-  if (maxPages !== 0) {
-    pages = pages.slice(0, maxPages);
-  }
-
-  // =========================
-  // 🔹 SECTION LIMIT PER PAGE
-  // =========================
   pages = pages.map((page) => {
     let sections = Array.isArray(page.sections) ? page.sections : [];
 
-    if (maxSectionsPerPage !== 0) {
-      sections = sections.slice(0, maxSectionsPerPage);
-    }
-
     // =========================
-    // 🔹 REMOVE DUPLICATE SECTION TYPES
+    // ðŸ”¹ REMOVE DUPLICATE SECTION TYPES
     // =========================
     const seen = new Set();
 
@@ -657,7 +631,7 @@ function filterAIResponse(aiResponse, maxPages, maxSectionsPerPage) {
     });
 
     // =========================
-    // 🔹 ENSURE HEADER & FOOTER
+    // ðŸ”¹ ENSURE HEADER & FOOTER
     // =========================
     const hasHeader = sections.some((s) => s.type === "header");
     const hasFooter = sections.some((s) => s.type === "footer");
@@ -681,14 +655,14 @@ function filterAIResponse(aiResponse, maxPages, maxSectionsPerPage) {
     }
 
     // =========================
-    // 🔹 HERO ONLY ON HOME
+    // ðŸ”¹ HERO ONLY ON HOME
     // =========================
     if (page.id !== "home") {
       sections = sections.filter((s) => s.type !== "hero");
     }
 
     // =========================
-    // 🔹 HOME MUST HAVE HERO
+    // ðŸ”¹ HOME MUST HAVE HERO
     // =========================
     if (page.id === "home") {
       const hasHero = sections.some((s) => s.type === "hero");
@@ -766,10 +740,10 @@ async function validateAndFixAIResponse(aiPages, allowedPages, allowedSections, 
                 ? section.variant
                 : fallbackVariant;
 
-              // 🔥 PAGE-WISE CHECK // 🔥 NEW LOGIC (IMPORTANT)
+              // ðŸ”¥ PAGE-WISE CHECK // ðŸ”¥ NEW LOGIC (IMPORTANT)
               if (previousVariants) {
                 const prevVariant = previousVariants?.[page.id]?.[section.type];
-                // 🔥 IMPORTANT CONDITION
+                // ðŸ”¥ IMPORTANT CONDITION
                 if (
                   VARIANT_CONTROL_TYPES.includes(section.type) &&
                   section.type !== 'header' &&
@@ -788,7 +762,7 @@ async function validateAndFixAIResponse(aiPages, allowedPages, allowedSections, 
                 }
               }
 
-              // 🔥🔥🔥 IMAGE PROCESSING HERE
+              // ðŸ”¥ðŸ”¥ðŸ”¥ IMAGE PROCESSING HERE
               const fixedData = await processImagesDeep(
                 section.data || {},
                 section.type
@@ -799,7 +773,7 @@ async function validateAndFixAIResponse(aiPages, allowedPages, allowedSections, 
                 type: section.type,
                 variant: variant,
                 visible: true,
-                data: fixedData, // 👈 updated
+                data: fixedData, // ðŸ‘ˆ updated
               };
             })
         );
@@ -890,7 +864,7 @@ IMPORTANT RULES:
   if (!text) {
     throw new Error("Empty AI response");
   }
-  // 🧹 Clean markdown if exists
+  // ðŸ§¹ Clean markdown if exists
   text = text.replace(/```json|```/g, "").trim();
   // JSON parse
   const json = safeJSONParse(text);
@@ -917,7 +891,7 @@ const generateWebsiteGeminiAI = async (prompt, apiKey) => {
     model: "gemini-2.5-flash", // fast + cheap 
   });
   const result = await model.generateContent(prompt);
-  const response = await result.response; // ✅ IMPORTANT
+  const response = await result.response; // âœ… IMPORTANT
   const text = response.text();
   if (!text) {
     throw new Error("Empty AI response");
@@ -931,196 +905,111 @@ const generateWebsiteGeminiAI = async (prompt, apiKey) => {
 function getDefaultPagesByIndustry(industry) {
   const value = String(industry || "").toLowerCase();
 
-  // 🛍️ E-Commerce
+  // ðŸ›ï¸ E-Commerce
   if (["ecommerce", "store", "shop"].includes(value)) {
     return ["home", "products", "about", "faq", "contact"];
   }
 
-  // 📈 Marketing / Lead Gen (specific → top priority)
+  // ðŸ“ˆ Marketing / Lead Gen (specific â†’ top priority)
   if (["marketing", "lead"].includes(value)) {
     return ["home", "services", "testimonials", "faq", "contact"];
   }
 
-  // 🚀 SaaS / Startup
+  // ðŸš€ SaaS / Startup
   if (["saas", "software", "startup"].includes(value)) {
     return ["home", "features", "pricing", "faq", "contact"];
   }
 
-  // 📱 App Showcase (separate from SaaS)
+  // ðŸ“± App Showcase (separate from SaaS)
   if (["app", "mobile", "showcase"].includes(value)) {
     return ["home", "features", "pricing", "gallery", "contact"];
   }
 
-  // 🏢 Corporate / Business
+  // ðŸ¢ Corporate / Business
   if (["corporate", "company", "business"].includes(value)) {
     return ["home", "about", "services", "team", "contact"];
   }
 
-  // 💼 Agency / Consulting (removed "marketing" from here)
+  // ðŸ’¼ Agency / Consulting (removed "marketing" from here)
   if (["agency", "consulting"].includes(value)) {
     return ["home", "services", "portfolio", "testimonials", "contact"];
   }
 
-  // 🍽️ Restaurant / Cafe
+  // ðŸ½ï¸ Restaurant / Cafe
   if (["restaurant", "cafe", "food"].includes(value)) {
     return ["home", "about", "gallery", "faq", "contact"];
   }
 
-  // 🏨 Hotel / Resort
+  // ðŸ¨ Hotel / Resort
   if (["hotel", "resort"].includes(value)) {
     return ["home", "about", "gallery", "faq", "contact"];
   }
 
-  // 🎨 Portfolio
+  // ðŸŽ¨ Portfolio
   if (["portfolio", "designer", "creative"].includes(value)) {
     return ["home", "portfolio", "about", "testimonials", "contact"];
   }
 
-  // 👤 Personal Brand
+  // ðŸ‘¤ Personal Brand
   if (["personal", "brand", "resume"].includes(value)) {
     return ["home", "about", "services", "blog", "contact"];
   }
 
-  // ✍️ Blog / Content
+  // âœï¸ Blog / Content
   if (["blog", "content", "creator"].includes(value)) {
     return ["home", "blog", "about", "faq", "contact"];
   }
 
-  // 📰 News / Magazine
+  // ðŸ“° News / Magazine
   if (["news", "magazine"].includes(value)) {
     return ["home", "blog", "about", "faq", "contact"];
   }
 
-  // 📄 Landing Page
+  // ðŸ“„ Landing Page
   if (["landing", "funnel"].includes(value)) {
     return ["home", "features", "pricing", "faq", "contact"];
   }
 
-  // 🏥 Medical / Clinic
+  // ðŸ¥ Medical / Clinic
   if (["medical", "clinic", "doctor", "health"].includes(value)) {
     return ["home", "services", "team", "faq", "contact"];
   }
 
-  // 🏋️ Fitness / Gym
+  // ðŸ‹ï¸ Fitness / Gym
   if (["fitness", "gym", "workout"].includes(value)) {
     return ["home", "services", "gallery", "pricing", "contact"];
   }
 
-  // 💄 Salon / Spa
+  // ðŸ’„ Salon / Spa
   if (["salon", "spa", "beauty"].includes(value)) {
     return ["home", "services", "gallery", "pricing", "contact"];
   }
 
-  // 🏡 Real Estate
+  // ðŸ¡ Real Estate
   if (["realestate", "property"].includes(value)) {
     return ["home", "products", "about", "faq", "contact"];
   }
 
-  // 🎓 Education / Courses
+  // ðŸŽ“ Education / Courses
   if (["education", "course", "learning", "school"].includes(value)) {
     return ["home", "services", "about", "faq", "contact"];
   }
 
-  // 👥 Community / Membership
+  // ðŸ‘¥ Community / Membership
   if (["community", "membership", "forum"].includes(value)) {
     return ["home", "about", "services", "faq", "contact"];
   }
 
-  // ❤️ Nonprofit / Charity
+  // â¤ï¸ Nonprofit / Charity
   if (["nonprofit", "charity", "ngo", "donation"].includes(value)) {
     return ["home", "about", "services", "gallery", "contact"];
   }
 
-  // 🧩 Default fallback
+  // ðŸ§© Default fallback
   return ["home", "about", "services", "faq", "contact"];
 }
-const puppeteer = require("puppeteer");
-const path = require("path");
-const fs = require("fs");
-
-async function generateScreenshot({ url, fileName }) {
-  const browser = await puppeteer.launch({
-    args: ["--no-sandbox", "--disable-setuid-sandbox"],
-    headless: "new",
-  });
-
-  try {
-    const page = await browser.newPage();
-
-    const WIDTH = 1440;
-    const HEIGHT = 900;
-
-    await page.setViewport({
-      width: WIDTH,
-      height: HEIGHT,
-    });
-
-    await page.goto(url, {
-      waitUntil: "networkidle2",
-      timeout: 60000,
-    });
-
-    // ✅ Wait for DOM
-    await page.waitForSelector("body");
-
-    // ✅ Wait for fonts
-    await page.evaluate(async () => {
-      await document.fonts.ready;
-    });
-
-    // ✅ Trigger animations (scroll down)
-    await autoScroll(page);
-
-    // ✅ Scroll back to top (IMPORTANT)
-    await page.evaluate(() => window.scrollTo(0, 0));
-
-    // ✅ Wait for animations to finish
-    await new Promise((r) => setTimeout(r, 1200));
-
-    // ✅ Create folder if not exists
-    const dirPath = path.join(__dirname, "../uploads/websites/thumbnails");
-    if (!fs.existsSync(dirPath)) {
-      fs.mkdirSync(dirPath, { recursive: true });
-    }
-
-    const filePath = path.join(dirPath, `${fileName}.png`);
-
-    // ✅ Take viewport screenshot (NOT full page)
-    await page.screenshot({
-      path: filePath,
-    });
-
-    return `/uploads/websites/thumbnails/${fileName}.png`;
-  } catch (error) {
-    console.error("Screenshot Error:", error);
-    throw error;
-  } finally {
-    await browser.close();
-  }
-}
-
-// 🔥 Auto scroll function (to trigger animations)
-async function autoScroll(page) {
-  await page.evaluate(async () => {
-    await new Promise((resolve) => {
-      let totalHeight = 0;
-      const distance = 200;
-
-      const timer = setInterval(() => {
-        window.scrollBy(0, distance);
-        totalHeight += distance;
-
-        if (totalHeight >= document.body.scrollHeight) {
-          clearInterval(timer);
-          resolve();
-        }
-      }, 100);
-    });
-  });
-}
-
 
 module.exports = {
-  retryAsync, generateScreenshot, generateWebsiteOpenAI, generateWebsiteGeminiAI, filterAIResponse, validateAndFixAIResponse, getDefaultPagesByIndustry, buildFullGeneratePrompt, buildContentOnlyPrompt
+  retryAsync, generateWebsiteOpenAI, generateWebsiteGeminiAI, filterAIResponse, validateAndFixAIResponse, getDefaultPagesByIndustry, buildFullGeneratePrompt, buildContentOnlyPrompt
 }
 

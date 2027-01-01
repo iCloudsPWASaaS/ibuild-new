@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="/css/iclouds-vs-chatgpt.css">
 </head>
 <%
-  companyName = typeof companyName !== "undefined" ? companyName : "IClouds AI";
+  companyName = typeof companyName !== "undefined" ? companyName : "ICLOUDS AI";
   logo = typeof logo !== "undefined" ? logo : "";
   favicon = typeof favicon !== "undefined" ? favicon : "";
   about = typeof about !== "undefined" ? about : "IClouds AI helps anyone turn a plain-English request into a clear plan, the right AI helpers and a service that is ready to run.";
@@ -67,7 +67,7 @@
         </span>
         <span class="brand-copy">
           <span class="brand-name"><%= companyName %></span>
-          <span class="brand-tag">AI services made simple</span>
+          <span class="brand-tag">Your Everyday AI Solutions</span>
         </span>
       </a>
       <nav class="nav-links" aria-label="Primary">
@@ -103,31 +103,18 @@
     <!-- HERO -->
     <section class="ask-hero" id="hero" aria-label="IClouds AI hero">
       <div class="ask-hero-inner">
-        <h1>Make your PC an AI server</h1>
+        <h1><span class="hero-line">Turn Your PC into an AI Powerhouse!</span><span class="hero-line hero-line-sub">Explore ready-made AI agents or get custom-built solutions tailored to your needs.</span></h1>
         <p class="ask-sub">Do all your complex digital tasks and everyday work on your PC &mdash; just ask from your phone or computer.</p>
         <select class="ask-select" id="askSel" aria-label="Choose an agent type"></select>
         <div class="ask-pick" id="askPick" role="tablist" aria-label="Example agent types">
-          <button type="button" aria-pressed="false" data-i="0"><i class="fa-solid fa-globe" aria-hidden="true"></i> App Builder &amp; Site Tooling</button>
-          <button type="button" aria-pressed="false" data-i="1"><i class="fa-solid fa-server" aria-hidden="true"></i> Application Operations Tooling</button>
-          <button type="button" aria-pressed="false" data-i="2"><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> Daily Planning</button>
-          <button type="button" aria-pressed="false" data-i="3"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Email and Communication</button>
-          <button type="button" aria-pressed="false" data-i="4"><i class="fa-solid fa-house" aria-hidden="true"></i> Family, Pets, Household</button>
-          <button type="button" aria-pressed="false" data-i="5"><i class="fa-solid fa-folder-open" aria-hidden="true"></i> Files, Documents, and Notes</button>
-          <button type="button" aria-pressed="false" data-i="6"><i class="fa-solid fa-basket-shopping" aria-hidden="true"></i> Food, Grocery, Shopping</button>
-          <button type="button" aria-pressed="false" data-i="7"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Health and Fitness</button>
-          <button type="button" aria-pressed="false" data-i="8"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Learning and Research</button>
-          <button type="button" aria-pressed="false" data-i="9"><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Maps, Local Life, Weather</button>
-          <button type="button" aria-pressed="false" data-i="10"><i class="fa-solid fa-music" aria-hidden="true"></i> Music and Entertainment</button>
-          <button type="button" aria-pressed="true" data-i="11" class="is-on"><i class="fa-solid fa-file-invoice" aria-hidden="true"></i> Personal Finance and Admin</button>
-          <button type="button" aria-pressed="false" data-i="12"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i> SEO Agent</button>
-          <button type="button" aria-pressed="false" data-i="13"><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Smart Home</button>
-          <button type="button" aria-pressed="false" data-i="14"><i class="fa-solid fa-hashtag" aria-hidden="true"></i> Social Media</button>
-          <button type="button" aria-pressed="false" data-i="15"><i class="fa-solid fa-plane" aria-hidden="true"></i> Travel</button>
+          <% agentTypes.forEach(function(at, i){ %>
+            <button type="button" aria-pressed="<%= i === 0 ? 'true' : 'false' %>" data-i="<%= i %>" class="<%= i === 0 ? 'is-on' : '' %>"><%- serviceIcon(at.iconName || at.name) %> <%= at.name %></button>
+          <% }); %>
         </div>
 
         <div class="ask-stage">
           <div class="ask-who">
-            <p class="ask-say" id="askSay">&ldquo;Make an invoice for Sam&rdquo;</p>
+            <p class="ask-say" id="askSay">&ldquo;<%= agentTypes.length ? agentTypes[0].examplePrompt : 'Plan my day' %>&rdquo;</p>
             <svg class="ask-person" viewBox="0 0 220 270" role="img" aria-label="Person using their phone" fill="none" stroke="#14213f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M70 112C40 20 180 20 150 112c-4 14 8 26 14 30-14 6-28 0-30-8M70 112c4 14-8 26-14 30 14 6 28 0 30-8"/>
               <path d="M76 80c0 62 68 62 68 0M76 80c24 2 42-8 50-24 4 12 10 20 18 24M76 80c0-44 68-44 68 0"/>
@@ -163,7 +150,9 @@
           </div>
 
           <ul class="ask-out" id="askOut" aria-live="polite" aria-label="What you get">
-            <li class="on">Invoice</li><li class="on">Budget sheet</li><li class="on">Expense report</li><li class="on">Payment reminder</li><li class="on">Renewal list</li>
+            <% (agentTypes.length ? agentTypes[0].exampleOutputs : ['Plan', 'Draft', 'Summary', 'Checklist', 'Next steps']).forEach(function(output){ %>
+              <li class="on"><%= output %></li>
+            <% }); %>
           </ul>
         </div>
 
@@ -201,24 +190,7 @@
     </section>
     <script>
     (function(){
-      var data=[
-        ["Build a website for my caf\u00e9", ["Website", "Online menu", "Booking page", "Contact form", "Mobile layout"]],
-        ["Check my app is healthy", ["Health report", "Error summary", "Backup checklist", "Update plan", "Alerts"]],
-        ["Plan my day", ["Daily plan", "Priority list", "Reminders", "Meeting notes", "Tomorrow's tasks"]],
-        ["Reply to my new enquiries", ["Draft replies", "Follow-ups", "Inbox summary", "Meeting invite", "Message templates"]],
-        ["Organise our family week", ["Family calendar", "Chore list", "Vet reminder", "Bill reminders", "Birthday list"]],
-        ["Tidy up my documents", ["Sorted folders", "Summaries", "Meeting notes", "Letters", "PDF reports"]],
-        ["Plan meals for the week", ["Meal plan", "Shopping list", "Recipes", "Price comparison", "Order draft"]],
-        ["Make me a gym routine", ["Workout plan", "Habit tracker", "Meal ideas", "Progress chart", "Reminders"]],
-        ["Help me learn Spanish", ["Study plan", "Flashcards", "Quiz", "Research summary", "Reading list"]],
-        ["What can we do this weekend?", ["Local ideas", "Weather check", "Route plan", "Opening times", "Day plan"]],
-        ["Find something for tonight", ["Playlist", "Film picks", "Event ideas", "Watch list", "Party plan"]],
-        ["Make an invoice for Sam", ["Invoice", "Budget sheet", "Expense report", "Payment reminder", "Renewal list"]],
-        ["Get more visitors to my site", ["Keyword list", "Page fixes", "Ranking report", "Meta descriptions", "Content plan"]],
-        ["Set up an evening routine", ["Evening scene", "Device list", "Schedules", "Energy tips", "Alerts"]],
-        ["Plan this week's posts", ["Post drafts", "Captions", "Content calendar", "Image ideas", "Comment replies"]],
-        ["Plan a trip to Paris", ["Itinerary", "Packing list", "Budget", "Booking checklist", "Travel reminders"]]
-      ];
+      var data=<%- JSON.stringify(agentTypes.length ? agentTypes.map(function(at){ return [at.examplePrompt, at.exampleOutputs]; }) : [["Plan my day", ["Plan", "Draft", "Summary", "Checklist", "Next steps"]]]).replace(/</g, "\\u003c") %>;
       var pick=document.getElementById('askPick');
       var btns=pick ? pick.getElementsByTagName('button') : [];
       var out=document.getElementById('askOut');
@@ -648,10 +620,6 @@
       </div>
     </div>
   </footer>
-
-  
-  <script>
-
 
   <script>
   (function(){

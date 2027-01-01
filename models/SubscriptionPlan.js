@@ -48,49 +48,48 @@ const SubscriptionPlanSchema = new mongoose.Schema(
     serviceAgentDev: { type: Boolean, default: false },
     supportLevel: { type: String, default: "", trim: true },
 
+    // maxPages: {
+    //   type: Number,
+    //   default: 0,
+    //   required: true
+    // },
 
-    maxPages: {
-      type: Number,
-      default: 0,
-      required: true
-    },
+    // maxSectionsPerPage: {
+    //   type: Number,
+    //   default: 0,
+    //   required: true
+    // },
+    // features: {
+    //   logoFaviconUpload: {
+    //     label: { type: String, default: "Logo & Favicon Upload" },
+    //     status: { type: Boolean, default: true }
+    //   },
 
-    maxSectionsPerPage: {
-      type: Number,
-      default: 0,
-      required: true
-    },
-    features: {
-      logoFaviconUpload: {
-        label: { type: String, default: "Logo & Favicon Upload" },
-        status: { type: Boolean, default: true }
-      },
+    //   regenerateWebsite: {
+    //     label: { type: String, default: "Regenerate Website" },
+    //     status: { type: Boolean, default: true }
+    //   },
 
-      regenerateWebsite: {
-        label: { type: String, default: "Regenerate Website" },
-        status: { type: Boolean, default: true }
-      },
+    //   regenerateContent: {
+    //     label: { type: String, default: "Regenerate Content" },
+    //     status: { type: Boolean, default: true }
+    //   },
 
-      regenerateContent: {
-        label: { type: String, default: "Regenerate Content" },
-        status: { type: Boolean, default: true }
-      },
+    //   reorderSection: {
+    //     label: { type: String, default: "Reorder Section" },
+    //     status: { type: Boolean, default: true }
+    //   },
 
-      reorderSection: {
-        label: { type: String, default: "Reorder Section" },
-        status: { type: Boolean, default: true }
-      },
+    //   exportCode: {
+    //     label: { type: String, default: "Export Code" },
+    //     status: { type: Boolean, default: true }
+    //   },
 
-      exportCode: {
-        label: { type: String, default: "Export Code" },
-        status: { type: Boolean, default: true }
-      },
-
-      editContent: {
-        label: { type: String, default: "Edit Content" },
-        status: { type: Boolean, default: true }
-      },
-    },
+    //   editContent: {
+    //     label: { type: String, default: "Edit Content" },
+    //     status: { type: Boolean, default: true }
+    //   },
+    // },
     status: {
       type: Boolean,
       default: true

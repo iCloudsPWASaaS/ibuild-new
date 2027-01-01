@@ -186,16 +186,22 @@ const wordpressEnv = {
   WP_API_PASSWORD: "",
 };
 
+const shopifyEnv = {
+  SHOPIFY_CLIENT_ID: "",
+  SHOPIFY_CLIENT_SECRET: "",
+  SHOPIFY_STORE: "",
+};
+
 const spotifyEnv = {};
 
 // Agent-type categories. Each category owns the business-type names it seeds;
 // business types reference the category instead of duplicating its metadata.
 const AGENT_CATEGORIES = [
   {
-    name: "App Builder Agent",
-    description: "App-related business types for building, hosting and maintaining web apps and site tooling.",
+    name: "App Builder & Site Tooling",
+    description: "App-related business types for building web apps and site tooling.",
     iconName: "AppWindow",
-    names: ["App Builder Agent"],
+    names: ["App Builder & Site Tooling"],
   },
   {
     name: "SEO Agent",
@@ -281,6 +287,12 @@ const AGENT_CATEGORIES = [
     iconName: "Users",
     names: ["Family Assistant", "Pet Care Agent", "Household Agent", "Maintenance Agent"],
   },
+  {
+    name: "Application Operations Tooling",
+    description: "Operational tools for browser data entry, API data workflows, and local project setup.",
+    iconName: "Wrench",
+    names: [],
+  },
 ];
 
 const AGENT_CATEGORY_BY_NAME = new Map(AGENT_CATEGORIES.map((category) => [category.name, category]));
@@ -312,7 +324,7 @@ const APP_BUILDER_TEMPLATE_TYPES = new Set([
 ]);
 
 const AGENT_SHORT_DESCRIPTIONS = {
-  "App Builder Agent": "Build, launch and improve your web app just by describing what you want.",
+  "App Builder & Site Tooling": "Build, launch and improve your web app just by describing what you want.",
 
   "Daily Planner Agent": "Turn a busy day into a clear, doable plan you can actually stick to.",
   "Calendar Agent": "Keep your calendar tidy and never miss an important date again.",
@@ -459,6 +471,23 @@ const OPENCODE_WORDPRESS = {
         WP_API_USERNAME: "{env:WP_API_USERNAME}",
         WP_API_PASSWORD: "{env:WP_API_PASSWORD}",
         OAUTH_ENABLED: "false",
+      },
+    },
+  },
+};
+
+const OPENCODE_SHOPIFY = {
+  $schema: "https://opencode.ai/config.json",
+  mcp: {
+    servers: {
+      shopify: {
+        type: "local",
+        command: ["npx", "-y", "@acodera/shopify-admin-mcp"],
+        environment: {
+          SHOPIFY_CLIENT_ID: "{env:SHOPIFY_CLIENT_ID}",
+          SHOPIFY_CLIENT_SECRET: "{env:SHOPIFY_CLIENT_SECRET}",
+          SHOPIFY_STORE: "{env:SHOPIFY_STORE}",
+        },
       },
     },
   },
@@ -616,6 +645,16 @@ const TOOLS_AGENTS_WORDPRESS = [
   "Use the `wordpress` MCP tools to read/create posts, pages, media and users.",
   "{env:WP_API_URL}, {env:WP_API_USERNAME} and {env:WP_API_PASSWORD} are already configured; OAuth is disabled.",
   "Carry out the requested WordPress work in the same prompt. Never change site settings or delete content unless explicitly asked.",
+].join("\n");
+
+const TOOLS_AGENTS_SHOPIFY = [
+  TOOLS_AGENTS,
+  "",
+  "## Shopify",
+  "Use the `shopify` MCP tools to read and manage products, collections, inventory, orders, customers, discounts and themes via the Shopify Admin GraphQL API.",
+  "{env:SHOPIFY_STORE}, {env:SHOPIFY_CLIENT_ID} and {env:SHOPIFY_CLIENT_SECRET} are already configured in `opencode.json`.",
+  "Carry out the requested Shopify work in the same prompt. Never publish or delete live themes, change store settings, or delete products/orders unless explicitly asked.",
+  "If a call fails, report the exact error.",
 ].join("\n");
 
 const TOOLS_AGENTS_SEO = [
@@ -1169,6 +1208,15 @@ const WORDPRESS_INSTRUCTIONS = [
   "5. Use normal prompts for posts, pages and media.",
 ].join("\n");
 
+const SHOPIFY_INSTRUCTIONS = [
+  "1. Select the Shopify project.",
+  "2. Fill in SHOPIFY_STORE (your-store.myshopify.com), SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET from your Shopify Dev Dashboard app in the project env/opencode.json.",
+  "3. Open that folder in IClouds AI.",
+  "4. Type what you want done in plain language.",
+  "5. The agent uses the already-configured Shopify MCP tools immediately to manage products, collections, inventory, orders, customers, discounts and themes.",
+  "6. Use normal prompts for follow-ups; confirm before publishing or deleting anything on the live store.",
+].join("\n");
+
 const SEO_INSTRUCTIONS = [
   "1. Select the SEO.",
   "2. Open that folder in iClouds AI.",
@@ -1217,6 +1265,7 @@ const ENGINE_INSTRUCTION_DETAIL = {
   node: "It uses the already-configured MySQL settings.",
   laravel: "It uses the already-configured MySQL settings.",
   wordpress: "It uses the already-configured WordPress settings with the WordPress MCP tools.",
+  shopify: "It uses the already-configured SHOPIFY_STORE, SHOPIFY_CLIENT_ID and SHOPIFY_CLIENT_SECRET with the Shopify MCP tools.",
   seo: "It uses the already-configured OPENSEO_API_KEY and business settings with the SEO MCP tools.",
 };
 
@@ -1261,7 +1310,7 @@ function categoryMetaForBusinessType(bt) {
   if (String(bt?.type || "").toUpperCase() === "SEO" || String(bt?.engine || bt?.env?.TYPE_OF_BUILD || "").toLowerCase().includes("seo")) {
     return AGENT_CATEGORY_BY_NAME.get("SEO Agent");
   }
-  return AGENT_CATEGORY_BY_NAME.get("App Builder Agent");
+  return AGENT_CATEGORY_BY_NAME.get("App Builder & Site Tooling");
 }
 
 function categoryFieldsForBusinessType(bt, meta = categoryMetaForBusinessType(bt)) {
@@ -1290,6 +1339,7 @@ function instructionsFor(bt, engine = engineForBusinessType(bt)) {
   if (engine === "supa") return SUPABASE_INSTRUCTIONS;
   if (/spotify/i.test(type)) return SPOTIFY_INSTRUCTIONS;
   if (type === "WordPress") return WORDPRESS_INSTRUCTIONS;
+  if (type === "Shopify") return SHOPIFY_INSTRUCTIONS;
   if (/morningscore/i.test(type)) return MORNINGSCORE_SEO_INSTRUCTIONS;
   if (type === "SEO-Google-Search-Console") return GOOGLE_SEARCH_CONSOLE_SEO_INSTRUCTIONS;
   if (type === "SEO-Google-Analytics") return GA4_SEO_INSTRUCTIONS;
@@ -1332,6 +1382,9 @@ function projectFilesFor(engine, type = "", bt = null) {
   }
   if (engine === "wordpress") {
     return { opencodeJson: JSON.stringify(OPENCODE_WORDPRESS, null, 2), agentsMd: TOOLS_AGENTS_WORDPRESS };
+  }
+  if (engine === "shopify") {
+    return { opencodeJson: JSON.stringify(OPENCODE_SHOPIFY, null, 2), agentsMd: TOOLS_AGENTS_SHOPIFY };
   }
   if (/morningscore/i.test(type)) {
     return {
@@ -1379,7 +1432,7 @@ function isHostableEngine(engine) {
 // of a slug. Git/deploy keys are never stored; deployment is handled server-side.
 // ---------------------------------------------------------------------------
 
-const AGENT_ENTRIES = AGENT_CATEGORIES.filter((category) => category.name !== "App Builder Agent").flatMap(
+const AGENT_ENTRIES = AGENT_CATEGORIES.filter((category) => category.name !== "App Builder & Site Tooling").flatMap(
   (category) =>
     category.names.map((agent) => ({
       type: agent,
@@ -1395,6 +1448,12 @@ const AGENT_ENTRIES = AGENT_CATEGORIES.filter((category) => category.name !== "A
       category: { name: toTitleCase(category.name), description: category.description },
     }))
 );
+
+const CUSTOM_PROJECT_FILE_TYPES = new Set([
+  "Browser Data Entry Agent",
+  "API Data Entry & Report Agent",
+  "Local Project Clone & Run Agent",
+]);
 
 const ENTRIES = [
   {
@@ -1527,6 +1586,32 @@ const ENTRIES = [
     ],
   },
   {
+    type: "Shopify",
+    shortDescription: "Manage products, collections, inventory, orders and themes on your Shopify store simply by asking your AI assistant.",
+    iconName: "ShoppingCart",
+    status: true,
+    services: [],
+    engine: "shopify",
+    env: {
+      ...shopifyEnv,
+      TYPE_OF_BUILD: "shopify",
+    },
+    prompts: [
+          {
+                "title": "Inspect store",
+                "prompt": "Use the Shopify MCP with the configured env ({env:SHOPIFY_STORE}, {env:SHOPIFY_CLIENT_ID}, {env:SHOPIFY_CLIENT_SECRET}) to inspect the store and report current products, collections, inventory and orders status. Never print secrets."
+          },
+          {
+                "title": "Manage products & collections",
+                "prompt": "Using the Shopify MCP ({env:SHOPIFY_STORE}), create or update the requested products, collections, prices and inventory with SEO-friendly titles and descriptions. Do not delete products or change store settings unless explicitly asked."
+          },
+          {
+                "title": "Orders, customers & discounts",
+                "prompt": "Using the Shopify MCP ({env:SHOPIFY_STORE}), review recent orders and customers, and create or update the requested discounts. Ask before modifying or cancelling orders or publishing live theme changes."
+          }
+    ],
+  },
+  {
     type: "SEO",
     shortDescription: "Find the keywords, track the rankings and fix the issues that bring more visitors to your site.",
     iconName: "Search",
@@ -1645,6 +1730,169 @@ const ENTRIES = [
           }
     ],
   },
+  {
+    type: "Browser Data Entry Agent",
+    shortDescription: "Log in with credentials and enter data into any cloud app using the Playwright MCP browser.",
+    iconName: "Globe",
+    status: true,
+    services: [],
+    engine: "agent",
+    minimalEnv: true,
+    env: {
+      LOGIN_URL: "https://app.example.com/login",
+      APP_USERNAME: "",
+      APP_PASSWORD: "",
+    },
+    category: {
+      name: "Application Operations Tooling",
+      description: "Operational tools for browser data entry, API data workflows, and local project setup.",
+    },
+    opencodeJson: JSON.stringify({
+      $schema: "https://opencode.ai/config.json",
+      default_agent: "build",
+      permission: { bash: { "*": "allow" } },
+      mcp: {
+        playwright: {
+          type: "local",
+          command: ["npx", "-y", "@playwright/mcp@latest"],
+          enabled: true
+        }
+      }
+    }, null, 2),
+    agentsMd: [
+      "# Browser Data Entry Agent. Follow on every session.",
+      "Treat the user's first prompt as an actionable data-entry task. Be silent and automatic; report only failures or results.",
+      "",
+      "## Settings (injected - never print/log/commit values)",
+      "- LOGIN_URL={env:LOGIN_URL}",
+      "- APP_USERNAME={env:APP_USERNAME}",
+      "- APP_PASSWORD={env:APP_PASSWORD}",
+      "Never print, log, echo, or commit any credential/value.",
+      "",
+      "## Execution",
+      "1. Use the configured `playwright` MCP browser tools (do not install Puppeteer, do not take screenshots).",
+      "2. Open LOGIN_URL in the Playwright MCP browser, detect/fill the username and password fields, submit, and wait for login to complete.",
+      "3. From the user's prompt, determine the target page/URL, fields, and records to enter; navigate, fill, and submit each record.",
+      "4. Save a per-row JSON run log into ./output/run-log.json (redact credentials).",
+      "5. If a selector/field cannot be found, report the exact page state and missing field; do not guess credentials.",
+      "6. Never store credentials in source files; read from injected settings only. Do not run git commands."
+    ].join("\n"),
+    instructions: [
+      "1. Set LOGIN_URL, APP_USERNAME, and APP_PASSWORD.",
+      "2. Open this folder in IClouds AI / OpenCode (the `playwright` MCP server starts automatically).",
+      "3. Prompt with the target page/URL, the data to enter, and any field mapping/details needed.",
+      "4. The agent logs in via Playwright MCP, enters the records, and saves a JSON run log to ./output/.",
+      "5. Review ./output/run-log.json and rerun with corrected field details if needed."
+    ].join("\n"),
+    prompts: [
+      { title: "Login and enter records", prompt: "Log in using the configured credentials, then go to the URL/fields I provide and enter the records I provide. Save per-row status to ./output/run-log.json and report a summary." },
+      { title: "Login and inspect form", prompt: "Log in using the configured credentials, open the page I specify, identify the form fields/selectors needed for data entry, and report the mapping." },
+      { title: "Rerun failed rows", prompt: "Read ./output/run-log.json, rerun only failed rows, and update the log." }
+    ],
+  },
+  {
+    type: "API Data Entry & Report Agent",
+    shortDescription: "Push user-entered data to an API and generate a report.",
+    iconName: "FileChartColumn",
+    status: true,
+    services: [],
+    engine: "agent",
+    minimalEnv: true,
+    env: {
+      API_BASE_URL: "https://api.example.com",
+      API_KEY: "",
+    },
+    category: {
+      name: "Application Operations Tooling",
+      description: "Operational tools for browser data entry, API data workflows, and local project setup.",
+    },
+    opencodeJson: JSON.stringify({
+      $schema: "https://opencode.ai/config.json",
+      default_agent: "build",
+      permission: { bash: { "*": "allow" } }
+    }, null, 2),
+    agentsMd: [
+      "# API Data Entry & Report Agent. Follow on every session.",
+      "Treat the user's first prompt as an actionable data/report task. Be silent and automatic; report only failures or results.",
+      "",
+      "## Settings (injected - never print/log/commit values)",
+      "- API_BASE_URL={env:API_BASE_URL}",
+      "- API_KEY={env:API_KEY}",
+      "Never print, log, echo, or commit any secret/value.",
+      "",
+      "## Execution",
+      "1. Work in THIS folder. Create a small Node script (e.g. run-report.js) when needed.",
+      "2. Use API_BASE_URL and API_KEY for API requests (send API_KEY as the auth value the target API expects; confirm from the user's prompt when unclear).",
+      "3. For data entry, submit the records provided by the user to the endpoint/method the user specifies; record each request result.",
+      "4. For reports, fetch/collect the requested data, normalize it, and generate the report format the user asks for (csv/json/xlsx/pdf) into ./output/ (install needed deps locally).",
+      "5. Write ./output/run-log.json with per-row/request status (redact secrets).",
+      "6. On API errors, record status/body and continue remaining rows unless the user asked to stop on error.",
+      "7. No git commands. No hardcoded secrets."
+    ].join("\n"),
+    instructions: [
+      "1. Set API_BASE_URL and API_KEY.",
+      "2. Open this folder in IClouds AI / OpenCode.",
+      "3. Prompt with the endpoint/method, data to enter (or data to fetch), and the report format you want.",
+      "4. The agent calls the API, processes the data, and saves the report/logs to ./output/.",
+      "5. Review ./output/run-log.json and the generated report."
+    ].join("\n"),
+    prompts: [
+      { title: "Submit data and generate report", prompt: "Using the configured API settings, submit the records I provide to the endpoint I specify, then generate the report format I request in ./output/ with input, API status, and response summary." },
+      { title: "Fetch API data and report", prompt: "Using the configured API settings, fetch data from the endpoint I specify and export it as the report format I request to ./output/." },
+      { title: "Retry failed requests", prompt: "Read ./output/run-log.json, retry only failed requests, regenerate the report, and update the log." }
+    ],
+  },
+  {
+    type: "Local Project Clone & Run Agent",
+    shortDescription: "Clone a project into this project directory, install dependencies, and run it.",
+    iconName: "FolderGit2",
+    status: true,
+    services: [],
+    engine: "agent",
+    minimalEnv: true,
+    env: {
+      REPO_URL: "https://github.com/owner/repo.git",
+      BRANCH: "main",
+    },
+    category: {
+      name: "Application Operations Tooling",
+      description: "Operational tools for browser data entry, API data workflows, and local project setup.",
+    },
+    opencodeJson: JSON.stringify({
+      $schema: "https://opencode.ai/config.json",
+      default_agent: "build",
+      permission: { bash: { "*": "allow" } }
+    }, null, 2),
+    agentsMd: [
+      "# Local Project Clone & Run Agent. Follow on every session.",
+      "Treat the user's first prompt as an actionable local-setup task. Be silent and automatic; report only failures or results.",
+      "",
+      "## Settings (injected - never print/log/commit values)",
+      "- REPO_URL={env:REPO_URL}",
+      "- BRANCH={env:BRANCH}",
+      "Never print, log, echo, or commit secrets/tokens.",
+      "",
+      "## Execution",
+      "1. Work in THIS folder (the project dir). Clone REPO_URL (branch BRANCH) directly into THIS folder; if this folder already contains the repo, fetch/checkout BRANCH instead.",
+      "2. Do not create or use a separate target directory.",
+      "3. Auto-detect project type and run the right setup: package.json -> install deps and run dev/start; composer.json -> composer install and php artisan serve; requirements.txt/pyproject -> create venv, install deps, run app; otherwise follow the project's README.",
+      "4. If a .env example exists, create .env as needed without printing secret values.",
+      "5. For long-running dev servers, start in background and write PID/log to ./output/run.log; report the local URL/port.",
+      "6. Verify startup by checking process/log/HTTP port; report exact failure output on error.",
+      "7. No destructive git commands. No git push. Do not expose secrets."
+    ].join("\n"),
+    instructions: [
+      "1. Set REPO_URL and BRANCH.",
+      "2. Open this folder in IClouds AI / OpenCode and run the prompt.",
+      "3. The agent clones the repo into this project directory, installs dependencies, and runs it.",
+      "4. Check ./output/run.log for process output/URL; stop the process when done."
+    ].join("\n"),
+    prompts: [
+      { title: "Clone and run", prompt: "Clone {env:REPO_URL} (branch {env:BRANCH}) into this project directory, install dependencies, and run the project. Auto-detect install/run commands. Save logs to ./output/run.log and report how to access it." },
+      { title: "Pull latest and restart", prompt: "In this project directory fetch/checkout {env:BRANCH}, pull latest, reinstall dependencies if needed, restart the app, and report status." },
+      { title: "Run existing project", prompt: "This project directory already contains the repo. Install dependencies if needed and run it. Save logs to ./output/run.log and report status." }
+    ],
+  },
   ...AGENT_ENTRIES,
 ].map((entry) => {
   const engine = resolveEngine(entry.engine || entry.env.TYPE_OF_BUILD || "", entry.type);
@@ -1671,8 +1919,8 @@ const ENTRIES = [
     engine,
     deploy: isHostableEngine(engine),
     env: mergedEnv,
-    opencodeJson: files.opencodeJson,
-    agentsMd: files.agentsMd,
+    opencodeJson: entry.opencodeJson || files.opencodeJson,
+    agentsMd: entry.agentsMd || files.agentsMd,
     instructions: entry.instructions || instructionsFor(entry, engine),
     prompts: defaultPrompts,
     ...categoryFieldsForBusinessType(entry),
@@ -1803,6 +2051,7 @@ const ENTRIES = [
             iconName: category.iconName,
             status: true,
           },
+          $setOnInsert: { order: Number.MAX_SAFE_INTEGER },
         },
         { upsert: true }
       );
@@ -1814,7 +2063,7 @@ const ENTRIES = [
       const categoryMeta = categoryMetaForBusinessType(bt);
       const useMongoAppSetup = bt.type === "E-Commerce Store";
       const useMongoIdea =
-        !useMongoAppSetup && categoryMeta.name === "App Builder Agent" && APP_BUILDER_TEMPLATE_TYPES.has(bt.type);
+        !useMongoAppSetup && categoryMeta.name === "App Builder & Site Tooling" && APP_BUILDER_TEMPLATE_TYPES.has(bt.type);
       const engine = useMongoIdea || useMongoAppSetup ? "mongo" : engineForBusinessType(bt);
       const cleanEnv = stripGitEnv(useMongoAppSetup ? mongoAppEnv : useMongoIdea ? mongoEnv : bt.env);
       delete cleanEnv.ENGINE;
@@ -1858,13 +2107,15 @@ const ENTRIES = [
 
       const files = projectFilesFor(engine, bt.type, bt);
       const nextAgentsMd = useMongoIdea ? agentsMdForMongoIdea(bt) : files.agentsMd;
-      if (bt.opencodeJson !== files.opencodeJson) {
-        bt.opencodeJson = files.opencodeJson;
-        changed = true;
-      }
-      if (bt.agentsMd !== nextAgentsMd) {
-        bt.agentsMd = nextAgentsMd;
-        changed = true;
+      if (!CUSTOM_PROJECT_FILE_TYPES.has(bt.type)) {
+        if (bt.opencodeJson !== files.opencodeJson) {
+          bt.opencodeJson = files.opencodeJson;
+          changed = true;
+        }
+        if (bt.agentsMd !== nextAgentsMd) {
+          bt.agentsMd = nextAgentsMd;
+          changed = true;
+        }
       }
 
       if (changed) {

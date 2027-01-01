@@ -270,9 +270,9 @@ const assignFreePlanOnce = async (user) => {
       if (!existingSub) {
         // Set default values for the free plan (fallback to 0)
         const websiteLimit = freePlan.monthlyWebsiteLimit || 0;
-        const totalPageLimite = freePlan.maxPages || 0;
-        const totalSectionLimite = freePlan.maxSectionsPerPage || 0;
-        const features = freePlan.features || 0;
+        // const totalPageLimite = freePlan.maxPages || 0;
+        // const totalSectionLimite = freePlan.maxSectionsPerPage || 0;
+        // const features = freePlan.features || 0;
 
         const subscription = new UserSubscription({
           userId: user._id,
@@ -280,9 +280,9 @@ const assignFreePlanOnce = async (user) => {
           billingType: "monthly",
           totalWebsite: websiteLimit,
           websiteCreated: 0,
-          totalPageLimite: totalPageLimite,
-          totalSectionLimite: totalSectionLimite,
-          features: features,
+          // totalPageLimite: totalPageLimite,
+          // totalSectionLimite: totalSectionLimite,
+          // features: features,
           startDate: new Date(),
           endDate: null,
           status: "active",
@@ -356,7 +356,7 @@ const ipData = async (req) => {
 
   const cleanIP = ip;
 
-  console.log("🌍 Final IP:", cleanIP);
+  console.log("ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â Final IP:", cleanIP);
 
   // -----------------------------
   // 2. Get Location
@@ -365,7 +365,7 @@ const ipData = async (req) => {
   let location = "";
   let country = "";
 
-  // ❌ Skip local/private IPs
+  // ÃƒÂ¢Ã‚ÂÃ…â€™ Skip local/private IPs
   const isLocalIP =
     cleanIP === "127.0.0.1" ||
     cleanIP === "::1" ||
@@ -391,7 +391,7 @@ const ipData = async (req) => {
           country = `${res.data.country_name}`;
         }
       } catch (err) {
-        console.log("⚠️ Location API failed");
+        console.log("ÃƒÂ¢Ã…Â¡Ã‚Â ÃƒÂ¯Ã‚Â¸Ã‚Â Location API failed");
       }
     }
   } else {
@@ -1634,6 +1634,8 @@ exports.getPricingPlans = async (req, res) => {
           popular: plan.isPremium || false,
           isactive,
           isfree: plan?.isFree,
+          serviceAgentDev: !!plan.serviceAgentDev,
+          supportLevel: plan.supportLevel || "",
         };
       });
     // ANNUAL ARRAY
@@ -1674,6 +1676,8 @@ exports.getPricingPlans = async (req, res) => {
           popular: plan.isPremium || false,
           isactive,
           isfree: plan?.isFree,
+          serviceAgentDev: !!plan.serviceAgentDev,
+          supportLevel: plan.supportLevel || "",
         };
       });
 
@@ -1846,7 +1850,7 @@ module.exports.getAgentTypes = async (req, res) => {
     const agentTypes = await AgentType.find(
       { status: true },
       { _id: 0, name: 1, description: 1 },
-    ).sort({ name: 1 }).lean();
+    ).sort({ order: 1, name: 1 }).lean();
 
     return res.status(200).json({
       success: true,
@@ -2520,7 +2524,7 @@ exports.getUserPayments = async (req, res) => {
         // Status mapping
         status: p.status === "success" ? "Success" : "Failed",
 
-        // Payment method (static mask – no schema change)
+        // Payment method (static mask ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ no schema change)
         method: p.gateway,
 
         // Invoice file/url
@@ -3087,7 +3091,6 @@ const {
   getDefaultPagesByIndustry,
   buildFullGeneratePrompt,
   buildContentOnlyPrompt,
-  generateScreenshot,
   filterAIResponse,
   retryAsync,
 } = require("../helpers/Preference");
@@ -3197,14 +3200,14 @@ exports.createPreferenceWithAI = async (req, res) => {
       allowedSections,
       sectionVariants,
       sectionSchemas: sectionSchemas,
-      maxPages: 0,
-      maxSectionsPerPage: 0
+      // maxPages: 0,
+      // maxSectionsPerPage: 0
     };
 
     let prompt = buildFullGeneratePrompt(arrayList);
 
     try {
-      // 🔥 Step 1: Try Gemini first (if enabled)
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â¥ Step 1: Try Gemini first (if enabled)
       if (apikeysetting.geminiApi?.enabled === true) {
         const apiKey = apikeysetting.geminiApi.apiKey;
 
@@ -3215,7 +3218,7 @@ exports.createPreferenceWithAI = async (req, res) => {
         } catch (err) {
           console.log("Gemini failed:", err?.message);
 
-          // 🔥 Step 2: fallback to OpenAI (if enabled)
+          // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â¥ Step 2: fallback to OpenAI (if enabled)
           if (apikeysetting.openAi?.enabled === true) {
             const openKey = apikeysetting.openAi.apiKey;
 
@@ -3228,7 +3231,7 @@ exports.createPreferenceWithAI = async (req, res) => {
         }
       }
 
-      // 🔥 Step 3: If Gemini not enabled → use OpenAI
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â¥ Step 3: If Gemini not enabled ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ use OpenAI
       else if (apikeysetting.openAi?.enabled === true) {
         const apiKey = apikeysetting.openAi.apiKey;
 
@@ -3237,7 +3240,7 @@ exports.createPreferenceWithAI = async (req, res) => {
         );
       }
 
-      // ❌ No provider
+      // ÃƒÂ¢Ã‚ÂÃ…â€™ No provider
       else {
         return res.status(200).json({
           success: false,
@@ -3313,7 +3316,7 @@ exports.createPreferenceWithAI = async (req, res) => {
         style: "smooth",
       },
 
-      // 🔥 AI ka output
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â¥ AI ka output
       pages: fixedPages || [],
     };
 
@@ -3497,8 +3500,8 @@ const previousVariants = extractPreviousVariants(existingPages);
         contentLength: contentLength,
         existingPages: existingPages,
         sectionSchemas: sectionSchemas,
-        maxPages: 0,
-        maxSectionsPerPage: 0
+        // maxPages: 0,
+        // maxSectionsPerPage: 0
       });
     } else {
 const previousVariantsPrompt = convertToSectionVariants(previousVariants);
@@ -3516,14 +3519,14 @@ const previousVariantsPrompt = convertToSectionVariants(previousVariants);
         allowedSections: allowedSections,
         sectionVariants: sectionVariants,
         sectionSchemas: sectionSchemas,
-        maxPages: 0,
-        maxSectionsPerPage: 0,
+        // maxPages: 0,
+        // maxSectionsPerPage: 0,
         previousVariantsPrompt:previousVariantsPrompt
       });
     }
 
     try {
-      // 🔥 Step 1: Try Gemini first (if enabled)
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â¥ Step 1: Try Gemini first (if enabled)
       if (apikeysetting.geminiApi?.enabled === true) {
         const apiKey = apikeysetting.geminiApi.apiKey;
 
@@ -3534,7 +3537,7 @@ const previousVariantsPrompt = convertToSectionVariants(previousVariants);
         } catch (err) {
           console.log("Gemini failed:", err?.message);
 
-          // 🔥 Step 2: fallback to OpenAI (if enabled)
+          // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â¥ Step 2: fallback to OpenAI (if enabled)
           if (apikeysetting.openAi?.enabled === true) {
             const openKey = apikeysetting.openAi.apiKey;
 
@@ -3547,7 +3550,7 @@ const previousVariantsPrompt = convertToSectionVariants(previousVariants);
         }
       }
 
-      // 🔥 Step 3: If Gemini not enabled → use OpenAI
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â¥ Step 3: If Gemini not enabled ÃƒÂ¢Ã¢â‚¬Â Ã¢â‚¬â„¢ use OpenAI
       else if (apikeysetting.openAi?.enabled === true) {
         const apiKey = apikeysetting.openAi.apiKey;
 
@@ -3556,7 +3559,7 @@ const previousVariantsPrompt = convertToSectionVariants(previousVariants);
         );
       }
 
-      // ❌ No provider
+      // ÃƒÂ¢Ã‚ÂÃ…â€™ No provider
       else {
         return res.status(200).json({
           success: false,
@@ -3605,8 +3608,8 @@ let ifpreviousVariants = (mode === "content-only") ? {} : previousVariants
       success: true,
       message:
         mode === "content-only"
-          ? "Content updated successfully ✨"
-          : "Layout regenerated successfully 🚀",
+          ? "Content updated successfully ÃƒÂ¢Ã…â€œÃ‚Â¨"
+          : "Layout regenerated successfully ÃƒÂ°Ã…Â¸Ã…Â¡Ã¢â€šÂ¬",
       id: preferenceId,
     });
   } catch (error) {
@@ -3890,15 +3893,6 @@ exports.publishPreference = async (req, res) => {
     preference.status = "published";
     preference.zipUrl = generatedZipUrl;
 
-    // 🔥 Screenshot URL
-    const previewUrl = `${process.env.BASE_URL}/uploads/websites/exports/${preference._id}`;
-
-    const thumbnail = await generateScreenshot({
-      url: previewUrl,
-      fileName: `site_${preference._id}`,
-    });
-    preference.thumbnail = thumbnail;
-
     await preference.save();
 
     // =========================
@@ -3920,7 +3914,7 @@ exports.publishPreference = async (req, res) => {
     // =========================
     await UserActivity.create({
       userId,
-      action: "Website Exported – ",
+      action: "Website Exported ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ ",
       target: preference.name,
       atypes: "website_publish",
     });
@@ -4479,7 +4473,7 @@ module.exports.googleAuth = passport.authenticate('google', {
 module.exports.googleAuthCallback = (req, res, next) => {
   passport.authenticate("google", { session: false }, async (err, profile) => {
 
-    // ❌ Passport error
+    // ÃƒÂ¢Ã‚ÂÃ…â€™ Passport error
     if (err) {
       return res.redirect(`${process.env.FRONTEND_BASE_URL}/login?error=auth_failed`);
     }
@@ -4491,7 +4485,7 @@ module.exports.googleAuthCallback = (req, res, next) => {
     try {
       const email = profile.emails?.[0]?.value;
 
-      // ❌ Email missing
+      // ÃƒÂ¢Ã‚ÂÃ…â€™ Email missing
       if (!email) {
         return res.redirect(`${process.env.FRONTEND_BASE_URL}/login?error=no_email`);
       }
@@ -4501,7 +4495,7 @@ module.exports.googleAuthCallback = (req, res, next) => {
       const { location, cleanIP, browser, os, country } = await ipData(req);
 
       // =============================
-      // 🔴 CASE 1: Existing LOCAL user
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â´ CASE 1: Existing LOCAL user
       // =============================
       if (user && user.loginProvider === "email") {
         return res.redirect(
@@ -4510,7 +4504,7 @@ module.exports.googleAuthCallback = (req, res, next) => {
       }
 
       // =============================
-      // 🆕 CASE 2: New User
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬Â Ã¢â‚¬Â¢ CASE 2: New User
       // =============================
       if (!user) {
         user = await User.create({
@@ -4534,7 +4528,7 @@ module.exports.googleAuthCallback = (req, res, next) => {
       }
 
       // =============================
-      // 🔁 CASE 3: Existing GOOGLE user
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â CASE 3: Existing GOOGLE user
       // =============================
       else {
         // optional: extra safety
@@ -4548,7 +4542,7 @@ module.exports.googleAuthCallback = (req, res, next) => {
       }
 
       // =============================
-      // 🚫 CASE 4: Blocked user
+      // ÃƒÂ°Ã…Â¸Ã…Â¡Ã‚Â« CASE 4: Blocked user
       // =============================
       if (user.status === 0) {
         return res.redirect(
@@ -4557,7 +4551,7 @@ module.exports.googleAuthCallback = (req, res, next) => {
       }
 
       // =============================
-      // 📜 Login History
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…â€œ Login History
       // =============================
       await LoginHistory.create({
         userId: user._id,
@@ -4573,7 +4567,7 @@ module.exports.googleAuthCallback = (req, res, next) => {
       await user.save();
 
       // =============================
-      // 🔐 Token
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â Token
       // =============================
       const token = await tokenGenerate(user);
 
@@ -4602,7 +4596,7 @@ module.exports.githubAuth = passport.authenticate('github', {
 // ==========================================
 module.exports.githubAuthCallback = (req, res, next) => {
   passport.authenticate("github", { session: false }, async (err, profile) => {
-    // ❌ Passport error
+    // ÃƒÂ¢Ã‚ÂÃ…â€™ Passport error
     if (err) {
       return res.redirect(`${process.env.FRONTEND_BASE_URL}/login?error=auth_failed`);
     }
@@ -4628,7 +4622,7 @@ module.exports.githubAuthCallback = (req, res, next) => {
         email = primaryEmail?.email;
       }
 
-      // ❌ Email missing
+      // ÃƒÂ¢Ã‚ÂÃ…â€™ Email missing
       if (!email) {
         return res.redirect(`${process.env.FRONTEND_BASE_URL}/login?error=no_email`);
       }
@@ -4637,7 +4631,7 @@ module.exports.githubAuthCallback = (req, res, next) => {
       let user = await User.findOne({ email });
 
       // =============================
-      // 🔴 CASE 1: Existing LOCAL user
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â´ CASE 1: Existing LOCAL user
       // =============================
       if (user && user.loginProvider === "email") {
         return res.redirect(
@@ -4650,7 +4644,7 @@ module.exports.githubAuthCallback = (req, res, next) => {
       const { location, cleanIP, browser, os, country } = await ipData(req)
 
       // =============================
-      // 🆕 CASE 2: New User
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬Â Ã¢â‚¬Â¢ CASE 2: New User
       // =============================
       if (!user) {
         user = await User.create({
@@ -4675,7 +4669,7 @@ module.exports.githubAuthCallback = (req, res, next) => {
       }
 
       // =============================
-      // 🔁 CASE 3: Existing GOOGLE user
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â CASE 3: Existing GOOGLE user
       // =============================
       else {
         // optional: extra safety
@@ -4690,7 +4684,7 @@ module.exports.githubAuthCallback = (req, res, next) => {
 
 
       // =============================
-      // 🚫 CASE 4: Blocked user
+      // ÃƒÂ°Ã…Â¸Ã…Â¡Ã‚Â« CASE 4: Blocked user
       // =============================
       if (user.status === 0) {
         return res.redirect(
@@ -4699,7 +4693,7 @@ module.exports.githubAuthCallback = (req, res, next) => {
       }
 
       // =============================
-      // 📜 Login History
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã…â€œ Login History
       // =============================
       await LoginHistory.create({
         userId: user._id,
@@ -4715,7 +4709,7 @@ module.exports.githubAuthCallback = (req, res, next) => {
       await user.save();
 
       // =============================
-      // 🔐 Token
+      // ÃƒÂ°Ã…Â¸Ã¢â‚¬ÂÃ‚Â Token
       // =============================
       const token = await tokenGenerate(user);
 

@@ -43,9 +43,9 @@ module.exports.checkcron = async (req, res) => {
                 if (!existingSub) {
                     // Set default values for the free plan (fallback to 0)
                     const websiteLimit = freePlan.monthlyWebsiteLimit || 0;
-                    const totalPageLimite = freePlan.maxPages || 0;
-                    const totalSectionLimite = freePlan.maxSectionsPerPage || 0;
-                    const features = freePlan.features || 0;
+                    // const totalPageLimite = freePlan.maxPages || 0;
+                    // const totalSectionLimite = freePlan.maxSectionsPerPage || 0;
+                    // const features = freePlan.features || 0;
 
                     const subscription = new UserSubscription({
                         userId: user._id,
@@ -53,9 +53,9 @@ module.exports.checkcron = async (req, res) => {
                         billingType: "monthly",
                         totalWebsite: websiteLimit,
                         websiteCreated: 0,
-                        totalPageLimite: totalPageLimite,
-                        totalSectionLimite: totalSectionLimite,
-                        features: features,
+                        // totalPageLimite: totalPageLimite,
+                        // totalSectionLimite: totalSectionLimite,
+                        // features: features,
                         startDate: new Date(),
                         endDate: null,
                         status: "active",

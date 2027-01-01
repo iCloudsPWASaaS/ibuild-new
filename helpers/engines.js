@@ -16,8 +16,8 @@
 //
 // The effective env = this engine's defaults -> the business type's `env` map ->
 // per-app user overrides (later wins). For an engine with NO provisioning steps
-// (wordpress, seo) there are no engine defaults: the app's `.env` is copied
-// straight from the business type's `env` map.
+// (wordpress, shopify, seo) there are no engine defaults: the app's `.env` is
+// copied straight from the business type's `env` map.
 //
 // Business-type values may use these placeholders, replaced per app:
 //
@@ -36,6 +36,7 @@
 //   supa      -> Postgres schema app_<appId> + storage bucket app-<appId> + extra.sql
 //   laravel   -> MySQL database app_<appId> + R2 bucket + extra.sql
 //   wordpress -> config only (business .env + WordPress MCP); no server resources
+//   shopify   -> config only (business .env + Shopify MCP); no server resources
 //   seo       -> config only (business .env + OpenSEO MCP); no server resources
 //   agent     -> config only (connector catalog + AGENTS.md); no server resources
 //
@@ -183,7 +184,7 @@ function mongoEnv(appId, opts) {
   };
 }
 
-// ---- Config-only engines (wordpress, seo) ----
+// ---- Config-only engines (wordpress, shopify, seo) ----
 // They have no env defaults and no server resources. Their `opencode.json` and
 // `AGENTS.md` are stored on the business type, the same as every other engine.
 
@@ -540,6 +541,13 @@ const ENGINES = {
     create: [],
     remove: [],
   },
+  shopify: {
+    label: "Shopify",
+    deploy: false,
+    env: null,
+    create: [],
+    remove: [],
+  },
   seo: {
     label: "SEO (OpenSEO)",
     deploy: false,
@@ -571,7 +579,7 @@ function engineDefinition(engine) {
 }
 
 // Whether an engine produces a hostable app (gets a Coolify application).
-// Config-only engines (wordpress, seo) return false.
+// Config-only engines (wordpress, shopify, seo) return false.
 function engineDeploys(engine) {
   return engineDefinition(engine).deploy !== false;
 }

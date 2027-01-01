@@ -139,8 +139,8 @@ async function storeUserSubDetails(transactionId, options = {}) {
         }
         if (options.endDate) endDate = new Date(options.endDate);
         const totalWebsite = payment.billingType === "monthly" ? plan.monthlyWebsiteLimit : plan.yearlyWebsiteLimit;
-        const totalPageLimite = plan.maxPages
-        const totalSectionLimite = plan.maxSectionsPerPage
+        // const totalPageLimite = plan.maxPages
+        // const totalSectionLimite = plan.maxSectionsPerPage
 
         const lastActiveSubscription = await UserSubscription.findOne({
           userId: payment.userId,
@@ -163,9 +163,9 @@ async function storeUserSubDetails(transactionId, options = {}) {
           websiteCreated: 0,
           storageUsage: lastActiveSubscription?.storageUsage || 0,
           aiUsage: createFreshAiUsage(lastActiveSubscription?.aiUsage, payment.billingType),
-          features:plan?.features,
-          totalPageLimite,
-          totalSectionLimite,
+          // features:plan?.features,
+          // totalPageLimite,
+          // totalSectionLimite,
           startDate,
           endDate,
           status: "active",
@@ -234,17 +234,17 @@ async function storeUserSubDetails(transactionId, options = {}) {
                   ? "Website per Month"
                   : "Website per Year"
               ]: newSub.totalWebsite == 0 ? "Unlimited" :newSub.totalWebsite,
-              [
-                payment.billingType === "monthly"
-                  ? "Monthly Pages Limit"
-                  : "Yearly Pages Limit"
-              ]: newSub.totalPageLimite == 0 ? "Unlimited" : newSub.totalPageLimite,
+              // [
+              //   payment.billingType === "monthly"
+              //     ? "Monthly Pages Limit"
+              //     : "Yearly Pages Limit"
+              // ]: newSub.totalPageLimite == 0 ? "Unlimited" : newSub.totalPageLimite,
 
-              [
-                payment.billingType === "monthly"
-                  ? "Monthly Section Limit Per Page"
-                  : "Yearly Section Limit Per Page"
-              ]: newSub.totalSectionLimite == 0 ? "Unlimited" :  newSub.totalSectionLimite,
+              // [
+              //   payment.billingType === "monthly"
+              //     ? "Monthly Section Limit Per Page"
+              //     : "Yearly Section Limit Per Page"
+              // ]: newSub.totalSectionLimite == 0 ? "Unlimited" :  newSub.totalSectionLimite,
 
               "Status": payment.status || "-",
 

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "shopify": {
+        "type": "local",
+        "command": ["npx", "-y", "@acodera/shopify-admin-mcp"],
+        "environment": {
+          "SHOPIFY_CLIENT_ID": "{env:SHOPIFY_CLIENT_ID}",
+          "SHOPIFY_CLIENT_SECRET": "{env:SHOPIFY_CLIENT_SECRET}",
+          "SHOPIFY_STORE": "{env:SHOPIFY_STORE}"
+        }
+      }
+    }
+  }
+}
